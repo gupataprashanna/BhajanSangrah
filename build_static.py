@@ -9,7 +9,7 @@ import sys
 
 from flask import render_template
 
-from app import BASE_DIR, CATEGORIES, COLLECTIONS, LANGUAGES, app, published_bhajans
+from app import BASE_DIR, CATEGORIES, COLLECTIONS, LANGUAGES, all_songs, app, published_bhajans
 
 if len(sys.argv) != 2 or not sys.argv[1].startswith("https://"):
     sys.exit(__doc__)
@@ -21,11 +21,17 @@ if (docs / "static").exists():
     shutil.rmtree(str(docs / "static"))
 shutil.copytree(str(BASE_DIR / "static"), str(docs / "static"))
 
+# Only published songs go to the website.
+songs = [song for song in all_songs() if song["published"]]
+for path in (docs / "static" / "audio").glob("*.mp3"):
+    if path.stem not in [song["slug"] for song in songs]:
+        path.unlink()
+
 items = published_bhajans()
 with app.app_context():
     page = render_template("index.html", source="bhajans.json", admin=False, site_url=site_url,
                            categories=CATEGORIES, languages=LANGUAGES, collections=COLLECTIONS,
-                           bhajans=items)
+                           bhajans=items, songs=songs)
     pages = {b["slug"]: render_template("bhajan.html", b=b, site_url=site_url) for b in items}
     github = re.match(r"https://([\w-]+)\.github\.io/([\w.-]+)/$", site_url)
     contact_url = "https://github.com/%s/%s/issues" % github.groups() if github else ""

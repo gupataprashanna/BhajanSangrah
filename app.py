@@ -17,6 +17,7 @@ BASE_DIR = Path(__file__).resolve().parent
 INSTANCE_DIR = Path(os.environ.get("BHAJAN_INSTANCE", BASE_DIR / "instance"))
 DB_PATH = INSTANCE_DIR / "bhajansangrah.db"
 SEED_PATH = BASE_DIR / "data" / "bhajans.json"
+SONGS_PATH = BASE_DIR / "data" / "songs.json"
 
 CATEGORIES = ["Bhajan", "Aarti", "Chalisa", "Mantra", "Stotra", "Kirtan"]
 LANGUAGES = ["Nepali", "Hindi", "Sanskrit", "Gujarati", "Awadhi", "Braj", "Other"]
@@ -124,6 +125,23 @@ def init_db():
         if is_new:
             for item in json.loads(SEED_PATH.read_text(encoding="utf-8")):
                 insert_bhajan(conn, dict(item, published=True))
+        conn.execute("""
+            CREATE TABLE IF NOT EXISTS songs (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                slug TEXT UNIQUE NOT NULL,
+                title TEXT NOT NULL,
+                title_en TEXT NOT NULL DEFAULT '',
+                about TEXT NOT NULL DEFAULT '',
+                author TEXT NOT NULL DEFAULT '',
+                license TEXT NOT NULL DEFAULT '',
+                source_url TEXT NOT NULL DEFAULT '',
+                published INTEGER NOT NULL DEFAULT 0
+            )""")
+        if not conn.execute("SELECT 1 FROM songs").fetchone():
+            conn.executemany(
+                "INSERT INTO songs (slug, title, title_en, about, author, license, source_url, published) VALUES"
+                " (:slug, :title, :title_en, :about, :author, :license, :source_url, :published)",
+                json.loads(SONGS_PATH.read_text(encoding="utf-8")))
         if not conn.execute("SELECT 1 FROM admins").fetchone():
             username = os.environ.get("ADMIN_USERNAME", "admin")
             password = os.environ.get("ADMIN_PASSWORD")
@@ -133,6 +151,11 @@ def init_db():
                               "username: %s\npassword: %s\n" % (username, password))
             conn.execute("INSERT INTO admins (username, password_hash) VALUES (?, ?)",
                          (username, generate_password_hash(password, method="pbkdf2:sha256")))
+
+
+def all_songs():
+    with db() as conn:
+        return [dict(row) for row in conn.execute("SELECT * FROM songs ORDER BY id")]
 
 
 def published_bhajans():
@@ -210,7 +233,8 @@ def security_headers(response):
 def home():
     return render_template("index.html", source="api/bhajans", admin=True,
                            site_url=request.url_root, categories=CATEGORIES, languages=LANGUAGES,
-                           collections=COLLECTIONS, bhajans=published_bhajans())
+                           collections=COLLECTIONS, bhajans=published_bhajans(),
+                           songs=all_songs())  # drafts too, marked "Draft"; build_static.py leaves them out
 
 
 @app.get("/bhajan/<slug>.html")

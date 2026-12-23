@@ -57,6 +57,7 @@
         <div class="hero-actions">
           <a class="gold-btn" href="#library" id="heroPranami">Pranami bhajans</a>
           <a class="outline-btn" href="#library">Browse the library</a>
+          {% if songs %}<a class="outline-btn" href="#listen">🎵 Listen and rest</a>{% endif %}
         </div>
       </div>
       <img class="hero-photo" src="static/img/logo.jpg" alt="Shri Raj Shyamaji" width="330" height="330">
@@ -76,6 +77,33 @@
         <p class="muted">Dates are for Nepal. Please check Pranami dates with your temple.</p>
       </article>
     </section>
+
+    {% if songs %}
+    <section class="section listen" id="listen">
+      <h2>Listen and rest</h2>
+      <p class="muted">Close your eyes and breathe slowly with the circle.</p>
+      <div class="breath" id="breath"><img src="static/img/krishna.jpg" alt="Krishna playing the flute" width="220" height="220"></div>
+      <div class="songs">
+        {% for s in songs %}
+        <article class="today-card song">
+          <h2 lang="ne">{{ s.title }}{% if not s.published %} <span class="draft">Draft</span>{% endif %}</h2>
+          <p>{{ s.about }}</p>
+          <button class="gold-btn" type="button" data-song="static/audio/{{ s.slug }}.mp3" aria-pressed="false">▶ Play</button>
+          {% if s.license %}<p class="muted"><span>Recorded by</span> {{ s.author }} · <a href="{{ s.source_url }}" rel="noopener">{{ s.license }}</a></p>{% endif %}
+        </article>
+        {% endfor %}
+      </div>
+      <div class="timer" role="group" aria-label="Stop by itself">
+        <span>Stop by itself</span>
+        <button class="chip" type="button" data-minutes="0" aria-pressed="true">Never</button>
+        {% for m in (10, 20, 30) %}<button class="chip" type="button" data-minutes="{{ m }}" aria-pressed="false">{{ m }} min</button>
+        {% endfor %}
+      </div>
+      <p class="form-message" id="songMessage" role="status"></p>
+      <p class="muted"><span>Picture: Krishna Fluting, about 1675–1700, Cleveland Museum of Art (CC0).</span></p>
+      <audio id="player" loop preload="none"></audio>
+    </section>
+    {% endif %}
 
     <section class="section" id="library" tabindex="-1">
       <div class="library-head">
@@ -105,7 +133,7 @@
 
     <section class="section about" id="about">
       <h2>About</h2>
-      <p>BhajanSangrah is a free collection of devotional lyrics for every Hindu home, with a special collection for the Pranami community. There is no advertising and no audio, so it opens quickly on slow connections.</p>
+      <p>BhajanSangrah is a free collection of devotional lyrics for every Hindu home, with a special collection for the Pranami community. There is no advertising. The music loads only when you press Play, so the site opens quickly on slow connections.</p>
       <p>You can read everything without an account. With an account, your favourites are saved and you can add your own bhajans. Each new bhajan is checked before it appears here.</p>
       <p>Wording can differ from one region or family to another. If you see a mistake, open the bhajan and press Report a mistake.</p>
       <p><span>The verses of Mahamati Prannath follow the Tartam Sagar published by Shri 5 Navtanpuri Dham, Jamnagar:</span> <a href="https://shritartamsagar.org/" rel="noopener">shritartamsagar.org</a></p>
@@ -292,6 +320,7 @@
   <script src="static/js/roman.js"></script>
   <script src="static/js/festivals.js"></script>
   <script src="static/js/app.js"></script>
+  {% if songs %}<script src="static/js/listen.js"></script>{% endif %}
   <script type="module" src="static/js/account.js"></script>
 </body>
 </html>

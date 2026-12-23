@@ -28,6 +28,12 @@ class SiteTest(unittest.TestCase):
         self.assertGreaterEqual(len(items), 13)
         self.assertNotIn("id", items[0])
 
+    def test_every_song_has_its_file(self):
+        page = self.client.get("/").get_data(as_text=True)
+        for song in site.all_songs():
+            self.assertTrue((site.BASE_DIR / "static" / "audio" / (song["slug"] + ".mp3")).exists(), song["slug"])
+            self.assertIn(song["slug"] + ".mp3", page)
+
     def test_admin_routes_need_login(self):
         self.assertEqual(self.client.post("/api/admin/bhajans", json=ITEM).status_code, 401)
         self.assertEqual(self.client.put("/api/admin/bhajans/1", json=ITEM).status_code, 401)

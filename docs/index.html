@@ -45,7 +45,7 @@
         <div class="hero-actions">
           <a class="gold-btn" href="#library" id="heroPranami">Pranami bhajans</a>
           <a class="outline-btn" href="#library">Browse the library</a>
-          
+          <a class="outline-btn" href="#listen">🎵 Listen and rest</a>
         </div>
       </div>
       <img class="hero-photo" src="static/img/logo.jpg" alt="Shri Raj Shyamaji" width="330" height="330">
@@ -65,6 +65,63 @@
         <p class="muted">Dates are for Nepal. Please check Pranami dates with your temple.</p>
       </article>
     </section>
+
+    
+    <section class="section listen" id="listen">
+      <h2>Listen and rest</h2>
+      <p class="muted">Close your eyes and breathe slowly with the circle.</p>
+      <div class="breath" id="breath"><img src="static/img/krishna.jpg" alt="Krishna playing the flute" width="220" height="220"></div>
+      <div class="songs">
+        
+        <article class="today-card song">
+          <h2 lang="ne">बिहानको बाँसुरी</h2>
+          <p>Flute, tanpura and birds, for the morning</p>
+          <button class="gold-btn" type="button" data-song="static/audio/bihan-bansuri.mp3" aria-pressed="false">▶ Play</button>
+          
+        </article>
+        
+        <article class="today-card song">
+          <h2 lang="ne">साँझको मन्दिर</h2>
+          <p>Temple bells, tanpura and a soft flute, for the evening</p>
+          <button class="gold-btn" type="button" data-song="static/audio/sanjh-mandir.mp3" aria-pressed="false">▶ Play</button>
+          
+        </article>
+        
+        <article class="today-card song">
+          <h2 lang="ne">रातको नदी</h2>
+          <p>River, singing bowls and a low flute, for sleep</p>
+          <button class="gold-btn" type="button" data-song="static/audio/rati-nadi.mp3" aria-pressed="false">▶ Play</button>
+          
+        </article>
+        
+        <article class="today-card song">
+          <h2 lang="ne">शान्त सन्तुर</h2>
+          <p>Slow santoor and tanpura, for reading and prayer</p>
+          <button class="gold-btn" type="button" data-song="static/audio/santoor.mp3" aria-pressed="false">▶ Play</button>
+          
+        </article>
+        
+        <article class="today-card song">
+          <h2 lang="ne">मन्दिरको भजन</h2>
+          <p>Local musicians singing at Kamakhya temple, Assam</p>
+          <button class="gold-btn" type="button" data-song="static/audio/kamakhya-bhajan.mp3" aria-pressed="false">▶ Play</button>
+          <p class="muted"><span>Recorded by</span> Subhashish Panigrahi · <a href="https://commons.wikimedia.org/wiki/File:Local_musicians_singing_bhajan_at_Kamakhya_temple,_Guwahati,_Assam,_India.ogg" rel="noopener">CC BY-SA 3.0</a></p>
+        </article>
+        
+      </div>
+      <div class="timer" role="group" aria-label="Stop by itself">
+        <span>Stop by itself</span>
+        <button class="chip" type="button" data-minutes="0" aria-pressed="true">Never</button>
+        <button class="chip" type="button" data-minutes="10" aria-pressed="false">10 min</button>
+        <button class="chip" type="button" data-minutes="20" aria-pressed="false">20 min</button>
+        <button class="chip" type="button" data-minutes="30" aria-pressed="false">30 min</button>
+        
+      </div>
+      <p class="form-message" id="songMessage" role="status"></p>
+      <p class="muted"><span>Picture: Krishna Fluting, about 1675–1700, Cleveland Museum of Art (CC0).</span></p>
+      <audio id="player" loop preload="none"></audio>
+    </section>
+    
 
     <section class="section" id="library" tabindex="-1">
       <div class="library-head">
@@ -94,7 +151,7 @@
 
     <section class="section about" id="about">
       <h2>About</h2>
-      <p>BhajanSangrah is a free collection of devotional lyrics for every Hindu home, with a special collection for the Pranami community. There is no advertising and no audio, so it opens quickly on slow connections.</p>
+      <p>BhajanSangrah is a free collection of devotional lyrics for every Hindu home, with a special collection for the Pranami community. There is no advertising. The music loads only when you press Play, so the site opens quickly on slow connections.</p>
       <p>You can read everything without an account. With an account, your favourites are saved and you can add your own bhajans. Each new bhajan is checked before it appears here.</p>
       <p>Wording can differ from one region or family to another. If you see a mistake, open the bhajan and press Report a mistake.</p>
       <p><span>The verses of Mahamati Prannath follow the Tartam Sagar published by Shri 5 Navtanpuri Dham, Jamnagar:</span> <a href="https://shritartamsagar.org/" rel="noopener">shritartamsagar.org</a></p>
@@ -265,6 +322,7 @@
   <script src="static/js/roman.js"></script>
   <script src="static/js/festivals.js"></script>
   <script src="static/js/app.js"></script>
+  <script src="static/js/listen.js"></script>
   <script type="module" src="static/js/account.js"></script>
 </body>
 </html>

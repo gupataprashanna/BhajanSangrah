@@ -29,9 +29,9 @@
       ["कोई भजन नहीं मिला। दूसरी वर्तनी लिखें या सभी भजन दिखाएँ।", "कुनै भजन भेटिएन। अर्को हिज्जे लेख्नुहोस् वा सबै भजन देखाउनुहोस्।"],
     "The library could not be loaded. Please refresh the page.":
       ["भजन नहीं खुल सके। पेज फिर से खोलें।", "भजन खुल्न सकेनन्। पृष्ठ फेरि खोल्नुहोस्।"],
-    "BhajanSangrah is a free collection of devotional lyrics for every Hindu home, with a special collection for the Pranami community. There is no advertising and no audio, so it opens quickly on slow connections.":
-      ["भजन संग्रह हर हिन्दू घर के लिए भक्ति गीतों का निःशुल्क संग्रह है, जिसमें प्रणामी समाज के लिए विशेष संग्रह भी है। इसमें न विज्ञापन है न ऑडियो, इसलिए यह धीमे इंटरनेट पर भी जल्दी खुलता है।",
-        "भजन सङ्ग्रह हरेक हिन्दु घरका लागि भक्ति गीतको निःशुल्क सङ्ग्रह हो, जसमा प्रणामी समाजका लागि विशेष सङ्ग्रह पनि छ। यसमा विज्ञापन र अडियो छैन, त्यसैले ढिलो इन्टरनेटमा पनि छिटो खुल्छ।"],
+    "BhajanSangrah is a free collection of devotional lyrics for every Hindu home, with a special collection for the Pranami community. There is no advertising. The music loads only when you press Play, so the site opens quickly on slow connections.":
+      ["भजन संग्रह हर हिन्दू घर के लिए भक्ति गीतों का निःशुल्क संग्रह है, जिसमें प्रणामी समाज के लिए विशेष संग्रह भी है। इसमें विज्ञापन नहीं है। संगीत तभी आता है जब आप “चलाएँ” दबाते हैं, इसलिए यह धीमे इंटरनेट पर भी जल्दी खुलता है।",
+        "भजन सङ्ग्रह हरेक हिन्दु घरका लागि भक्ति गीतको निःशुल्क सङ्ग्रह हो, जसमा प्रणामी समाजका लागि विशेष सङ्ग्रह पनि छ। यसमा विज्ञापन छैन। धुन “बजाउनुहोस्” थिचेपछि मात्र आउँछ, त्यसैले ढिलो इन्टरनेटमा पनि छिटो खुल्छ।"],
     "You can read everything without an account. With an account, your favourites are saved and you can add your own bhajans. Each new bhajan is checked before it appears here.":
       ["बिना खाते के सब कुछ पढ़ सकते हैं। खाता बनाने पर पसंदीदा भजन सुरक्षित रहते हैं और आप अपने भजन जोड़ सकते हैं। हर नया भजन जाँच के बाद ही यहाँ दिखता है।",
         "खाता नखोली पनि सबै पढ्न सकिन्छ। खाता खोलेमा मनपर्ने भजन सुरक्षित रहन्छन् र आफ्नो भजन थप्न सकिन्छ। हरेक नयाँ भजन जाँचपछि मात्र यहाँ देखिन्छ।"],

@@ -1,6 +1,6 @@
 # BhajanSangrah · भजन संग्रह
 
-A free library of bhajan, aarti, chalisa and mantra lyrics. It is text only: no audio and no advertising. Anyone can read without an account.
+A free library of bhajan, aarti, chalisa and mantra lyrics. There is no advertising, and a small section has quiet music to rest with. Anyone can read without an account.
 
 **Website:** https://gupataprashanna.github.io/BhajanSangrah/  
 **Android app:** https://github.com/gupataprashanna/BhajanSangrah/releases/latest

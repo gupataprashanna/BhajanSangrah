@@ -1,4 +1,4 @@
-// The listening page: one player, a breathing circle, and a timer that fades the music out.
+// The listening section: one player, a breathing circle, and a timer that fades the music out.
 "use strict";
 (() => {
   const player = document.getElementById("player");

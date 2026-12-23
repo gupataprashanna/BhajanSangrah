@@ -20,7 +20,8 @@ SEED_PATH = BASE_DIR / "data" / "bhajans.json"
 
 CATEGORIES = ["Bhajan", "Aarti", "Chalisa", "Mantra", "Stotra", "Kirtan"]
 LANGUAGES = ["Nepali", "Hindi", "Sanskrit", "Gujarati", "Awadhi", "Braj", "Other"]
-COLLECTIONS = ["Pranami", "Morning prayer", "Evening aarti", "Janmashtami", "Shivaratri", "Navaratri",
+COLLECTIONS = ["Pranami", "Morning aarti", "Afternoon aarti", "Evening aarti", "Night aarti", "Morning prayer",
+               "Janmashtami", "Shivaratri", "Navaratri",
                "Dashain", "Tihar", "Teej", "Ganesh Chaturthi"]
 # Field name -> maximum length
 TEXT_FIELDS = {"title": 200, "title_en": 200, "deity": 100, "author": 200, "lyrics": 50000}

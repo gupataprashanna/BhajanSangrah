@@ -11,6 +11,12 @@ let bhajans = [];
 let community = []; // approved bhajans added by visitors (from account.js)
 let isAdmin = false;
 let showFavorites = false;
+// Always offered, even while empty, so people can see where to add aartis for each time of day.
+const DAILY = ["Pranami", "Morning aarti", "Afternoon aarti", "Evening aarti", "Night aarti"];
+const PRANAMI_DEITIES = ["Shri Raj Shyamaji", "Mahamati Prannath"];
+// A morning aarti of Shri Raj Shyamaji belongs to both Morning aarti and Pranami.
+const inCollection = (item, name) => item.collection === name
+  || (name === "Pranami" && PRANAMI_DEITIES.includes(item.deity));
 let collection = ""; // chosen collection, such as Pranami
 let roman = load("bhajansangrah_roman", false) === true; // lyrics in English letters
 let current = null; // bhajan open in the reader
@@ -66,10 +72,10 @@ function fillFilters() {
     values.forEach(value => select.add(new Option(t(value), value)));
     select.value = values.includes(chosen) ? chosen : "";
   }
-  const names = [...new Set(bhajans.map(item => item.collection).filter(Boolean))]
-    .sort((a, b) => (b === "Pranami") - (a === "Pranami") || a.localeCompare(b));
+  const others = new Set(bhajans.map(item => item.collection).filter(name => name && !DAILY.includes(name)));
+  const names = [...DAILY, ...[...others].sort()];
   if (!names.includes(collection)) collection = "";
-  $("collections").replaceChildren(...(names.length ? ["", ...names] : []).map(name => {
+  $("collections").replaceChildren(...["", ...names].map(name => {
     const chip = el("button", "chip", t(name || "Everything"));
     chip.type = "button";
     chip.setAttribute("aria-pressed", name === collection);
@@ -88,7 +94,7 @@ function render() {
   const words = (useful.length ? useful : typed).map(simplify);
   const items = bhajans.filter(item => {
     if (showFavorites && !favorites.has(item.slug)) return false;
-    if (collection && item.collection !== collection) return false;
+    if (collection && !inCollection(item, collection)) return false;
     for (const [field, select] of Object.entries(filters)) {
       if (select.value && item[field] !== select.value) return false;
     }
@@ -100,6 +106,11 @@ function render() {
     ? t("Showing {n} of {m}", {n: items.length, m: bhajans.length}) : t("{n} bhajans", {n: bhajans.length});
   $("clearFilters").hidden = !filtered;
   if (!items.length) {
+    const emptyCollection = collection && !bhajans.some(item => inCollection(item, collection));
+    if (emptyCollection) {
+      grid.replaceChildren(el("p", "empty", t("No bhajan here yet. If you know one, press + Add your bhajan.")));
+      return;
+    }
     grid.replaceChildren(el("p", "empty", t(showFavorites
       ? "No favourites here yet. Press ♡ Favourite on a bhajan to keep it."
       : "No bhajan matches. Try another spelling or clear the filters.")));

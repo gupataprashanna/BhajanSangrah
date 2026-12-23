@@ -45,6 +45,9 @@ class SiteTest(unittest.TestCase):
         url = "/api/admin/bhajans/%d" % response.get_json()["id"]
         visitor = site.app.test_client()
         self.assertIn("sample", [b["slug"] for b in visitor.get("/api/bhajans").get_json()])
+        self.assertEqual(self.client.put(url, json=dict(ITEM, meaning="अर्थ")).status_code, 200)
+        saved = {b["slug"]: b for b in visitor.get("/api/bhajans").get_json()}
+        self.assertEqual(saved["sample"]["meaning"], "अर्थ")
         self.assertEqual(self.client.put(url, json=dict(ITEM, published=False)).status_code, 200)
         self.assertNotIn("sample", [b["slug"] for b in visitor.get("/api/bhajans").get_json()])
         self.assertEqual(self.client.delete(url).status_code, 200)

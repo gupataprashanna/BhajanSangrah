@@ -62,6 +62,21 @@
       <img class="hero-photo" src="static/img/logo.jpg" alt="Shri Raj Shyamaji" width="330" height="330">
     </section>
 
+    <section class="section today" id="today" aria-label="Today">
+      <article class="today-card" id="dailyCard">
+        <h2>Bhajan of the day</h2>
+        <p class="daily-title" id="dailyTitle">…</p>
+        <p class="preview" id="dailyPreview"></p>
+        <a class="gold-btn" id="dailyOpen" href="#library">Read</a>
+      </article>
+      <article class="today-card" id="festivalCard" hidden>
+        <h2>Coming festivals</h2>
+        <ul class="festivals" id="festivalList"></ul>
+        <button class="small-btn" id="festivalMore" type="button">Show all festivals</button>
+        <p class="muted">Dates are for Nepal. Please check Pranami dates with your temple.</p>
+      </article>
+    </section>
+
     <section class="section" id="library" tabindex="-1">
       <div class="library-head">
         <h2>Library</h2>
@@ -97,6 +112,15 @@
 
   <footer><span>© <span id="year"></span> BhajanSangrah</span><span lang="hi">श्रद्धा • भक्ति • शांति</span><a href="privacy.html">Privacy</a>{% if admin %}<button class="small-btn" id="adminOpen" type="button">Admin login</button>{% endif %}</footer>
 
+  <dialog class="welcome" id="welcome" aria-labelledby="welcomeTitle">
+    <img src="static/img/logo-small.jpg" alt="" width="96" height="96">
+    <h2 id="welcomeTitle">🙏 Pranam ji 🙏</h2>
+    <p>May the blessing of Shri Raj Shyamaji always be with you and your family.</p>
+    <p>May your home be filled with peace, good health, love and happiness.</p>
+    <p class="welcome-signs" aria-hidden="true">😇 🌸 ✨</p>
+    <button class="gold-btn" data-close type="button">Pranam 🙏</button>
+  </dialog>
+
   <dialog class="reader" id="reader" aria-labelledby="readerTitle">
     <div class="reader-bar">
       <button class="small-btn back" data-close type="button">← Back</button>
@@ -113,6 +137,10 @@
       <button class="small-btn" id="romanToggle" type="button">In English letters</button>
       <button class="small-btn" id="reportOpen" type="button" hidden>Report a mistake</button>
     </div>
+    <details class="meaning" id="readerMeaning" hidden>
+      <summary>Simple meaning (in Nepali)</summary>
+      <p id="meaningText" lang="ne"></p>
+    </details>
     <div id="readerLyrics" class="lyrics"></div>
   </dialog>
 
@@ -236,6 +264,7 @@
       <h2 id="formHeading">Add a bhajan</h2>
       <form id="bhajanForm">
         {{ bhajan_fields() }}
+        <label>Simple meaning in Nepali<textarea name="meaning" rows="4" maxlength="5000"></textarea></label>
         <label class="check"><input name="published" type="checkbox" checked>Show to everyone (untick to keep it as a draft)</label>
         <button class="gold-btn" type="submit">Save bhajan</button>
       </form>
@@ -250,6 +279,7 @@
 
   <script src="static/js/lang.js"></script>
   <script src="static/js/roman.js"></script>
+  <script src="static/js/festivals.js"></script>
   <script src="static/js/app.js"></script>
   <script type="module" src="static/js/account.js"></script>
 </body>

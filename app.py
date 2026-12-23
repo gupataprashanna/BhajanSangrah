@@ -24,8 +24,8 @@ COLLECTIONS = ["Pranami", "Morning aarti", "Afternoon aarti", "Evening aarti", "
                "Janmashtami", "Shivaratri", "Navaratri",
                "Dashain", "Tihar", "Teej", "Ganesh Chaturthi"]
 # Field name -> maximum length
-TEXT_FIELDS = {"title": 200, "title_en": 200, "deity": 100, "author": 200, "lyrics": 50000}
-PUBLIC_FIELDS = ["slug", "title", "title_en", "deity", "category", "language", "collection", "author", "lyrics"]
+TEXT_FIELDS = {"title": 200, "title_en": 200, "deity": 100, "author": 200, "lyrics": 50000, "meaning": 5000}
+PUBLIC_FIELDS = ["slug", "title", "title_en", "deity", "category", "language", "collection", "author", "lyrics", "meaning"]
 
 LOGIN_LIMIT = 5
 LOGIN_WINDOW = 15 * 60
@@ -82,10 +82,11 @@ def make_slug(conn, text):
 def insert_bhajan(conn, item):
     slug = make_slug(conn, item["title_en"] or item["title"])
     cur = conn.execute(
-        "INSERT INTO bhajans (slug, title, title_en, deity, category, language, collection, author, lyrics, published)"
-        " VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+        "INSERT INTO bhajans (slug, title, title_en, deity, category, language, collection, author, lyrics, meaning, published)"
+        " VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
         (slug, item["title"], item["title_en"], item["deity"], item["category"],
-         item["language"], item.get("collection", ""), item["author"], item["lyrics"], int(item["published"])),
+         item["language"], item.get("collection", ""), item["author"], item["lyrics"],
+         item.get("meaning", ""), int(item["published"])),
     )
     return cur.lastrowid
 
@@ -106,11 +107,14 @@ def init_db():
                 collection TEXT NOT NULL DEFAULT '',
                 author TEXT NOT NULL DEFAULT '',
                 lyrics TEXT NOT NULL,
+                meaning TEXT NOT NULL DEFAULT '',
                 published INTEGER NOT NULL DEFAULT 1,
                 created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
             )""")
-        if "collection" not in [row["name"] for row in conn.execute("PRAGMA table_info(bhajans)")]:
-            conn.execute("ALTER TABLE bhajans ADD COLUMN collection TEXT NOT NULL DEFAULT ''")
+        columns = [row["name"] for row in conn.execute("PRAGMA table_info(bhajans)")]
+        for name in ("collection", "meaning"):  # added after the first version
+            if name not in columns:
+                conn.execute("ALTER TABLE bhajans ADD COLUMN %s TEXT NOT NULL DEFAULT ''" % name)
         conn.execute("""
             CREATE TABLE IF NOT EXISTS admins (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -283,9 +287,10 @@ def update_bhajan(bhajan_id):
         # The slug stays the same so links people have already shared keep working.
         cur = conn.execute(
             "UPDATE bhajans SET title = ?, title_en = ?, deity = ?, category = ?, language = ?,"
-            " collection = ?, author = ?, lyrics = ?, published = ? WHERE id = ?",
+            " collection = ?, author = ?, lyrics = ?, meaning = ?, published = ? WHERE id = ?",
             (item["title"], item["title_en"], item["deity"], item["category"], item["language"],
-             item["collection"], item["author"], item["lyrics"], int(item["published"]), bhajan_id))
+             item["collection"], item["author"], item["lyrics"], item["meaning"],
+             int(item["published"]), bhajan_id))
     if not cur.rowcount:
         return jsonify(error="Bhajan not found"), 404
     return jsonify(message="Bhajan saved")

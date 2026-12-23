@@ -8,13 +8,15 @@ A free library of bhajan, aarti, chalisa and mantra lyrics. It is text only: no 
 ## What you can do
 
 - Use the menus in English, Hindi or Nepali
-- Open special collections, including one for the Pranami community
+- Open the Pranami section or the section for other deities, and choose a deity, an aarti time or a festival
+- See a Pranami bhajan of the day, the coming festivals, and a simple meaning of each text in Nepali
 - Read lyrics in English letters, and report a mistake
 - Search in Hindi or English letters; common spellings such as "hanumaan" also work
 - Filter by category, deity and language
 - Read in large text, copy, print, or share a link to one bhajan
 - Keep favourites in your browser, or sign in to have them on every device
 - Sign in to add your own bhajan, which is checked before it is published
+- Change your password, or add an email so that a forgotten password can be reset
 - Log in as admin to add, edit, delete, or keep a bhajan as a private draft
 
 Built with Flask, SQLite and plain HTML, CSS and JavaScript.
@@ -87,6 +89,10 @@ To build it, run `build_static.py`, then `android/build.sh VERSION_NUMBER https:
 
 The signing key is created in `instance/`. Keep a backup: phones accept updates only if they are signed with the same key.
 
+## Festival dates
+
+The dates are in `static/js/festivals.js`. Add the next year's dates once a year, then publish again. Past dates disappear by themselves.
+
 ## Tests
 
 ```bash
@@ -96,3 +102,5 @@ The signing key is created in `instance/`. Keep a backup: phones accept updates 
 ## Content
 
 The starting texts are traditional or by poets whose work is long out of copyright. Film songs and modern bhajans usually belong to someone, so publish them only with permission.
+
+The verses of Mahamati Prannath follow the [Tartam Sagar](https://shritartamsagar.org/) published by Shri 5 Navtanpuri Dham, Jamnagar. The simple meanings in Nepali were written for this site; they are a reading aid, not an official translation.

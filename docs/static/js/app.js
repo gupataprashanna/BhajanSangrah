@@ -17,6 +17,8 @@ const PRANAMI_DEITIES = ["Shri Raj Shyamaji", "Mahamati Prannath", "Shri Devchan
 const isPranami = item => item.collection === "Pranami" || PRANAMI_DEITIES.includes(item.deity);
 // Pranami deities come first in every list.
 const rank = name => PRANAMI_DEITIES.includes(name) ? PRANAMI_DEITIES.indexOf(name) : 99;
+const KINDS = ["Aarti", "Chalisa", "Mantra", "Stotra", "Bhajan", "Kirtan"];
+const kind = item => KINDS.indexOf(item.category);
 let section = ""; // "pranami", "others", or "" for both
 const inSection = item => !section || isPranami(item) === (section === "pranami");
 let collection = ""; // chosen time of day or festival
@@ -63,9 +65,48 @@ async function loadBhajans() {
     grid.replaceChildren(el("p", "empty", t("The library could not be loaded. Please refresh the page.")));
     return;
   }
+  bhajans.sort((a, b) => kind(a) - kind(b)); // keeps the order within each kind
   fillFilters();
   render();
+  showDaily();
 }
+// ---------- Bhajan of the day and coming festivals ----------
+const dayNumber = date => Math.floor(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 864e5);
+function showDaily() {
+  const choices = bhajans.filter(item => isPranami(item) && !item.community);
+  $("dailyCard").hidden = !choices.length;
+  if (!choices.length) return;
+  const item = choices[dayNumber(new Date()) % choices.length]; // the same one for everybody, all day
+  $("dailyTitle").textContent = item.title;
+  $("dailyPreview").textContent = item.lyrics.replace(/\n+/g, "\n");
+  $("dailyOpen").href = `#bhajan/${encodeURIComponent(item.slug)}`;
+}
+const NEPALI_MONTHS = ["जनवरी", "फेब्रुअरी", "मार्च", "अप्रिल", "मे", "जुन", "जुलाई", "अगस्ट", "सेप्टेम्बर", "अक्टोबर", "नोभेम्बर", "डिसेम्बर"];
+function showFestivals(all) {
+  const today = dayNumber(new Date());
+  const coming = window.FESTIVALS
+    .map(item => ({...item, day: new Date(`${item.date}T12:00:00`)}))
+    .filter(item => dayNumber(item.day) >= today);
+  $("festivalCard").hidden = !coming.length;
+  // The next three, and always the next Pranami festival.
+  const nextPranami = coming.find(item => item.pranami);
+  const shown = all ? coming : coming.filter((item, index) => index < 3 || item === nextPranami);
+  $("festivalMore").hidden = shown.length === coming.length;
+  $("festivalList").replaceChildren(...shown.map(item => {
+    const row = el("li", item.pranami ? "pranami" : "");
+    const left = dayNumber(item.day) - today;
+    const language = document.documentElement.lang;
+    const when = language === "ne" // many browsers have no Nepali month names
+      ? `${item.day.getDate()} ${NEPALI_MONTHS[item.day.getMonth()]} ${item.day.getFullYear()}`
+      : item.day.toLocaleDateString(language, {day: "numeric", month: "long", year: "numeric"});
+    row.append(el("strong", "", t(item.name)), el("span", "muted",
+      `${when} · ${left ? t(left === 1 ? "tomorrow" : "in {n} days", {n: left}) : t("today")}`));
+    return row;
+  }));
+}
+$("festivalMore").addEventListener("click", () => showFestivals(true));
+showFestivals(false);
+
 function fillFilters() {
   for (const [field, select] of Object.entries(filters)) {
     const chosen = select.value;
@@ -81,8 +122,9 @@ function fillFilters() {
   document.querySelectorAll("[data-section]").forEach(tab =>
     tab.setAttribute("aria-pressed", tab.dataset.section === section));
   // Pressing a chosen chip again switches it off.
-  const chip = (name, pressed, choose) => {
-    const node = el("button", "chip", t(name));
+  const chip = (name, pressed, choose, field) => {
+    const amount = bhajans.filter(item => inSection(item) && item[field] === name).length;
+    const node = el("button", amount ? "chip" : "chip none", `${t(name)} (${amount})`);
     node.type = "button";
     node.setAttribute("aria-pressed", pressed);
     node.addEventListener("click", () => {
@@ -94,9 +136,9 @@ function fillFilters() {
   };
   const deities = section ? [...filters.deity.options].map(option => option.value).filter(Boolean) : [];
   $("deityChips").replaceChildren(...deities.map(name =>
-    chip(name, filters.deity.value === name, value => { filters.deity.value = value; })));
+    chip(name, filters.deity.value === name, value => { filters.deity.value = value; }, "deity")));
   $("collections").replaceChildren(...names.map(name =>
-    chip(name, name === collection, value => { collection = value; })));
+    chip(name, name === collection, value => { collection = value; }, "collection")));
 }
 function setSection(name) {
   section = name;
@@ -239,6 +281,9 @@ function syncReader() {
   $("readerTitle").textContent = current.title;
   $("readerMeta").textContent = [current.title_en, metaText(current), current.author].filter(Boolean).join(" · ");
   showLyrics();
+  $("readerMeaning").hidden = !current.meaning;
+  $("readerMeaning").open = false;
+  $("meaningText").textContent = current.meaning || "";
   $("readerFav").textContent = favText(current);
   setTextSize(0);
   if (!reader.open) reader.showModal();
@@ -343,8 +388,8 @@ function openEditor(item) {
   $("formHeading").textContent = item ? "Edit bhajan" : "Add a bhajan";
   $("saveMessage").textContent = "";
   if (item) {
-    for (const name of ["title", "title_en", "deity", "author", "category", "language", "collection", "lyrics"]) {
-      form.elements[name].value = item[name];
+    for (const name of ["title", "title_en", "deity", "author", "category", "language", "collection", "lyrics", "meaning"]) {
+      form.elements[name].value = item[name] || "";
     }
     form.elements.published.checked = Boolean(item.published);
   }
@@ -395,8 +440,21 @@ if (adminDialog) {
 // Offline reading, on the published site only.
 if (!adminDialog && !phoneApp && "serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 
+// A greeting and blessing, once each time somebody opens the site.
+function welcome() {
+  try {
+    if (sessionStorage.getItem("bhajansangrah_welcomed")) return;
+    sessionStorage.setItem("bhajansangrah_welcomed", "1");
+  } catch { /* storage blocked: greet anyway */ }
+  $("welcome").showModal();
+}
+$("welcome").addEventListener("click", event => { if (event.target === $("welcome")) $("welcome").close(); });
+
 window.bhajansReady = (async () => {
+  const sharedLink = location.hash.startsWith("#bhajan/");
+  if (!sharedLink) welcome();
   if (adminDialog) await checkAdmin();
   await loadBhajans();
   syncReader();
+  if (sharedLink) welcome(); // above the bhajan, which stays open behind it
 })();

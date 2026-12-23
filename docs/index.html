@@ -50,6 +50,21 @@
       <img class="hero-photo" src="static/img/logo.jpg" alt="Shri Raj Shyamaji" width="330" height="330">
     </section>
 
+    <section class="section today" id="today" aria-label="Today">
+      <article class="today-card" id="dailyCard">
+        <h2>Bhajan of the day</h2>
+        <p class="daily-title" id="dailyTitle">…</p>
+        <p class="preview" id="dailyPreview"></p>
+        <a class="gold-btn" id="dailyOpen" href="#library">Read</a>
+      </article>
+      <article class="today-card" id="festivalCard" hidden>
+        <h2>Coming festivals</h2>
+        <ul class="festivals" id="festivalList"></ul>
+        <button class="small-btn" id="festivalMore" type="button">Show all festivals</button>
+        <p class="muted">Dates are for Nepal. Please check Pranami dates with your temple.</p>
+      </article>
+    </section>
+
     <section class="section" id="library" tabindex="-1">
       <div class="library-head">
         <h2>Library</h2>
@@ -71,7 +86,7 @@
       <div class="collections" id="collections"></div>
       <div class="count"><span id="count" role="status"></span><button class="small-btn" id="clearFilters" type="button" hidden>Show all bhajans</button></div>
       <div class="collection-grid" id="bhajanGrid"><p class="empty">Loading the library…</p></div>
-      <noscript><ul><li><a href="bhajan/hanuman-chalisa.html">हनुमान चालीसा Hanuman Chalisa</a></li><li><a href="bhajan/om-jai-jagdish-hare.html">ॐ जय जगदीश हरे Om Jai Jagdish Hare</a></li><li><a href="bhajan/jai-ganesh-deva.html">जय गणेश देवा Jai Ganesh Deva</a></li><li><a href="bhajan/shri-ramchandra-kripalu-bhajman.html">श्री रामचन्द्र कृपालु भजमन Shri Ramchandra Kripalu Bhajman</a></li><li><a href="bhajan/payo-ji-maine-ram-ratan-dhan-payo.html">पायो जी मैंने राम रतन धन पायो Payo Ji Maine Ram Ratan Dhan Payo</a></li><li><a href="bhajan/vaishnav-jan-to.html">वैष्णव जन तो Vaishnav Jan To</a></li><li><a href="bhajan/raghupati-raghav-raja-ram.html">रघुपति राघव राजा राम Raghupati Raghav Raja Ram</a></li><li><a href="bhajan/hare-krishna-mahamantra.html">हरे कृष्ण महामन्त्र Hare Krishna Mahamantra</a></li><li><a href="bhajan/gayatri-mantra.html">गायत्री मन्त्र Gayatri Mantra</a></li><li><a href="bhajan/mahamrityunjaya-mantra.html">महामृत्युञ्जय मन्त्र Mahamrityunjaya Mantra</a></li><li><a href="bhajan/vakratunda-mahakaya.html">वक्रतुण्ड महाकाय Vakratunda Mahakaya</a></li><li><a href="bhajan/saraswati-vandana-ya-kundendu.html">सरस्वती वन्दना Saraswati Vandana (Ya Kundendu)</a></li><li><a href="bhajan/guru-mantra-gurur-brahma.html">गुरु मन्त्र Guru Mantra (Gurur Brahma)</a></li><li><a href="bhajan/prathana-for-rajshyamaji.html">प्रार्थना Prathana for Rajshyamaji</a></li><li><a href="bhajan/prannath-bhaj-re-hindi.html">प्राणनाथ भज रे Prannath Bhaj Re – Hindi</a></li><li><a href="bhajan/hami-krishna-pranami-nepali.html">हामी कृष्ण प्रणामी Hami Krishna Pranami – Nepali</a></li><li><a href="bhajan/karagre-vasate-lakshmi.html">कराग्रे वसते लक्ष्मीः Karagre Vasate Lakshmi</a></li><li><a href="bhajan/aarti-kunj-bihari-ki.html">आरती कुंजबिहारी की Aarti Kunj Bihari Ki</a></li><li><a href="bhajan/om-jai-shiv-omkara.html">ॐ जय शिव ओंकारा Om Jai Shiv Omkara</a></li><li><a href="bhajan/aarti-kije-hanuman-lala-ki.html">आरती कीजै हनुमान लला की Aarti Kije Hanuman Lala Ki</a></li><li><a href="bhajan/shri-vijiya-abhinand-ki-aarti.html">श्री विजिया अभिनंदकी आरती Shri Vijiya Abhinand Ki Aarti</a></li><li><a href="bhajan/kripanidh-sundarvar-syam-bhog.html">कृपानिध सुंदरवर स्याम (भोग) Kripanidh Sundarvar Syam (Bhog)</a></li><li><a href="bhajan/vari-re-vari-mere-pyare.html">वारी रे वारी मेरे प्यारे Vari Re Vari Mere Pyare</a></li><li><a href="bhajan/pehele-aap-pehechano-re-sadho.html">पेहेले आप पेहेचानो रे साधो Pehele Aap Pehechano Re Sadho</a></li><li><a href="bhajan/bind-mein-sindh-samaya-re-sadho.html">बिंदमें सिंध समाया रे साधो Bind Mein Sindh Samaya Re Sadho</a></li><li><a href="bhajan/sadho-bhai-chinho-sabad-koi-chinho.html">साधो भाई चीन्हो, सबद कोई चीन्हो Sadho Bhai Chinho Sabad Koi Chinho</a></li><li><a href="bhajan/ras-magan-bhai-so-kya-gave.html">रस मगन भई सो क्या गावे Ras Magan Bhai So Kya Gave</a></li><li><a href="bhajan/dhan-dhan-e-din-sath-anand-aayo.html">धन धन ए दिन साथ आनंद आयो Dhan Dhan E Din Sath Anand Aayo</a></li><li><a href="bhajan/kari-kamari-re-mokon-pyari-lagi-tun.html">कारी कामरी रे, मोकों प्यारी लागी तूं Kari Kamari Re Mokon Pyari Lagi Tun</a></li><li><a href="bhajan/aaj-vadhai-vraj-ghar-ghar.html">आज वधाई व्रज घर घर Aaj Vadhai Vraj Ghar Ghar</a></li></ul></noscript>
+      <noscript><ul><li><a href="bhajan/hanuman-chalisa.html">हनुमान चालीसा Hanuman Chalisa</a></li><li><a href="bhajan/om-jai-jagdish-hare.html">ॐ जय जगदीश हरे Om Jai Jagdish Hare</a></li><li><a href="bhajan/jai-ganesh-deva.html">जय गणेश देवा Jai Ganesh Deva</a></li><li><a href="bhajan/shri-ramchandra-kripalu-bhajman.html">श्री रामचन्द्र कृपालु भजमन Shri Ramchandra Kripalu Bhajman</a></li><li><a href="bhajan/payo-ji-maine-ram-ratan-dhan-payo.html">पायो जी मैंने राम रतन धन पायो Payo Ji Maine Ram Ratan Dhan Payo</a></li><li><a href="bhajan/vaishnav-jan-to.html">वैष्णव जन तो Vaishnav Jan To</a></li><li><a href="bhajan/raghupati-raghav-raja-ram.html">रघुपति राघव राजा राम Raghupati Raghav Raja Ram</a></li><li><a href="bhajan/hare-krishna-mahamantra.html">हरे कृष्ण महामन्त्र Hare Krishna Mahamantra</a></li><li><a href="bhajan/gayatri-mantra.html">गायत्री मन्त्र Gayatri Mantra</a></li><li><a href="bhajan/mahamrityunjaya-mantra.html">महामृत्युञ्जय मन्त्र Mahamrityunjaya Mantra</a></li><li><a href="bhajan/vakratunda-mahakaya.html">वक्रतुण्ड महाकाय Vakratunda Mahakaya</a></li><li><a href="bhajan/saraswati-vandana-ya-kundendu.html">सरस्वती वन्दना Saraswati Vandana (Ya Kundendu)</a></li><li><a href="bhajan/guru-mantra-gurur-brahma.html">गुरु मन्त्र Guru Mantra (Gurur Brahma)</a></li><li><a href="bhajan/prathana-for-rajshyamaji.html">प्रार्थना Prarthana for Shri Raj Shyamaji</a></li><li><a href="bhajan/prannath-bhaj-re-hindi.html">प्राणनाथ भज रे Prannath Bhaj Re</a></li><li><a href="bhajan/hami-krishna-pranami-nepali.html">हामी कृष्ण प्रणामी Hami Krishna Pranami</a></li><li><a href="bhajan/karagre-vasate-lakshmi.html">कराग्रे वसते लक्ष्मीः Karagre Vasate Lakshmi</a></li><li><a href="bhajan/aarti-kunj-bihari-ki.html">आरती कुंजबिहारी की Aarti Kunj Bihari Ki</a></li><li><a href="bhajan/om-jai-shiv-omkara.html">ॐ जय शिव ओंकारा Om Jai Shiv Omkara</a></li><li><a href="bhajan/aarti-kije-hanuman-lala-ki.html">आरती कीजै हनुमान लला की Aarti Kije Hanuman Lala Ki</a></li><li><a href="bhajan/shri-vijiya-abhinand-ki-aarti.html">श्री विजिया अभिनंदकी आरती Shri Vijiya Abhinand Ki Aarti</a></li><li><a href="bhajan/kripanidh-sundarvar-syam-bhog.html">कृपानिध सुंदरवर स्याम (भोग) Kripanidh Sundarvar Syam (Bhog)</a></li><li><a href="bhajan/vari-re-vari-mere-pyare.html">वारी रे वारी मेरे प्यारे Vari Re Vari Mere Pyare</a></li><li><a href="bhajan/pehele-aap-pehechano-re-sadho.html">पेहेले आप पेहेचानो रे साधो Pehele Aap Pehechano Re Sadho</a></li><li><a href="bhajan/bind-mein-sindh-samaya-re-sadho.html">बिंदमें सिंध समाया रे साधो Bind Mein Sindh Samaya Re Sadho</a></li><li><a href="bhajan/sadho-bhai-chinho-sabad-koi-chinho.html">साधो भाई चीन्हो, सबद कोई चीन्हो Sadho Bhai Chinho Sabad Koi Chinho</a></li><li><a href="bhajan/ras-magan-bhai-so-kya-gave.html">रस मगन भई सो क्या गावे Ras Magan Bhai So Kya Gave</a></li><li><a href="bhajan/dhan-dhan-e-din-sath-anand-aayo.html">धन धन ए दिन साथ आनंद आयो Dhan Dhan E Din Sath Anand Aayo</a></li><li><a href="bhajan/kari-kamari-re-mokon-pyari-lagi-tun.html">कारी कामरी रे, मोकों प्यारी लागी तूं Kari Kamari Re Mokon Pyari Lagi Tun</a></li><li><a href="bhajan/aaj-vadhai-vraj-ghar-ghar.html">आज वधाई व्रज घर घर Aaj Vadhai Vraj Ghar Ghar</a></li></ul></noscript>
     </section>
 
     <section class="section about" id="about">
@@ -84,6 +99,15 @@
   </main>
 
   <footer><span>© <span id="year"></span> BhajanSangrah</span><span lang="hi">श्रद्धा • भक्ति • शांति</span><a href="privacy.html">Privacy</a></footer>
+
+  <dialog class="welcome" id="welcome" aria-labelledby="welcomeTitle">
+    <img src="static/img/logo-small.jpg" alt="" width="96" height="96">
+    <h2 id="welcomeTitle">🙏 Pranam ji 🙏</h2>
+    <p>May the blessing of Shri Raj Shyamaji always be with you and your family.</p>
+    <p>May your home be filled with peace, good health, love and happiness.</p>
+    <p class="welcome-signs" aria-hidden="true">😇 🌸 ✨</p>
+    <button class="gold-btn" data-close type="button">Pranam 🙏</button>
+  </dialog>
 
   <dialog class="reader" id="reader" aria-labelledby="readerTitle">
     <div class="reader-bar">
@@ -101,6 +125,10 @@
       <button class="small-btn" id="romanToggle" type="button">In English letters</button>
       <button class="small-btn" id="reportOpen" type="button" hidden>Report a mistake</button>
     </div>
+    <details class="meaning" id="readerMeaning" hidden>
+      <summary>Simple meaning (in Nepali)</summary>
+      <p id="meaningText" lang="ne"></p>
+    </details>
     <div id="readerLyrics" class="lyrics"></div>
   </dialog>
 
@@ -223,6 +251,7 @@
 
   <script src="static/js/lang.js"></script>
   <script src="static/js/roman.js"></script>
+  <script src="static/js/festivals.js"></script>
   <script src="static/js/app.js"></script>
   <script type="module" src="static/js/account.js"></script>
 </body>

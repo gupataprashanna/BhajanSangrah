@@ -80,6 +80,7 @@ dialog { background: var(--panel); color: var(--text); border: 1px solid var(--g
 dialog.admin { width: min(560px, calc(100% - 24px)); }
 dialog::backdrop { background: rgba(0, 0, 0, .8); }
 .close { background: none; border: 0; color: var(--gold); font-size: 30px; line-height: 1; padding: 4px 10px; }
+dialog.admin h2 { padding-right: 44px; } /* room for the close button */
 .admin > .close { position: absolute; right: 12px; top: 12px; }
 .reader { padding-top: 0; }
 .reader-bar { position: sticky; top: 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: var(--panel); padding: 14px 0; margin-bottom: 14px; border-bottom: 1px solid var(--line); }

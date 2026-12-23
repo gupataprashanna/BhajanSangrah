@@ -48,7 +48,7 @@
     "Shri Raj Shyamaji": ["श्री राज श्यामाजी", "श्री राज श्यामाजी"], "Mahamati Prannath": ["महामति प्राणनाथ", "महामति प्राणनाथ"],
     "Everything": ["सभी", "सबै"], "Pranami": ["प्रणामी", "प्रणामी"], "Morning prayer": ["प्रातः प्रार्थना", "बिहानी प्रार्थना"],
     "Evening aarti": ["संध्या आरती", "साँझको आरती"], "Janmashtami": ["जन्माष्टमी", "जन्माष्टमी"], "Shivaratri": ["शिवरात्रि", "शिवरात्रि"],
-    "Navaratri": ["नवरात्रि", "नवरात्रि"], "Ganesh Chaturthi": ["गणेश चतुर्थी", "गणेश चतुर्थी"],
+    "Navaratri": ["नवरात्रि", "नवरात्रि"], "Dashain": ["दशैं", "दशैं"], "Tihar": ["तिहार", "तिहार"], "Teej": ["तीज", "तीज"], "Ganesh Chaturthi": ["गणेश चतुर्थी", "गणेश चतुर्थी"],
     // Account
     "Create your account": ["अपना खाता बनाएँ", "आफ्नो खाता खोल्नुहोस्"], "Create account": ["खाता बनाएँ", "खाता खोल्नुहोस्"],
     "Keep your favourites on all your devices and add your own bhajans.":
@@ -110,7 +110,11 @@
   const CODES = ["en", "hi", "ne"];
   let code = null;
   try { code = localStorage.getItem("bhajansangrah_language"); } catch { /* storage blocked */ }
-  if (!CODES.includes(code)) code = CODES.find(c => (navigator.language || "").toLowerCase().startsWith(c)) || "en";
+  if (!CODES.includes(code)) {
+    // First visit: Nepali in Nepal, even on phones set to English; otherwise the phone's own language.
+    const inNepal = /^Asia\/Kath?mandu$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone);
+    code = inNepal ? "ne" : CODES.find(c => (navigator.language || "").toLowerCase().startsWith(c)) || "en";
+  }
   const column = CODES.indexOf(code) - 1;
 
   window.t = (text, values = {}) => {

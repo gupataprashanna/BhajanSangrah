@@ -19,9 +19,9 @@ DB_PATH = INSTANCE_DIR / "bhajansangrah.db"
 SEED_PATH = BASE_DIR / "data" / "bhajans.json"
 
 CATEGORIES = ["Bhajan", "Aarti", "Chalisa", "Mantra", "Stotra", "Kirtan"]
-LANGUAGES = ["Hindi", "Sanskrit", "Nepali", "Gujarati", "Awadhi", "Braj", "Other"]
+LANGUAGES = ["Nepali", "Hindi", "Sanskrit", "Gujarati", "Awadhi", "Braj", "Other"]
 COLLECTIONS = ["Pranami", "Morning prayer", "Evening aarti", "Janmashtami", "Shivaratri", "Navaratri",
-               "Ganesh Chaturthi"]
+               "Dashain", "Tihar", "Teej", "Ganesh Chaturthi"]
 # Field name -> maximum length
 TEXT_FIELDS = {"title": 200, "title_en": 200, "deity": 100, "author": 200, "lyrics": 50000}
 PUBLIC_FIELDS = ["slug", "title", "title_en", "deity", "category", "language", "collection", "author", "lyrics"]

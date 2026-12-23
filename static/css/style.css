@@ -25,7 +25,7 @@ button { cursor: pointer; }
 .topbar { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 6%; background: #0c0a08; border-bottom: 1px solid var(--line); }
 .brand { display: flex; align-items: center; gap: 10px; font: 700 19px/1.2 var(--display); }
 .brand small { display: block; color: var(--muted); font: 13px/1.4 var(--verse); }
-.logo { flex: none; }
+.logo { flex: none; border-radius: 50%; border: 1px solid var(--gold); }
 #languageSelect { margin-left: auto; padding: 7px 8px; font-size: 14px; }
 nav { display: flex; align-items: center; gap: 26px; }
 nav a:hover { color: var(--gold); }
@@ -37,11 +37,11 @@ nav a:hover { color: var(--gold); }
 .gold-btn { display: inline-block; background: var(--gold); border: 0; color: #211707; border-radius: 4px; padding: 12px 22px; font-weight: 600; }
 .gold-btn:hover { background: var(--gold-light); }
 
-.hero { position: relative; overflow: hidden; padding: 64px 6%; border-bottom: 1px solid var(--line); background: radial-gradient(ellipse at 78% 45%, rgba(151, 105, 36, .22), transparent 40%); }
-.hero-content { position: relative; z-index: 1; max-width: 660px; }
+.hero { display: flex; justify-content: space-between; align-items: center; gap: 40px; padding: 64px 6%; border-bottom: 1px solid var(--line); background: radial-gradient(ellipse at 78% 45%, rgba(151, 105, 36, .22), transparent 40%); }
+.hero-content { max-width: 660px; }
 h1 { font: 600 clamp(32px, 5vw, 56px)/1.2 var(--display); margin: 0 0 18px; }
 .hero-copy { color: var(--muted); font-size: 18px; max-width: 520px; margin: 0 0 28px; }
-.hero-symbol { position: absolute; right: 7%; top: 50%; transform: translateY(-50%); width: clamp(200px, 26vw, 330px); height: auto; opacity: .55; }
+.hero-photo { flex: none; width: clamp(230px, 27vw, 330px); height: auto; border-radius: 50%; border: 5px solid var(--gold); }
 
 .section { max-width: 1180px; margin: auto; padding: 60px 24px; }
 h2 { font: 600 30px/1.3 var(--display); margin: 0 0 20px; }
@@ -110,7 +110,9 @@ button:disabled { opacity: .6; cursor: wait; }
 
 @media (max-width: 600px) {
   .hero { padding: 40px 6%; }
-  .hero-symbol { right: -14%; opacity: .22; }
+  /* The photo sits above the words, never behind them. */
+  .hero { flex-direction: column-reverse; align-items: flex-start; gap: 24px; }
+  .hero-photo { width: 170px; border-width: 3px; align-self: center; }
   .logo { width: 36px; height: 36px; }
   .toolbar select, .toolbar button { flex: 1 1 40%; }
   /* Same menu as on a computer, on its own row. Only the menu row stays on screen while scrolling. */

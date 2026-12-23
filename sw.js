@@ -1,9 +1,9 @@
 // Offline reading for the published site. build_static.py copies this file into docs/.
 // The newest copy is always fetched first; the saved copy is used only without internet.
-const CACHE = "bhajansangrah-v3";
+const CACHE = "bhajansangrah-v4";
 const FILES = ["./", "bhajans.json", "static/css/style.css", "static/js/app.js", "static/js/lang.js", "static/js/roman.js", "static/js/account.js",
   "static/js/firebase-config.js", "static/manifest.json",
-  "static/img/logo.svg", "static/img/icon.svg", "static/img/icon-192.png"];
+  "static/img/logo.jpg", "static/img/logo-small.jpg", "static/img/icon-192.png"];
 
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES)).then(() => self.skipWaiting()));

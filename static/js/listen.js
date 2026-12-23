@@ -42,7 +42,9 @@
     setEnd();
   }));
   player.addEventListener("play", () => { setEnd(); show(); });
-  player.addEventListener("pause", () => { endAt = 0; show(); }); // a finished timer must not stop the next song
+  player.addEventListener("waiting", () => { message.textContent = t("Please wait…"); });
+  player.addEventListener("playing", () => { message.textContent = ""; });
+  player.addEventListener("pause", () => { endAt = 0; message.textContent = ""; show(); }); // a finished timer must not stop the next song
   // "timeupdate" keeps coming while the phone's screen is off, when ordinary timers sleep.
   player.addEventListener("timeupdate", () => {
     if (!endAt) return;

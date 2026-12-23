@@ -42,6 +42,7 @@ if (firebaseConfig.apiKey) {
 }
 
 async function start() {
+  await window.bhajansReady; // on slow phones the bhajans come first, then the sign-in code
   const [{initializeApp}, A, F] = await Promise.all(
     ["app", "auth", "firestore-lite"].map(name => import(`${SDK}firebase-${name}.js`)));
   const app = initializeApp(firebaseConfig);

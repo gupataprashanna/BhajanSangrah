@@ -355,7 +355,7 @@ if (adminDialog) {
 // Offline reading, on the published site only.
 if (!adminDialog && !phoneApp && "serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 
-(async () => {
+window.bhajansReady = (async () => {
   if (adminDialog) await checkAdmin();
   await loadBhajans();
   syncReader();

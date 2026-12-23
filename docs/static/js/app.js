@@ -264,7 +264,10 @@ function render() {
       document.querySelector(`[data-section="${name}"]`).focus({preventScroll: true});
       $("library").scrollIntoView();
     });
-    return [...list.slice(0, FEW).map(card), more];
+    // Two bhajans from visitors come first, so people can see what was added.
+    const added = list.filter(item => community.includes(item)).slice(0, 2);
+    const rest = list.filter(item => !added.includes(item));
+    return [...[...added, ...rest].slice(0, FEW).map(card), more];
   };
   grid.replaceChildren(...(pranami.length && others.length
     ? (first === "pranami" ? [["Pranami bhajans", pranami], ["All Hindu deities", others]]

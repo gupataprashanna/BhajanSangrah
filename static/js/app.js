@@ -12,12 +12,14 @@ let community = []; // approved bhajans added by visitors (from account.js)
 let isAdmin = false;
 let showFavorites = false;
 // Always offered, even while empty, so people can see where to add aartis for each time of day.
-const DAILY = ["Pranami", "Morning aarti", "Afternoon aarti", "Evening aarti", "Night aarti"];
-const PRANAMI_DEITIES = ["Shri Raj Shyamaji", "Mahamati Prannath"];
-// A morning aarti of Shri Raj Shyamaji belongs to both Morning aarti and Pranami.
-const inCollection = (item, name) => item.collection === name
-  || (name === "Pranami" && PRANAMI_DEITIES.includes(item.deity));
-let collection = ""; // chosen collection, such as Pranami
+const DAILY = ["Morning aarti", "Afternoon aarti", "Evening aarti", "Night aarti"];
+const PRANAMI_DEITIES = ["Shri Raj Shyamaji", "Mahamati Prannath", "Shri Devchandraji"];
+const isPranami = item => item.collection === "Pranami" || PRANAMI_DEITIES.includes(item.deity);
+// Pranami deities come first in every list.
+const rank = name => PRANAMI_DEITIES.includes(name) ? PRANAMI_DEITIES.indexOf(name) : 99;
+let section = ""; // "pranami", "others", or "" for both
+const inSection = item => !section || isPranami(item) === (section === "pranami");
+let collection = ""; // chosen time of day or festival
 let roman = load("bhajansangrah_roman", false) === true; // lyrics in English letters
 let current = null; // bhajan open in the reader
 let editingId = null;
@@ -67,26 +69,43 @@ async function loadBhajans() {
 function fillFilters() {
   for (const [field, select] of Object.entries(filters)) {
     const chosen = select.value;
-    const values = [...new Set(bhajans.map(item => item[field]))].sort();
+    const values = [...new Set(bhajans.filter(inSection).map(item => item[field]))].sort((a, b) => rank(a) - rank(b) || (a < b ? -1 : 1));
     select.length = 1;
     values.forEach(value => select.add(new Option(t(value), value)));
     select.value = values.includes(chosen) ? chosen : "";
   }
-  const others = new Set(bhajans.map(item => item.collection).filter(name => name && !DAILY.includes(name)));
-  const names = [...DAILY, ...[...others].sort()];
+  const festivals = new Set(bhajans.filter(inSection).map(item => item.collection)
+    .filter(name => name && name !== "Pranami" && !DAILY.includes(name)));
+  const names = [...DAILY, ...[...festivals].sort()];
   if (!names.includes(collection)) collection = "";
-  $("collections").replaceChildren(...["", ...names].map(name => {
-    const chip = el("button", "chip", t(name || "Everything"));
-    chip.type = "button";
-    chip.setAttribute("aria-pressed", name === collection);
-    chip.addEventListener("click", () => {
-      collection = name;
+  document.querySelectorAll("[data-section]").forEach(tab =>
+    tab.setAttribute("aria-pressed", tab.dataset.section === section));
+  // Pressing a chosen chip again switches it off.
+  const chip = (name, pressed, choose) => {
+    const node = el("button", "chip", t(name));
+    node.type = "button";
+    node.setAttribute("aria-pressed", pressed);
+    node.addEventListener("click", () => {
+      choose(pressed ? "" : name);
       fillFilters();
       render();
     });
-    return chip;
-  }));
+    return node;
+  };
+  const deities = section ? [...filters.deity.options].map(option => option.value).filter(Boolean) : [];
+  $("deityChips").replaceChildren(...deities.map(name =>
+    chip(name, filters.deity.value === name, value => { filters.deity.value = value; })));
+  $("collections").replaceChildren(...names.map(name =>
+    chip(name, name === collection, value => { collection = value; })));
 }
+function setSection(name) {
+  section = name;
+  fillFilters();
+  render();
+}
+document.querySelectorAll("[data-section]").forEach(tab =>
+  tab.addEventListener("click", () => setSection(tab.dataset.section)));
+$("heroPranami").addEventListener("click", () => setSection("pranami"));
 
 function render() {
   const typed = searchInput.value.toLowerCase().split(/\s+/).filter(Boolean);
@@ -94,19 +113,19 @@ function render() {
   const words = (useful.length ? useful : typed).map(simplify);
   const items = bhajans.filter(item => {
     if (showFavorites && !favorites.has(item.slug)) return false;
-    if (collection && !inCollection(item, collection)) return false;
+    if (!inSection(item) || (collection && item.collection !== collection)) return false;
     for (const [field, select] of Object.entries(filters)) {
       if (select.value && item[field] !== select.value) return false;
     }
     const text = simplify([item.title, item.title_en, item.deity, item.category, item.collection, item.author, item.lyrics].join(" "));
     return words.every(word => text.includes(word));
   });
-  const filtered = showFavorites || collection || words.length > 0 || Object.values(filters).some(select => select.value);
+  const filtered = showFavorites || section || collection || words.length > 0 || Object.values(filters).some(select => select.value);
   $("count").textContent = filtered
     ? t("Showing {n} of {m}", {n: items.length, m: bhajans.length}) : t("{n} bhajans", {n: bhajans.length});
   $("clearFilters").hidden = !filtered;
   if (!items.length) {
-    const emptyCollection = collection && !bhajans.some(item => inCollection(item, collection));
+    const emptyCollection = collection && !bhajans.some(item => inSection(item) && item.collection === collection);
     if (emptyCollection) {
       grid.replaceChildren(el("p", "empty", t("No bhajan here yet. If you know one, press + Add your bhajan.")));
       return;
@@ -116,7 +135,13 @@ function render() {
       : "No bhajan matches. Try another spelling or clear the filters.")));
     return;
   }
-  grid.replaceChildren(...items.map(card));
+  // Pranami bhajans come first; the headings appear only when both kinds are listed.
+  const pranami = items.filter(isPranami);
+  const others = items.filter(item => !isPranami(item));
+  const heading = text => el("h3", "group-title", t(text));
+  grid.replaceChildren(...(pranami.length && others.length
+    ? [heading("Pranami bhajans"), ...pranami.map(card), heading("Other deities"), ...others.map(card)]
+    : items.map(card)));
 }
 
 function card(item) {
@@ -181,7 +206,10 @@ searchInput.addEventListener("input", () => {
   clearTimeout(searchTimer);
   searchTimer = setTimeout(render, 150);
 });
-Object.values(filters).forEach(select => select.addEventListener("change", render));
+Object.values(filters).forEach(select => select.addEventListener("change", () => {
+  fillFilters();
+  render();
+}));
 function setShowFavorites(value) {
   showFavorites = value;
   $("favoritesToggle").setAttribute("aria-pressed", value);
@@ -192,6 +220,7 @@ $("clearFilters").addEventListener("click", () => {
   searchInput.value = "";
   Object.values(filters).forEach(select => { select.value = ""; });
   collection = "";
+  section = "";
   fillFilters();
   setShowFavorites(false);
   searchInput.focus();

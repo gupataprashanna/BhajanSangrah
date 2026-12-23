@@ -16,12 +16,13 @@ const local = {
 const MESSAGES = {
   "auth/invalid-credential": "The name or password is not correct. If you are new, press “I am new here” below.",
   "auth/user-not-found": "The name or password is not correct. If you are new, press “I am new here” below.",
+  "app/bad-password": "The password you use now is not correct.",
   "auth/wrong-password": "The name or password is not correct.",
   "auth/invalid-email": "Please enter a valid email address.",
   "auth/email-already-in-use": "Someone already uses this name. Add a number or surname, for example Ram Sharma 25. If it is your account, press “I already have an account”.",
   "app/bad-name": "Please write a name with 2 to 40 letters.",
   "auth/missing-password": "Please write a password.",
-  "app/no-reset": "To reset a password, type the email you signed up with. An account made with only a name cannot be reset.",
+  "app/no-reset": "Type the email of your account above, then press this button again. An account with only a name can be reset only if you added an email in My account.",
   "auth/weak-password": "Please use a longer password, at least 6 characters.",
   "auth/password-does-not-meet-requirements": "Please choose a stronger password.",
   "auth/popup-blocked": "Your browser blocked the sign-in window. Allow pop-ups and try again.",
@@ -253,6 +254,9 @@ async function start() {
       return;
     }
     showName(user);
+    $("passwordSection").hidden = !user.providerData.some(entry => entry.providerId === "password");
+    $("addEmailBox").hidden = !user.email?.endsWith(USERNAME_DOMAIN);
+    sayPassword("");
     sync(user.uid).catch(error => console.error("Favourites could not be loaded", error));
     if (submitAfterSignIn) openSubmit();
     if ($("accountDialog").open) loadLists().catch(error => console.error("Lists could not be loaded", error));
@@ -319,7 +323,7 @@ async function start() {
       await A.sendEmailVerification(user);
       return say("Account created. Please open the link we sent to your email.");
     }
-    say("Account created. Please write down your name and password: the password cannot be reset.");
+    say("Account created. Please write down your name and password. To be able to reset it, add your email in My account.");
     await A.updateProfile(user, {displayName: name});
     showName(user);
   }
@@ -344,6 +348,39 @@ async function start() {
     await A.sendPasswordResetEmail(auth, await address());
     sayEmail("If this email has an account, a reset link is on its way.");
   }, sayEmail));
+
+  // ---------- Changing the password, and adding an email so that it can be reset ----------
+  const sayPassword = text => { $("passwordMessage").textContent = t(text); };
+  async function confirmPassword(password) {
+    const user = auth.currentUser;
+    try {
+      await A.reauthenticateWithCredential(user, A.EmailAuthProvider.credential(user.email, password));
+    } catch (error) {
+      if (["auth/invalid-credential", "auth/wrong-password"].includes(error.code)) throw {code: "app/bad-password"};
+      throw error;
+    }
+    return user;
+  }
+  $("changePasswordForm").addEventListener("submit", event => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    run($("changePasswordSend"), async () => {
+      const user = await confirmPassword(form.elements.current.value);
+      await A.updatePassword(user, form.elements.next.value);
+      form.reset();
+      sayPassword("Your password has been changed.");
+    }, sayPassword);
+  });
+  $("addEmailForm").addEventListener("submit", event => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    run($("addEmailSend"), async () => {
+      const user = await confirmPassword(form.elements.current.value);
+      await A.verifyBeforeUpdateEmail(user, form.elements.email.value.trim());
+      form.reset();
+      sayPassword("Please open the link we sent to your email. Look in the Spam folder too.");
+    }, sayPassword);
+  });
 
   // ---------- Phone ----------
   let confirmation = null;

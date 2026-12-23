@@ -42,7 +42,10 @@
       <div class="hero-content">
         <h1>Bhajans to read,<br><span class="gold">free for everyone</span></h1>
         <p class="hero-copy">Aartis, chalisas, mantras and bhajans in their original script. Open one, make the text as large as you need, and sing along.</p>
-        <a class="gold-btn" href="#library">Browse the library</a>
+        <div class="hero-actions">
+          <a class="gold-btn" href="#library" id="heroPranami">Pranami bhajans</a>
+          <a class="outline-btn" href="#library">Browse the library</a>
+        </div>
       </div>
       <img class="hero-photo" src="static/img/logo.jpg" alt="Shri Raj Shyamaji" width="330" height="330">
     </section>
@@ -52,6 +55,11 @@
         <h2>Library</h2>
         <button class="gold-btn" id="submitOpen" type="button" hidden>+ Add your bhajan</button>
       </div>
+      <div class="sections" role="group" aria-label="Collection">
+        <button type="button" data-section="" aria-pressed="true">Everything</button>
+        <button type="button" data-section="pranami" aria-pressed="false">Pranami</button>
+        <button type="button" data-section="others" aria-pressed="false">Other deities</button>
+      </div>
       <div class="toolbar">
         <input id="searchInput" type="search" aria-label="Search" placeholder="Search: हनुमान or hanuman">
         <select id="categoryFilter" aria-label="Category"><option value="">All categories</option></select>
@@ -59,10 +67,11 @@
         <select id="languageFilter" aria-label="Language"><option value="">All languages</option></select>
         <button class="outline-btn" id="favoritesToggle" type="button" aria-pressed="false">♡ Favourites</button>
       </div>
+      <div class="collections" id="deityChips"></div>
       <div class="collections" id="collections"></div>
       <div class="count"><span id="count" role="status"></span><button class="small-btn" id="clearFilters" type="button" hidden>Show all bhajans</button></div>
       <div class="collection-grid" id="bhajanGrid"><p class="empty">Loading the library…</p></div>
-      <noscript><ul><li><a href="bhajan/hanuman-chalisa.html">हनुमान चालीसा Hanuman Chalisa</a></li><li><a href="bhajan/om-jai-jagdish-hare.html">ॐ जय जगदीश हरे Om Jai Jagdish Hare</a></li><li><a href="bhajan/jai-ganesh-deva.html">जय गणेश देवा Jai Ganesh Deva</a></li><li><a href="bhajan/shri-ramchandra-kripalu-bhajman.html">श्री रामचन्द्र कृपालु भजमन Shri Ramchandra Kripalu Bhajman</a></li><li><a href="bhajan/payo-ji-maine-ram-ratan-dhan-payo.html">पायो जी मैंने राम रतन धन पायो Payo Ji Maine Ram Ratan Dhan Payo</a></li><li><a href="bhajan/vaishnav-jan-to.html">वैष्णव जन तो Vaishnav Jan To</a></li><li><a href="bhajan/raghupati-raghav-raja-ram.html">रघुपति राघव राजा राम Raghupati Raghav Raja Ram</a></li><li><a href="bhajan/hare-krishna-mahamantra.html">हरे कृष्ण महामन्त्र Hare Krishna Mahamantra</a></li><li><a href="bhajan/gayatri-mantra.html">गायत्री मन्त्र Gayatri Mantra</a></li><li><a href="bhajan/mahamrityunjaya-mantra.html">महामृत्युञ्जय मन्त्र Mahamrityunjaya Mantra</a></li><li><a href="bhajan/vakratunda-mahakaya.html">वक्रतुण्ड महाकाय Vakratunda Mahakaya</a></li><li><a href="bhajan/saraswati-vandana-ya-kundendu.html">सरस्वती वन्दना Saraswati Vandana (Ya Kundendu)</a></li><li><a href="bhajan/guru-mantra-gurur-brahma.html">गुरु मन्त्र Guru Mantra (Gurur Brahma)</a></li><li><a href="bhajan/prathana-for-rajshyamaji.html">प्रार्थना Prathana for Rajshyamaji</a></li><li><a href="bhajan/prannath-bhaj-re-hindi.html">प्राणनाथ भज रे Prannath Bhaj Re – Hindi</a></li><li><a href="bhajan/hami-krishna-pranami-nepali.html">हामी कृष्ण प्रणामी Hami Krishna Pranami – Nepali</a></li><li><a href="bhajan/karagre-vasate-lakshmi.html">कराग्रे वसते लक्ष्मीः Karagre Vasate Lakshmi</a></li><li><a href="bhajan/aarti-kunj-bihari-ki.html">आरती कुंजबिहारी की Aarti Kunj Bihari Ki</a></li><li><a href="bhajan/om-jai-shiv-omkara.html">ॐ जय शिव ओंकारा Om Jai Shiv Omkara</a></li><li><a href="bhajan/aarti-kije-hanuman-lala-ki.html">आरती कीजै हनुमान लला की Aarti Kije Hanuman Lala Ki</a></li></ul></noscript>
+      <noscript><ul><li><a href="bhajan/hanuman-chalisa.html">हनुमान चालीसा Hanuman Chalisa</a></li><li><a href="bhajan/om-jai-jagdish-hare.html">ॐ जय जगदीश हरे Om Jai Jagdish Hare</a></li><li><a href="bhajan/jai-ganesh-deva.html">जय गणेश देवा Jai Ganesh Deva</a></li><li><a href="bhajan/shri-ramchandra-kripalu-bhajman.html">श्री रामचन्द्र कृपालु भजमन Shri Ramchandra Kripalu Bhajman</a></li><li><a href="bhajan/payo-ji-maine-ram-ratan-dhan-payo.html">पायो जी मैंने राम रतन धन पायो Payo Ji Maine Ram Ratan Dhan Payo</a></li><li><a href="bhajan/vaishnav-jan-to.html">वैष्णव जन तो Vaishnav Jan To</a></li><li><a href="bhajan/raghupati-raghav-raja-ram.html">रघुपति राघव राजा राम Raghupati Raghav Raja Ram</a></li><li><a href="bhajan/hare-krishna-mahamantra.html">हरे कृष्ण महामन्त्र Hare Krishna Mahamantra</a></li><li><a href="bhajan/gayatri-mantra.html">गायत्री मन्त्र Gayatri Mantra</a></li><li><a href="bhajan/mahamrityunjaya-mantra.html">महामृत्युञ्जय मन्त्र Mahamrityunjaya Mantra</a></li><li><a href="bhajan/vakratunda-mahakaya.html">वक्रतुण्ड महाकाय Vakratunda Mahakaya</a></li><li><a href="bhajan/saraswati-vandana-ya-kundendu.html">सरस्वती वन्दना Saraswati Vandana (Ya Kundendu)</a></li><li><a href="bhajan/guru-mantra-gurur-brahma.html">गुरु मन्त्र Guru Mantra (Gurur Brahma)</a></li><li><a href="bhajan/prathana-for-rajshyamaji.html">प्रार्थना Prathana for Rajshyamaji</a></li><li><a href="bhajan/prannath-bhaj-re-hindi.html">प्राणनाथ भज रे Prannath Bhaj Re – Hindi</a></li><li><a href="bhajan/hami-krishna-pranami-nepali.html">हामी कृष्ण प्रणामी Hami Krishna Pranami – Nepali</a></li><li><a href="bhajan/karagre-vasate-lakshmi.html">कराग्रे वसते लक्ष्मीः Karagre Vasate Lakshmi</a></li><li><a href="bhajan/aarti-kunj-bihari-ki.html">आरती कुंजबिहारी की Aarti Kunj Bihari Ki</a></li><li><a href="bhajan/om-jai-shiv-omkara.html">ॐ जय शिव ओंकारा Om Jai Shiv Omkara</a></li><li><a href="bhajan/aarti-kije-hanuman-lala-ki.html">आरती कीजै हनुमान लला की Aarti Kije Hanuman Lala Ki</a></li><li><a href="bhajan/shri-vijiya-abhinand-ki-aarti.html">श्री विजिया अभिनंदकी आरती Shri Vijiya Abhinand Ki Aarti</a></li><li><a href="bhajan/kripanidh-sundarvar-syam-bhog.html">कृपानिध सुंदरवर स्याम (भोग) Kripanidh Sundarvar Syam (Bhog)</a></li><li><a href="bhajan/vari-re-vari-mere-pyare.html">वारी रे वारी मेरे प्यारे Vari Re Vari Mere Pyare</a></li><li><a href="bhajan/pehele-aap-pehechano-re-sadho.html">पेहेले आप पेहेचानो रे साधो Pehele Aap Pehechano Re Sadho</a></li><li><a href="bhajan/bind-mein-sindh-samaya-re-sadho.html">बिंदमें सिंध समाया रे साधो Bind Mein Sindh Samaya Re Sadho</a></li><li><a href="bhajan/sadho-bhai-chinho-sabad-koi-chinho.html">साधो भाई चीन्हो, सबद कोई चीन्हो Sadho Bhai Chinho Sabad Koi Chinho</a></li><li><a href="bhajan/ras-magan-bhai-so-kya-gave.html">रस मगन भई सो क्या गावे Ras Magan Bhai So Kya Gave</a></li><li><a href="bhajan/dhan-dhan-e-din-sath-anand-aayo.html">धन धन ए दिन साथ आनंद आयो Dhan Dhan E Din Sath Anand Aayo</a></li><li><a href="bhajan/kari-kamari-re-mokon-pyari-lagi-tun.html">कारी कामरी रे, मोकों प्यारी लागी तूं Kari Kamari Re Mokon Pyari Lagi Tun</a></li><li><a href="bhajan/aaj-vadhai-vraj-ghar-ghar.html">आज वधाई व्रज घर घर Aaj Vadhai Vraj Ghar Ghar</a></li></ul></noscript>
     </section>
 
     <section class="section about" id="about">
@@ -70,6 +79,7 @@
       <p>BhajanSangrah is a free collection of devotional lyrics for everyone, with a special collection for the Pranami community. There is no advertising and no audio, so it opens quickly on slow connections.</p>
       <p>You can read everything without an account. With an account, your favourites are saved and you can add your own bhajans. Each new bhajan is checked before it appears here.</p>
       <p>Wording can differ from one region or family to another. If you see a mistake, open the bhajan and press Report a mistake.</p>
+      <p><span>The verses of Mahamati Prannath follow the Tartam Sagar published by Shri 5 Navtanpuri Dham, Jamnagar:</span> <a href="https://shritartamsagar.org/" rel="noopener">shritartamsagar.org</a></p>
     </section>
   </main>
 
@@ -109,7 +119,7 @@
             <p class="form-message" id="emailMessage" role="alert"></p>
             <button class="gold-btn" id="emailSubmit" type="submit">Sign in</button>
             <button class="outline-btn" id="authSwitch" type="button"></button>
-            <button class="small-btn" id="resetPassword" type="button">Forgot password?</button>
+            <button class="outline-btn" id="resetPassword" type="button">Forgot password? Reset it</button>
           </form>
         </section>
         <button class="outline-btn" id="googleSignIn" data-provider="google" type="button">Continue with Google</button>
@@ -147,10 +157,34 @@
         <h3>Bhajans you added</h3>
         <div id="myList" class="entries"></div>
       </section>
+      <section id="passwordSection" hidden>
+        <h3>Password</h3>
+        <div class="entries">
+          <details id="addEmailBox">
+            <summary>Add an email, to reset a forgotten password</summary>
+            <p>We send a link to your email. After you open it, sign in with this email in place of your name.</p>
+            <form id="addEmailForm">
+              <label>Your email<input name="email" type="email" required maxlength="200" autocomplete="email"></label>
+              <label>Password you use now<input name="current" type="password" required autocomplete="current-password"></label>
+              <button class="gold-btn" id="addEmailSend" type="submit">Send the link</button>
+            </form>
+          </details>
+          <details>
+            <summary>Change password</summary>
+            <form id="changePasswordForm">
+              <label>Password you use now<input name="current" type="password" required autocomplete="current-password"></label>
+              <label>New password<input name="next" type="password" required minlength="6" autocomplete="new-password"></label>
+              <button class="gold-btn" id="changePasswordSend" type="submit">Change password</button>
+            </form>
+          </details>
+        </div>
+        <p class="form-message" id="passwordMessage" role="status"></p>
+      </section>
     </div>
     <p class="form-message" id="accountMessage" role="status"></p>
   </dialog>
 
+  <datalist id="deityNames"><option>Shri Raj Shyamaji</option><option>Mahamati Prannath</option><option>Shri Devchandraji</option><option>Krishna</option><option>Shiva</option><option>Ganesh</option><option>Hanuman</option><option>Ram</option><option>Vishnu</option><option>Durga</option><option>Saraswati</option><option>Lakshmi</option></datalist>
   <dialog class="admin" id="submitDialog" aria-labelledby="submitHeading">
     <button class="close" data-close type="button" aria-label="Close">×</button>
     <h2 id="submitHeading">Add your bhajan</h2>
@@ -160,7 +194,7 @@
         <label>Title<input name="title" required maxlength="200" placeholder="हनुमान चालीसा"></label>
         <label>Title in English letters<input name="title_en" maxlength="200" placeholder="Hanuman Chalisa"></label>
         <div class="two-col">
-          <label>Deity<input name="deity" maxlength="100" placeholder="Hanuman"></label>
+          <label>Deity<input name="deity" maxlength="100" placeholder="Hanuman" list="deityNames"></label>
           <label>Author<input name="author" maxlength="200" placeholder="Tulsidas"></label>
           <label>Category<select name="category"><option value="Bhajan">Bhajan</option><option value="Aarti">Aarti</option><option value="Chalisa">Chalisa</option><option value="Mantra">Mantra</option><option value="Stotra">Stotra</option><option value="Kirtan">Kirtan</option></select></label>
           <label>Language<select name="language"><option value="Nepali">Nepali</option><option value="Hindi">Hindi</option><option value="Sanskrit">Sanskrit</option><option value="Gujarati">Gujarati</option><option value="Awadhi">Awadhi</option><option value="Braj">Braj</option><option value="Other">Other</option></select></label>

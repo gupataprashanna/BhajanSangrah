@@ -9,7 +9,7 @@ Visitors can read everything without an account. An account keeps their favourit
 | Phone number | Paid per SMS | Firebase Blaze plan with a billing account |
 | Apple ID | Apple's yearly membership fee | Apple Developer Program membership |
 
-Start with Google and username/email. Add the others later. An account made with only a username has no email, so its password cannot be reset by the visitor.
+Start with Google and username/email. Add the others later. An account made with only a username has no email, so its password cannot be reset until the visitor adds an email under **Account → Password**. After opening the link in that email, they sign in with the email in place of the name.
 
 ## 1. Create the project
 
@@ -31,7 +31,7 @@ Start with Google and username/email. Add the others later. An account made with
 
 1. Publish the site (step 7) and sign in on it once.
 2. In Firebase, open **Authentication → Users** and copy your **User UID**.
-3. Put it in `moderators` in `static/js/firebase-config.js`, and in place of `PASTE-YOUR-USER-ID` in `firestore.rules`. Publish the rules again in Firebase, then publish the site again.
+3. Put it in `moderators` in `static/js/firebase-config.js`, and in the `isModerator` list in `firestore.rules`. Publish the rules again in Firebase, then publish the site again.
 
 New bhajans now appear under **Account → Waiting for your approval**, and reports of mistakes under **Mistakes reported**. Nothing a visitor sends is public until you press **Approve**.
 

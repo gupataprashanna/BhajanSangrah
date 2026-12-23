@@ -12,7 +12,7 @@ service cloud.firestore {
 
     // People who may approve bhajans. Replace with your own user ID (see ACCOUNTS.md).
     function isModerator() {
-      return request.auth != null && request.auth.uid in ['PASTE-YOUR-USER-ID'];
+      return request.auth != null && request.auth.uid in ['SYV3IgCssnZOtzRJ6pN3LWfuW3y2'];
     }
     function text(field, limit) {
       return request.resource.data[field] is string && request.resource.data[field].size() <= limit;

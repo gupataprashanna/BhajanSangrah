@@ -12,4 +12,4 @@ export const firebaseConfig = {
 export const providers = ["email"];
 
 // User IDs that see the approval list. The same IDs must be in firestore.rules, which enforces it.
-export const moderators = [];
+export const moderators = ["SYV3IgCssnZOtzRJ6pN3LWfuW3y2"];

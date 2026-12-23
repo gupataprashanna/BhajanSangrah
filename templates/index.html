@@ -94,7 +94,8 @@
       <div class="breath" id="breath"><img src="static/img/krishna.jpg" alt="Krishna playing the flute" width="220" height="220"></div>
       <p class="form-message" id="songMessage" role="status"></p>
       {% for heading in albums %}{% set group = songs | selectattr("album", "equalto", heading) | list %}
-      {% if group %}<h3 class="group-title">{{ heading }}</h3>{% endif %}
+      {% if group %}
+      <details class="more album"{% if loop.first %} open{% endif %}><summary>{{ heading }}</summary>
       <div class="songs">
         {% for s in group %}
         <article class="today-card song">
@@ -110,6 +111,8 @@
         </article>
         {% endfor %}
       </div>
+      </details>
+      {% endif %}
       {% endfor %}
       <div class="timer" role="group" aria-label="Stop by itself">
         <span>Stop by itself</span>
@@ -117,8 +120,7 @@
         {% for m in (10, 20, 30) %}<button class="chip" type="button" data-minutes="{{ m }}" aria-pressed="false">{{ m }} min</button>
         {% endfor %}
       </div>
-      <p class="muted">The sung bhajans play from the singers' and music companies' own YouTube channels. They need internet, and YouTube may show its own advertisements.</p>
-      <p class="muted"><span>Picture: Krishna Fluting, about 1675–1700, Cleveland Museum of Art (CC0).</span></p>
+      <p class="muted">Songs with the word YouTube play from YouTube. If an advertisement comes there, it is from YouTube, not from us.</p>
       <audio id="player" loop preload="none"></audio>
     </section>
     {% endif %}
@@ -136,15 +138,19 @@
       </div>
       <div class="toolbar">
         <input id="searchInput" type="search" aria-label="Search" placeholder="Search: हनुमान or hanuman">
+        <button class="outline-btn" id="favoritesToggle" type="button" aria-pressed="false">♡ Favourites</button>
+      </div>
+      <details class="more" id="moreChoices"><summary>More choices</summary>
+      <div class="toolbar">
         <select id="categoryFilter" aria-label="Category"><option value="">All categories</option></select>
         <select id="deityFilter" aria-label="Deity"><option value="">All deities</option></select>
         <select id="languageFilter" aria-label="Language"><option value="">All languages</option></select>
-        <button class="outline-btn" id="favoritesToggle" type="button" aria-pressed="false">♡ Favourites</button>
       </div>
       <div class="collections" id="deityChips"></div>
       <h3 class="chips-title">Aarti and prayer by time and festival</h3>
       <div class="collections" id="collections"></div>
-      <div class="count"><span id="count" role="status"></span><button class="small-btn" id="clearFilters" type="button" hidden>Show all bhajans</button></div>
+      </details>
+      <div class="count"><span id="count" role="status"></span><button class="small-btn" id="clearFilters" type="button" hidden>Start again</button></div>
       <div class="collection-grid" id="bhajanGrid"><p class="empty">Loading the library…</p></div>
       <noscript><ul>{% for b in bhajans %}<li><a href="bhajan/{{ b.slug }}.html">{{ b.title }} {{ b.title_en }}</a></li>{% endfor %}</ul></noscript>
     </section>
@@ -157,10 +163,11 @@
       <p>Wording can differ from one region or family to another. If you see a mistake, open the bhajan and press Report a mistake.</p>
       <p><span>The verses of Mahamati Prannath follow the Tartam Sagar published by Shri 5 Navtanpuri Dham, Jamnagar:</span> <a href="https://shritartamsagar.org/" rel="noopener">shritartamsagar.org</a></p>
       <p>The daily Pranami aartis and the Pranami festival days follow the Sewa Pooja book of the Shri Krishna Pranami Dharma Sabha, Mangaldham, Kalimpong (2012).</p>
+      <p class="muted">Picture: Krishna Fluting, about 1675–1700, Cleveland Museum of Art (CC0).</p>
     </section>
   </main>
 
-  <footer><p class="creator">🙏 <span>Created by</span> <strong class="signature">Prashanna Pranami</strong></p><span>© <span id="year"></span> BhajanSangrah</span><span lang="hi">श्रद्धा • भक्ति • शांति</span><a href="privacy.html">Privacy</a>{% if admin %}<button class="small-btn" id="adminOpen" type="button">Admin login</button>{% endif %}</footer>
+  <footer><p class="creator">🙏 <span>Created by</span> <strong class="signature">Prashanna Pranami</strong></p><span>© <span id="year"></span> BhajanSangrah · Prashanna Gupta</span><span lang="hi">श्रद्धा • भक्ति • शांति</span><a href="privacy.html">Privacy</a>{% if admin %}<button class="small-btn" id="adminOpen" type="button">Admin login</button>{% endif %}</footer>
 
   <dialog class="welcome" id="welcome" aria-labelledby="welcomeTitle">
     <img src="static/img/logo-small.jpg" alt="" width="96" height="96">

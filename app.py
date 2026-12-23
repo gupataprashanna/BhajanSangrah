@@ -18,7 +18,8 @@ INSTANCE_DIR = Path(os.environ.get("BHAJAN_INSTANCE", BASE_DIR / "instance"))
 DB_PATH = INSTANCE_DIR / "bhajansangrah.db"
 SEED_PATH = BASE_DIR / "data" / "bhajans.json"
 SONGS_PATH = BASE_DIR / "data" / "songs.json"
-ALBUMS = ["Hindi Krishna bhajans", "Pranami and Nepali bhajans", "Bhojpuri Krishna bhajans", "Quiet music", "Sung bhajans"]
+ALBUMS = ["Krishna songs without YouTube", "Quiet music", "Pranami and Nepali bhajans", "Hindi Krishna bhajans",
+          "Bhojpuri Krishna bhajans", "Sung bhajans"]
 
 CATEGORIES = ["Bhajan", "Aarti", "Chalisa", "Mantra", "Stotra", "Kirtan"]
 LANGUAGES = ["Nepali", "Hindi", "Sanskrit", "Gujarati", "Awadhi", "Braj", "Bhojpuri", "Other"]

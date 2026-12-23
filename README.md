@@ -113,9 +113,13 @@ The starting texts are traditional or by poets whose work is long out of copyrig
 
 The verses of Mahamati Prannath follow the [Tartam Sagar](https://shritartamsagar.org/) published by Shri 5 Navtanpuri Dham, Jamnagar. The simple meanings in Nepali were written for this site; they are a reading aid, not an official translation.
 
+## Sources of the longer texts
+
+Bhanubhakta Acharya's Bhaktamala is from [Wikisource](https://wikisource.org/wiki/भक्तमाला), with seven clear typing mistakes corrected. Madhurashtakam was compared with Sanskrit Wikisource and Bhakti Bharat.
+
 ## Music and Bhojpuri sources
 
-The songs are listed in the `songs` table of the database and in `data/songs.json`. The four quiet pieces were made for this site; their files are `static/audio/<slug>.mp3`. The sung bhajans play from the singers' and music companies' own YouTube channels through YouTube's player; no copy is kept here. To add one, put its YouTube ID in the `video` column and one of the names in `ALBUMS` (`app.py`) in `album`.
+The songs are listed in the `songs` table of the database and in `data/songs.json`. The four quiet pieces were made for this site; their files are `static/audio/<slug>.mp3`. The sung bhajans play from the singers' and music companies' own YouTube channels through YouTube's player; no copy is kept here. Three Krishna songs by DadaBhagwan ([Janmashtami 2023](https://archive.org/details/jamendo-544689), released on Jamendo under CC BY-NC-ND 3.0) are kept here as unchanged files. To add a YouTube song, put its YouTube ID in the `video` column and one of the names in `ALBUMS` (`app.py`) in `album`.
 
 The Bhojpuri songs are by Mahendar Misir (1865–1946), from [Wikisource](https://wikisource.org/wiki/Author:महेंदर_मिसिर) with clear typing mistakes corrected, and from G. A. Grierson, "Some Bhoj'puri Folk-Songs", *Journal of the Royal Asiatic Society*, 1886, pp. 236–239 (10 of 21 verses).
 

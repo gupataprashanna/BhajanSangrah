@@ -27,6 +27,7 @@ const isPranami = item => item.collection === "Pranami" || PRANAMI_DEITIES.inclu
 // Pranami deities come first in every list.
 const rank = name => PRANAMI_DEITIES.includes(name) ? PRANAMI_DEITIES.indexOf(name) : 99;
 const KINDS = ["Aarti", "Chalisa", "Mantra", "Stotra", "Bhajan", "Kirtan"];
+const FEW = 6; // bhajans of each kind on the first page
 const kind = item => KINDS.indexOf(item.category);
 let section = ""; // "pranami", "others", or "" for both
 const inSection = item => !section || isPranami(item) === (section === "pranami");
@@ -252,11 +253,24 @@ function render() {
   const pranami = items.filter(isPranami);
   const others = items.filter(item => !isPranami(item));
   const heading = text => el("h3", "group-title", t(text));
+  // The first page stays short: a few of each kind, then a button for the rest.
+  const few = list => {
+    if (filtered || list.length <= FEW) return list.map(card);
+    const more = el("button", "outline-btn see-all", t("See all {n}", {n: list.length}));
+    more.type = "button";
+    more.addEventListener("click", () => {
+      const name = isPranami(list[0]) ? "pranami" : "others";
+      setSection(name);
+      document.querySelector(`[data-section="${name}"]`).focus({preventScroll: true});
+      $("library").scrollIntoView();
+    });
+    return [...list.slice(0, FEW).map(card), more];
+  };
   grid.replaceChildren(...(pranami.length && others.length
     ? (first === "pranami" ? [["Pranami bhajans", pranami], ["All Hindu deities", others]]
       : [["All Hindu deities", others], ["Pranami bhajans", pranami]])
-      .flatMap(([title, list]) => [heading(title), ...list.map(card)])
-    : items.map(card)));
+      .flatMap(([title, list]) => [heading(title), ...few(list)])
+    : few(items)));
 }
 
 function card(item) {
@@ -275,7 +289,7 @@ function card(item) {
     actions.append(node);
     return node;
   };
-  button(t("Read"), () => { location.hash = `bhajan/${encodeURIComponent(item.slug)}`; })
+  button(t("Read full bhajan"), () => { location.hash = `bhajan/${encodeURIComponent(item.slug)}`; })
     .setAttribute("aria-label", `${t("Read")}: ${item.title}`);
   if (item.video) button(t("▶ Play"), () => openAndPlay(item)).setAttribute("aria-label", `${t("▶ Play")}: ${item.title}`);
   const fav = button(favText(item), () => {

@@ -82,6 +82,12 @@ input, select, textarea { background: var(--panel); border: 1px solid var(--line
 .chip[aria-pressed="true"] { background: var(--gold); color: #211707; }
 .count { display: flex; align-items: center; gap: 14px; min-height: 36px; color: var(--muted); margin: 14px 0; }
 .collection-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 18px; }
+.see-all { grid-column: 1 / -1; justify-self: center; min-width: 220px; }
+.more { margin: 16px 0; }
+.more > summary { cursor: pointer; width: fit-content; min-height: 44px; padding: 10px 20px; border: 1px solid var(--line); border-radius: 22px; color: var(--gold-light); }
+.more > summary:hover { border-color: var(--gold); }
+.more[open] > summary { margin-bottom: 16px; }
+.listen .more > summary { margin-inline: auto; }
 .bhajan-card { position: relative; display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line); border-radius: 7px; padding: 20px; min-width: 0; }
 .bhajan-card:hover { border-color: var(--gold); }
 .bhajan-card h3 { font: 22px/1.4 var(--verse); margin: 0; color: var(--gold-light); overflow-wrap: anywhere; }
@@ -215,7 +221,7 @@ button:disabled { opacity: .6; cursor: wait; }
 .song .gold-btn { min-width: 150px; }
 .song .muted { margin: 12px 0 0; }
 .timer { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; margin: 26px 0 12px; }
-.listen .group-title + .songs { margin-top: 16px; }
+.listen .album > summary { width: min(100%, 420px); font-size: 18px; }
 .song iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 8px; margin-bottom: 14px; }
 .reader-play { margin: 16px 0; }
 .reader-play iframe { display: block; width: 100%; max-width: 560px; aspect-ratio: 16 / 9; border: 0; border-radius: 8px; margin-bottom: 12px; }

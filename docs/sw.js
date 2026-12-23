@@ -1,9 +1,9 @@
 // Offline reading for the published site. build_static.py copies this file into docs/.
 // The newest copy is always fetched first; the saved copy is used only without internet.
-const CACHE = "bhajansangrah-v7";
+const CACHE = "bhajansangrah-v8";
 const FILES = ["./", "bhajans.json", "static/css/style.css", "static/js/app.js", "static/js/lang.js", "static/js/festivals.js", "static/js/roman.js", "static/js/account.js",
   "static/js/firebase-config.js", "static/manifest.json",
-  "static/img/logo.jpg", "static/img/logo-small.jpg", "static/img/icon-192.png"];
+  "static/img/logo.jpg", "static/img/krishna.jpg", "static/img/logo-small.jpg", "static/img/icon-192.png"];
 
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES)).then(() => self.skipWaiting()));
@@ -19,7 +19,7 @@ self.addEventListener("fetch", event => {
   // Never store sign-in or account traffic: only this site's own files and its fonts.
   const {origin, pathname} = new URL(event.request.url);
   const isFont = /^https:\/\/fonts\.(googleapis|gstatic)\.com$/.test(origin);
-  if (!isFont && (origin !== location.origin || pathname.startsWith("/__/"))) return;
+  if (!isFont && (origin !== location.origin || pathname.startsWith("/__/") || pathname.endsWith(".mp3"))) return;
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
     try {

@@ -147,7 +147,9 @@ button:disabled { opacity: .6; cursor: wait; }
 
 /* On computers, a faint photo of Shri Raj Shyamaji stays behind the page and behind the lyrics. */
 @media screen and (min-width: 900px) {
-  body::before { content: ""; position: fixed; z-index: -1; left: 50%; top: 54%; width: min(74vh, 680px); aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: url(../img/logo.jpg) center / cover; opacity: .1; pointer-events: none; }
+  /* Shri Rajshyamaji on the left, Krishna on the right */
+  body::before, body::after { content: ""; position: fixed; z-index: -1; left: 27%; top: 54%; width: min(66vh, 42vw, 600px); aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: url(../img/logo.jpg) center / cover; opacity: .11; pointer-events: none; }
+  body::after { left: 73%; background-image: url(../img/krishna.jpg); }
   dialog.reader { background: radial-gradient(circle at center, rgba(26, 21, 14, .9) 0 140px, var(--panel) 215px), url(../img/logo.jpg) center / 430px no-repeat var(--panel); }
 }
 @media (max-width: 600px) {
@@ -187,3 +189,17 @@ button:disabled { opacity: .6; cursor: wait; }
   dialog[open], dialog.reader[open] { position: static; width: 100%; height: auto; max-height: none; overflow: visible; border: 0; background: none; }
   .reader, .reader h2, .reader .muted { color: #000; }
 }
+
+/* Listening page */
+.listen { text-align: center; }
+.breath { width: 220px; margin: 34px auto; border-radius: 50%; box-shadow: 0 0 0 3px var(--gold), 0 0 50px rgba(217, 183, 106, .35); }
+.breath img { display: block; width: 100%; height: auto; border-radius: 50%; }
+.breath.on { animation: breath 10s ease-in-out infinite; }
+@keyframes breath { 0%, 100% { transform: scale(.88); } 45%, 55% { transform: scale(1.08); } }
+@media (prefers-reduced-motion: reduce) { .breath.on { animation: none; } }
+.songs { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+.song { display: flex; flex-direction: column; align-items: center; }
+.song > p:first-of-type { flex: 1; margin: 0 0 14px; }
+.song .gold-btn { min-width: 150px; }
+.song .muted { margin: 12px 0 0; }
+.timer { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; margin: 26px 0 12px; }

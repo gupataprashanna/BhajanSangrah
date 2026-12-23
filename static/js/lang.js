@@ -119,6 +119,18 @@
     "This is traditional, my own work, or I have permission to share it":
       ["यह पारंपरिक है, मेरी अपनी रचना है, या मुझे इसे बाँटने की अनुमति है", "यो परम्परागत हो, मेरै रचना हो, वा मसँग यसलाई बाँड्ने अनुमति छ"],
     "Send bhajan": ["भजन भेजें", "भजन पठाउनुहोस्"], "What should be corrected?": ["क्या ठीक करना है?", "के सच्याउनुपर्छ?"], "Send": ["भेजें", "पठाउनुहोस्"],
+    // Listening page
+    "🎵 Listen and rest": ["🎵 सुनें और विश्राम करें", "🎵 सुन्नुहोस् र आराम गर्नुहोस्"], "Listen and rest": ["सुनें और विश्राम करें", "सुन्नुहोस् र आराम गर्नुहोस्"],
+    "Close your eyes and breathe slowly with the circle.": ["आँखें बंद करें और गोले के साथ धीरे-धीरे साँस लें।", "आँखा बन्द गर्नुहोस् र गोलोसँगै बिस्तारै सास फेर्नुहोस्।"],
+    "▶ Play": ["▶ चलाएँ", "▶ बजाउनुहोस्"], "❚❚ Pause": ["❚❚ रोकें", "❚❚ रोक्नुहोस्"], "Recorded by": ["रिकॉर्डिंग:", "रेकर्ड:"],
+    "Stop by itself": ["अपने आप बंद हो", "आफैं बन्द होस्"], "Never": ["कभी नहीं", "नहोस्"], "10 min": ["10 मिनट", "१० मिनेट"], "20 min": ["20 मिनट", "२० मिनेट"], "30 min": ["30 मिनट", "३० मिनेट"],
+    "The music could not be played. Please check the internet.": ["संगीत नहीं चल सका। इंटरनेट देखें।", "धुन बजाउन सकिएन। इन्टरनेट हेर्नुहोस्।"],
+    "Flute, tanpura and birds, for the morning": ["बाँसुरी, तानपुरा और चिड़ियाँ, सुबह के लिए", "बाँसुरी, तानपुरा र चराको आवाज, बिहानका लागि"],
+    "Temple bells, tanpura and a soft flute, for the evening": ["मंदिर की घंटी, तानपुरा और बाँसुरी, शाम के लिए", "मन्दिरको घण्टी, तानपुरा र बाँसुरी, साँझका लागि"],
+    "River, singing bowls and a low flute, for sleep": ["नदी, सिंगिंग बाउल और बाँसुरी, नींद के लिए", "नदी, सिङ्गिङ बाउल र बाँसुरी, सुत्नका लागि"],
+    "Slow santoor and tanpura, for reading and prayer": ["धीमा संतूर और तानपुरा, पढ़ने और प्रार्थना के लिए", "बिस्तारै बज्ने सन्तुर र तानपुरा, पढ्न र प्रार्थनाका लागि"],
+    "Local musicians singing at Kamakhya temple, Assam": ["कामाख्या मंदिर, असम में गाते स्थानीय गायक", "कामाख्या मन्दिर, असममा गाउँदै गरेका स्थानीय गायकहरू"],
+    "Picture: Krishna Fluting, about 1675–1700, Cleveland Museum of Art (CC0).": ["चित्र: बाँसुरी बजाते कृष्ण, लगभग 1675–1700, Cleveland Museum of Art (CC0)।", "चित्र: बाँसुरी बजाउँदै कृष्ण, सन् १६७५–१७०० तिर, Cleveland Museum of Art (CC0)।"],
     // Password
     "Add an email, to reset a forgotten password": ["ईमेल जोड़ें, ताकि भूला पासवर्ड बदल सकें", "इमेल थप्नुहोस्, ताकि बिर्सेको पासवर्ड बदल्न सकियोस्"],
     "We send a link to your email. After you open it, sign in with this email in place of your name.":

@@ -1,6 +1,6 @@
 # BhajanSangrah · भजन संग्रह
 
-A free library of bhajan, aarti, chalisa and mantra lyrics. There is no advertising, and a small section has quiet music to rest with. Anyone can read without an account.
+A free library of bhajan, aarti, chalisa and mantra lyrics. There is no advertising, and a small section has quiet music and sung bhajans to rest with. Anyone can read without an account.
 
 **Website:** https://gupataprashanna.github.io/BhajanSangrah/  
 **Android app:** https://github.com/gupataprashanna/BhajanSangrah/releases/latest
@@ -12,6 +12,10 @@ A free library of bhajan, aarti, chalisa and mantra lyrics. There is no advertis
 - Choose what comes first, Pranami or all Hindu deities; the site remembers it
 - See a bhajan of the day, the coming festivals, and a simple meaning of each text in Nepali
 - Read lyrics in English letters, and report a mistake
+- Start the prayers for the present time of day with one button and go from one to the next
+- Read hands-free: the words move by themselves at a speed you choose, and the screen stays on
+- Open the Bhojpuri album of old Krishna songs
+- Listen to quiet music and sung bhajans, also while reading, with a timer that stops the music
 - Search in Hindi or English letters; common spellings such as "hanumaan" also work
 - Filter by category, deity and language
 - Read in large text, copy, print, or share a link to one bhajan
@@ -105,3 +109,9 @@ The dates are in `static/js/festivals.js`. Add the next year's dates once a year
 The starting texts are traditional or by poets whose work is long out of copyright. Film songs and modern bhajans usually belong to someone, so publish them only with permission.
 
 The verses of Mahamati Prannath follow the [Tartam Sagar](https://shritartamsagar.org/) published by Shri 5 Navtanpuri Dham, Jamnagar. The simple meanings in Nepali were written for this site; they are a reading aid, not an official translation.
+
+## Music and Bhojpuri sources
+
+The songs are listed in the `songs` table of the database and in `data/songs.json`; the files are `static/audio/<slug>.mp3`. The four quiet pieces were made for this site. The sung recordings come from Wikimedia Commons under CC BY-SA 3.0, with the credit and link on each card; "Yasomati-nandana" is a smaller mono copy of the original.
+
+The Bhojpuri songs are by Mahendar Misir (1865–1946), from [Wikisource](https://wikisource.org/wiki/Author:महेंदर_मिसिर) with clear typing mistakes corrected, and from G. A. Grierson, "Some Bhoj'puri Folk-Songs", *Journal of the Royal Asiatic Society*, 1886, pp. 236–239 (10 of 21 verses).

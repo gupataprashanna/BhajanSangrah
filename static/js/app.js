@@ -14,6 +14,14 @@ let showFavorites = false;
 // Always offered, even while empty, so people can see where to add aartis for each time of day.
 const DAILY = ["Morning aarti", "Afternoon aarti", "Evening aarti", "Night aarti"];
 const TIMES = {"Morning aarti": "🌅 Morning", "Afternoon aarti": "☀️ Afternoon", "Evening aarti": "🪔 Evening", "Night aarti": "🌙 Night"};
+// The order of worship for each time of day; bhajans not named here follow after these.
+const PUJA = ["jagiye-shri-prannath-prabhati", "puran-brahm-brahm-se-nyare", "mangal-aarti-sukh-ko-nidhan",
+  "dopahar-ko-rajbhog", "pan-bida",
+  "sandhya-sumiran", "aarti-jugal-kishor-ki-kije", "aarti-yahi-hai-puran-purush-par", "aarti-yah-satguru-par-kije",
+  "kanchan-thal-chahun-mukh-divla", "shri-vijiya-abhinand-ki-aarti",
+  "shayan-aarti-mara-valajine-keri", "sada-anand-mangal-mein-rahiye",
+  "karagre-vasate-lakshmi", "gayatri-mantra", "shantakaram-bhujagashayanam", "tvameva-mata", "asato-ma-sadgamaya",
+  "shubham-karoti-kalyanam-lighting-the-lamp", "om-jai-jagdish-hare", "aarti-kije-hanuman-lala-ki", "karpura-gauram"];
 const PRANAMI_DEITIES = ["Shri Raj Shyamaji", "Mahamati Prannath", "Shri Devchandraji"];
 const isPranami = item => item.collection === "Pranami" || PRANAMI_DEITIES.includes(item.deity);
 // Pranami deities come first in every list.
@@ -71,8 +79,44 @@ async function loadBhajans() {
   bhajans.sort((a, b) => kind(a) - kind(b)); // keeps the order within each kind
   fillFilters();
   render();
+  showPuja();
   showDaily();
 }
+// ---------- Puja for this time of day ----------
+let queue = []; // the bhajans of the puja that is open in the reader, in order
+const hour = new Date().getHours();
+let pujaTime = hour >= 3 && hour < 11 ? 0 : hour >= 11 && hour < 16 ? 1 : hour >= 16 && hour < 20 ? 2 : 3;
+function pujaItems() {
+  const place = item => (PUJA.indexOf(item.slug) + 1) || 99;
+  return bhajans.filter(item => item.collection === DAILY[pujaTime] && !item.community && isPranami(item) === (first === "pranami"))
+    .sort((a, b) => place(a) - place(b));
+}
+function showPuja() {
+  const items = pujaItems();
+  $("pujaCard").hidden = !bhajans.length;
+  $("pujaTimes").replaceChildren(...DAILY.map((name, index) => {
+    const node = el("button", "chip", t(TIMES[name]));
+    node.type = "button";
+    node.setAttribute("aria-pressed", index === pujaTime);
+    node.addEventListener("click", () => {
+      pujaTime = index;
+      showPuja();
+      $("pujaTimes").children[index].focus();
+    });
+    return node;
+  }));
+  $("pujaList").replaceChildren(...items.map(item => el("li", "", item.title)));
+  $("pujaStart").disabled = !items.length;
+}
+$("pujaStart").addEventListener("click", () => {
+  queue = pujaItems();
+  location.hash = `bhajan/${encodeURIComponent(queue[0].slug)}`;
+});
+$("pujaNext").addEventListener("click", () => {
+  const next = queue[queue.indexOf(current) + 1];
+  if (next) location.hash = `bhajan/${encodeURIComponent(next.slug)}`; else reader.close();
+});
+
 // ---------- Bhajan of the day and coming festivals ----------
 const dayNumber = date => Math.floor(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 864e5);
 function showDaily() {
@@ -116,6 +160,7 @@ function setFirst(value) {
   showFirst();
   showFestivals(false);
   if (bhajans.length) {
+    showPuja();
     showDaily();
     render();
   }
@@ -251,6 +296,7 @@ function toggleFavorite(item) {
 window.bhajanCommunity = {
   show(items) {
     bhajans = bhajans.filter(item => !community.includes(item)).concat(items);
+    items.forEach(item => { if (item.language === "Bhojpuri" && !item.collection) item.collection = "Bhojpuri"; });
     community = items;
     fillFilters();
     render();
@@ -304,6 +350,11 @@ function syncReader() {
     if (reader.open) reader.close();
     return;
   }
+  stopScroll();
+  const place = queue.indexOf(current);
+  if (place < 0) queue = []; // another bhajan was opened: the puja is over
+  $("pujaNext").hidden = place < 0;
+  $("pujaNext").textContent = place < queue.length - 1 ? `${t("Next")} → ${place + 1}/${queue.length}` : t("Finish 🙏");
   $("readerTitle").textContent = current.title;
   $("readerMeta").textContent = [current.title_en, metaText(current), current.author].filter(Boolean).join(" · ");
   showLyrics();
@@ -313,6 +364,7 @@ function syncReader() {
   $("readerFav").textContent = favText(current);
   setTextSize(0);
   if (!reader.open) reader.showModal();
+  keepAwake();
   reader.scrollTop = 0;
 }
 function showLyrics() {
@@ -324,6 +376,54 @@ $("romanToggle").addEventListener("click", () => {
   store("bhajansangrah_roman", roman);
   showLyrics();
 });
+// ---------- Reading without touching: the words move by themselves and the screen stays on ----------
+const SPEEDS = [8, 14, 22, 34, 50, 75]; // pixels a second
+let speed = Math.min(5, Math.max(0, Number(load("bhajansangrah_speed", 2)) || 0));
+let scrollFrame = 0;
+function showScroll() {
+  $("autoScroll").textContent = t(scrollFrame ? "❚❚ Stop moving" : "▼ Move by itself");
+  $("autoScroll").setAttribute("aria-pressed", Boolean(scrollFrame));
+}
+function stopScroll() {
+  cancelAnimationFrame(scrollFrame);
+  scrollFrame = 0;
+  showScroll();
+}
+function startScroll() {
+  let position = reader.scrollTop;
+  let before = performance.now();
+  const step = now => {
+    position += SPEEDS[speed] * Math.min(100, now - before) / 1000;
+    before = now;
+    reader.scrollTop = position;
+    if (position >= reader.scrollHeight - reader.clientHeight) return stopScroll();
+    scrollFrame = requestAnimationFrame(step);
+  };
+  scrollFrame = requestAnimationFrame(step);
+  showScroll();
+}
+$("autoScroll").addEventListener("click", () => scrollFrame ? stopScroll() : startScroll());
+function setSpeed(change) {
+  speed = Math.min(SPEEDS.length - 1, Math.max(0, speed + change));
+  store("bhajansangrah_speed", speed);
+  $("scrollSlower").disabled = speed === 0;
+  $("scrollFaster").disabled = speed === SPEEDS.length - 1;
+}
+$("scrollSlower").addEventListener("click", () => setSpeed(-1));
+$("scrollFaster").addEventListener("click", () => setSpeed(1));
+setSpeed(0);
+// Moving the page by hand takes over at once.
+for (const name of ["wheel", "touchmove"]) reader.addEventListener(name, () => scrollFrame && stopScroll(), {passive: true});
+let awake = null;
+async function keepAwake() {
+  if (awake || !reader.open || !navigator.wakeLock || document.hidden) return;
+  try {
+    awake = await navigator.wakeLock.request("screen");
+    awake.addEventListener("release", () => { awake = null; });
+    if (!reader.open) awake.release(); // closed while we were asking
+  } catch { /* battery saver: the screen follows the phone's own setting */ }
+}
+document.addEventListener("visibilitychange", keepAwake); // the phone lets go when the page is hidden
 window.bhajanReader = {current: () => current};
 function setTextSize(change) {
   textSize = Math.min(40, Math.max(14, textSize + change));
@@ -354,6 +454,9 @@ window.addEventListener("hashchange", syncReader);
 reader.addEventListener("close", () => {
   if (location.hash.startsWith("#bhajan/")) history.replaceState(null, "", "#library");
   current = null;
+  queue = [];
+  stopScroll();
+  if (awake) awake.release();
   render();
 });
 $("textSmaller").addEventListener("click", () => setTextSize(-2));

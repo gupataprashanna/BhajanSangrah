@@ -5,6 +5,7 @@
   const message = document.getElementById("songMessage");
   const songs = [...document.querySelectorAll("[data-song]")];
   const times = [...document.querySelectorAll("[data-minutes]")];
+  const readerMusic = document.getElementById("readerMusic");
   let chosen = null;
   let minutes = 0;
   let endAt = 0;
@@ -16,6 +17,7 @@
       button.textContent = t(on ? "❚❚ Pause" : "▶ Play");
       button.setAttribute("aria-pressed", on);
     });
+    readerMusic.setAttribute("aria-pressed", playing);
     document.getElementById("breath").classList.toggle("on", playing);
   }
   function setEnd() {
@@ -36,6 +38,11 @@
       if (error.name !== "AbortError") message.textContent = t("The music could not be played. Please check the internet.");
     }
   }));
+  // The same music from inside the reader: the last one chosen, or the one that suits the hour.
+  readerMusic.addEventListener("click", () => {
+    const hour = new Date().getHours();
+    (chosen || songs[hour >= 3 && hour < 11 ? 0 : hour >= 16 && hour < 20 ? 1 : hour >= 11 && hour < 16 ? 3 : 2] || songs[0]).click();
+  });
   times.forEach(button => button.addEventListener("click", () => {
     minutes = Number(button.dataset.minutes);
     times.forEach(other => other.setAttribute("aria-pressed", other === button));

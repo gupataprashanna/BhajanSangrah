@@ -116,7 +116,7 @@ dialog.welcome { width: min(430px, calc(100% - 32px)); text-align: center; borde
 .welcome #welcomeAsk .muted { font-size: 14px; margin: 0; }
 .first-switch { margin-bottom: 12px; }
 .chips-title { font-size: 15px; color: var(--gold-light); margin: 6px 0 8px; }
-.close { background: none; border: 0; color: var(--gold); font-size: 30px; line-height: 1; padding: 4px 10px; }
+.close { min-width: 44px; min-height: 44px; background: none; border: 0; color: var(--gold); font-size: 30px; line-height: 1; padding: 4px 10px; }
 dialog.admin h2 { padding-right: 44px; } /* room for the close button */
 .admin > .close { position: absolute; right: 12px; top: 12px; }
 .reader { padding-top: 0; }
@@ -177,7 +177,7 @@ button:disabled { opacity: .6; cursor: wait; }
   #languageSelect { min-height: 40px; }
   .section { padding: 36px 18px; }
   /* Lyrics use the whole phone screen. */
-  dialog.reader { width: 100%; max-width: none; height: 100vh; height: 100dvh; max-height: none; margin: 0; border: 0; border-radius: 0; padding: 0 18px calc(24px + env(safe-area-inset-bottom)); }
+  dialog.reader { width: 100%; max-width: none; height: 100vh; height: 100dvh; max-height: none; margin: 0; border: 0; border-radius: 0; padding: 0 18px; }
   .reader-bar { padding-top: calc(10px + env(safe-area-inset-top)); padding-bottom: 10px; }
   .reader-bar { gap: 6px; }
   .reader-bar .small-btn { padding: 6px 9px; }
@@ -185,10 +185,21 @@ button:disabled { opacity: .6; cursor: wait; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 @media print {
-  body > *:not(dialog[open]), .reader-bar, .reader .card-actions, .meaning:not([open]) { display: none !important; }
+  body > *:not(dialog[open]), .reader-bar, .reader-foot, .reader .card-actions, .meaning:not([open]) { display: none !important; }
   dialog[open], dialog.reader[open] { position: static; width: 100%; height: auto; max-height: none; overflow: visible; border: 0; background: none; }
   .reader, .reader h2, .reader .muted { color: #000; }
 }
+
+/* Puja for this time of day */
+.puja { grid-column: 1 / -1; border-color: var(--gold); }
+.puja ol { margin: 14px 0 18px; padding-left: 28px; font: 19px/1.8 var(--verse); }
+.puja .muted { margin: 12px 0 0; }
+.reader { padding-bottom: 0; }
+.reader-foot { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: var(--panel); border-top: 1px solid var(--line); margin-top: 26px; padding: 10px 0 calc(10px + env(safe-area-inset-bottom)); }
+.reader-foot .small-btn { min-width: 44px; min-height: 44px; padding: 6px 10px; }
+.reader-foot [aria-pressed="true"] { background: rgba(216, 182, 106, .22); border-color: var(--gold); }
+.reader-foot button:disabled { opacity: .45; cursor: default; }
+.reader-foot .gold-btn { margin-left: auto; padding: 9px 14px; white-space: nowrap; }
 
 /* Listening section */
 .listen { text-align: center; }
@@ -204,3 +215,4 @@ button:disabled { opacity: .6; cursor: wait; }
 .song .gold-btn { min-width: 150px; }
 .song .muted { margin: 12px 0 0; }
 .timer { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; margin: 26px 0 12px; }
+.listen .group-title + .songs { margin-top: 16px; }

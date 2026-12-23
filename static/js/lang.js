@@ -42,7 +42,7 @@
     // Kinds, deities and collections
     "Bhajan": ["भजन", "भजन"], "Aarti": ["आरती", "आरती"], "Chalisa": ["चालीसा", "चालीसा"], "Mantra": ["मंत्र", "मन्त्र"],
     "Stotra": ["स्तोत्र", "स्तोत्र"], "Kirtan": ["कीर्तन", "कीर्तन"], "Hindi": ["हिन्दी", "हिन्दी"], "Sanskrit": ["संस्कृत", "संस्कृत"],
-    "Nepali": ["नेपाली", "नेपाली"], "Gujarati": ["गुजराती", "गुजराती"], "Awadhi": ["अवधी", "अवधी"], "Braj": ["ब्रज", "ब्रज"], "Other": ["अन्य", "अन्य"],
+    "Nepali": ["नेपाली", "नेपाली"], "Gujarati": ["गुजराती", "गुजराती"], "Awadhi": ["अवधी", "अवधी"], "Braj": ["ब्रज", "ब्रज"], "Bhojpuri": ["भोजपुरी", "भोजपुरी"], "Other": ["अन्य", "अन्य"],
     "Hanuman": ["हनुमान", "हनुमान"], "Vishnu": ["विष्णु", "विष्णु"], "Ganesh": ["गणेश", "गणेश"], "Ram": ["राम", "राम"],
     "Krishna": ["कृष्ण", "कृष्ण"], "Shiva": ["शिव", "शिव"], "Savitr": ["सविता", "सविता"], "Saraswati": ["सरस्वती", "सरस्वती"], "Guru": ["गुरु", "गुरु"],
     "Shri Raj Shyamaji": ["श्री राज श्यामाजी", "श्री राज श्यामाजी"], "Mahamati Prannath": ["महामति प्राणनाथ", "महामति प्राणनाथ"],
@@ -119,7 +119,13 @@
     "This is traditional, my own work, or I have permission to share it":
       ["यह पारंपरिक है, मेरी अपनी रचना है, या मुझे इसे बाँटने की अनुमति है", "यो परम्परागत हो, मेरै रचना हो, वा मसँग यसलाई बाँड्ने अनुमति छ"],
     "Send bhajan": ["भजन भेजें", "भजन पठाउनुहोस्"], "What should be corrected?": ["क्या ठीक करना है?", "के सच्याउनुपर्छ?"], "Send": ["भेजें", "पठाउनुहोस्"],
-    // Listening page
+    // Puja and reading without touching
+    "Puja for this time": ["इस समय की पूजा", "अहिलेको पूजा"], "Time of day": ["समय", "समय"], "🪔 Begin the puja": ["🪔 पूजा शुरू करें", "🪔 पूजा सुरु गर्नुहोस्"],
+    "The aartis and prayers open one after another, in order.": ["आरती और प्रार्थना क्रम से एक के बाद एक खुलेंगी।", "आरती र प्रार्थना क्रमैसँग एकपछि अर्को खुल्छन्।"],
+    "Next": ["आगे", "अर्को"], "Finish 🙏": ["समाप्त 🙏", "समाप्त 🙏"], "▼ Move by itself": ["▼ अपने आप चले", "▼ आफैं सर्ने"], "❚❚ Stop moving": ["❚❚ रोकें", "❚❚ रोक्नुहोस्"],
+    "Slower": ["धीमे", "बिस्तारै"], "Faster": ["तेज़", "छिटो"], "Music": ["संगीत", "धुन"],
+    "Smaller text": ["छोटे अक्षर", "सानो अक्षर"], "Larger text": ["बड़े अक्षर", "ठूलो अक्षर"], "Main": ["मुख्य", "मुख्य"], "Krishna playing the flute": ["बाँसुरी बजाते कृष्ण", "बाँसुरी बजाउँदै कृष्ण"],
+    // Listening section
     "🎵 Listen and rest": ["🎵 सुनें और विश्राम करें", "🎵 सुन्नुहोस् र आराम गर्नुहोस्"], "Listen and rest": ["सुनें और विश्राम करें", "सुन्नुहोस् र आराम गर्नुहोस्"],
     "Close your eyes and breathe slowly with the circle.": ["आँखें बंद करें और गोले के साथ धीरे-धीरे साँस लें।", "आँखा बन्द गर्नुहोस् र गोलोसँगै बिस्तारै सास फेर्नुहोस्।"],
     "▶ Play": ["▶ चलाएँ", "▶ बजाउनुहोस्"], "❚❚ Pause": ["❚❚ रोकें", "❚❚ रोक्नुहोस्"], "Recorded by": ["रिकॉर्डिंग:", "रेकर्ड:"],
@@ -129,6 +135,11 @@
     "Temple bells, tanpura and a soft flute, for the evening": ["मंदिर की घंटी, तानपुरा और बाँसुरी, शाम के लिए", "मन्दिरको घण्टी, तानपुरा र बाँसुरी, साँझका लागि"],
     "River, singing bowls and a low flute, for sleep": ["नदी, सिंगिंग बाउल और बाँसुरी, नींद के लिए", "नदी, सिङ्गिङ बाउल र बाँसुरी, सुत्नका लागि"],
     "Slow santoor and tanpura, for reading and prayer": ["धीमा संतूर और तानपुरा, पढ़ने और प्रार्थना के लिए", "बिस्तारै बज्ने सन्तुर र तानपुरा, पढ्न र प्रार्थनाका लागि"],
+    "Quiet music": ["शांत संगीत", "शान्त सङ्गीत"], "Sung bhajans": ["गाए हुए भजन", "गाइएका भजन"],
+    "Village singer Nand, Bangaon, Bihar": ["गाँव के गायक नंद, बनगाँव, बिहार", "गाउँका गायक नन्द, बनगाँव, बिहार"],
+    "A kirtan sung in Hindi": ["हिन्दी में गाया कीर्तन", "हिन्दीमा गाइएको कीर्तन"],
+    "Krishna names in Bengali, sung by A. C. Bhaktivedanta Swami Prabhupada":
+      ["बांग्ला में कृष्ण के नाम, गायक ए. सी. भक्तिवेदान्त स्वामी प्रभुपाद", "बङ्गालीमा कृष्णका नाम, गायक ए. सी. भक्तिवेदान्त स्वामी प्रभुपाद"],
     "Local musicians singing at Kamakhya temple, Assam": ["कामाख्या मंदिर, असम में गाते स्थानीय गायक", "कामाख्या मन्दिर, असममा गाउँदै गरेका स्थानीय गायकहरू"],
     "Picture: Krishna Fluting, about 1675–1700, Cleveland Museum of Art (CC0).": ["चित्र: बाँसुरी बजाते कृष्ण, लगभग 1675–1700, Cleveland Museum of Art (CC0)।", "चित्र: बाँसुरी बजाउँदै कृष्ण, सन् १६७५–१७०० तिर, Cleveland Museum of Art (CC0)।"],
     // Password
@@ -191,7 +202,7 @@
       if (node.parentElement.closest(".brand")) continue; // the site's name stays the same
       if (text && t(text) !== text) node.data = node.data.replace(/\S[\s\S]*\S|\S/, () => t(text));
     }
-    for (const name of ["placeholder", "aria-label"]) {
+    for (const name of ["placeholder", "aria-label", "alt"]) {
       document.querySelectorAll(`[${name}]`).forEach(node => node.setAttribute(name, t(node.getAttribute(name))));
     }
   }

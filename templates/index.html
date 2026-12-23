@@ -64,6 +64,13 @@
     </section>
 
     <section class="section today" id="today" aria-label="Today">
+      <article class="today-card puja" id="pujaCard" hidden>
+        <h2>Puja for this time</h2>
+        <div class="collections" id="pujaTimes" role="group" aria-label="Time of day"></div>
+        <ol id="pujaList"></ol>
+        <button class="gold-btn" id="pujaStart" type="button">🪔 Begin the puja</button>
+        <p class="muted">The aartis and prayers open one after another, in order.</p>
+      </article>
       <article class="today-card" id="dailyCard">
         <h2>Bhajan of the day</h2>
         <p class="daily-title" id="dailyTitle">…</p>
@@ -84,8 +91,10 @@
       <p class="muted">Close your eyes and breathe slowly with the circle.</p>
       <div class="breath" id="breath"><img src="static/img/krishna.jpg" alt="Krishna playing the flute" width="220" height="220"></div>
       <p class="form-message" id="songMessage" role="status"></p>
+      {% for heading, group in (("Quiet music", songs | rejectattr("license") | list), ("Sung bhajans", songs | selectattr("license") | list)) %}
+      {% if group %}<h3 class="group-title">{{ heading }}</h3>{% endif %}
       <div class="songs">
-        {% for s in songs %}
+        {% for s in group %}
         <article class="today-card song">
           <h2 lang="ne">{{ s.title }}{% if not s.published %} <span class="draft">Draft</span>{% endif %}</h2>
           <p>{{ s.about }}</p>
@@ -94,6 +103,7 @@
         </article>
         {% endfor %}
       </div>
+      {% endfor %}
       <div class="timer" role="group" aria-label="Stop by itself">
         <span>Stop by itself</span>
         <button class="chip" type="button" data-minutes="0" aria-pressed="true">Never</button>
@@ -181,6 +191,13 @@
       <p id="meaningText" lang="ne"></p>
     </details>
     <div id="readerLyrics" class="lyrics"></div>
+    <div class="reader-foot">
+      <button class="small-btn" id="autoScroll" type="button" aria-pressed="false"></button>
+      <button class="small-btn" id="scrollSlower" type="button" aria-label="Slower">−</button>
+      <button class="small-btn" id="scrollFaster" type="button" aria-label="Faster">+</button>
+      {% if songs %}<button class="small-btn" id="readerMusic" type="button" aria-label="Music" aria-pressed="false">🎵</button>{% endif %}
+      <button class="gold-btn" id="pujaNext" type="button" hidden></button>
+    </div>
   </dialog>
 
   <dialog class="admin" id="accountDialog" aria-label="Account">

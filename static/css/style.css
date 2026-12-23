@@ -9,6 +9,8 @@
 html:has(dialog[open]) { overflow: hidden; }
 html { scroll-behavior: smooth; scroll-padding-top: 84px; }
 body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 Hind, sans-serif; }
+/* One Hindi font for the whole page, so phones download less. */
+[lang="hi"], #searchInput::placeholder { font-family: var(--verse); }
 a { color: inherit; text-decoration: none; }
 button, input, select, textarea { font: inherit; }
 button { cursor: pointer; }

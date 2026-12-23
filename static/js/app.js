@@ -1,5 +1,6 @@
 "use strict";
 const $ = id => document.getElementById(id);
+$("fonts").media = "all"; // lettering loads after the page is readable
 const grid = $("bhajanGrid");
 const searchInput = $("searchInput");
 const filters = {category: $("categoryFilter"), deity: $("deityFilter"), language: $("languageFilter")};

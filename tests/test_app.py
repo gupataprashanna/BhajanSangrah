@@ -31,6 +31,11 @@ class SiteTest(unittest.TestCase):
     def test_every_song_has_its_file(self):
         page = self.client.get("/").get_data(as_text=True)
         for song in site.all_songs():
+            self.assertIn(song["album"], site.ALBUMS, song["slug"])
+            if song["video"]:
+                self.assertRegex(song["video"], r"^[\w-]{11}$")
+                self.assertTrue(song["source_url"].endswith(song["video"]), song["slug"])
+                continue
             self.assertTrue((site.BASE_DIR / "static" / "audio" / (song["slug"] + ".mp3")).exists(), song["slug"])
             self.assertIn(song["slug"] + ".mp3", page)
 

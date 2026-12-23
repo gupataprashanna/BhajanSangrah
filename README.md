@@ -1,6 +1,6 @@
 # BhajanSangrah · भजन संग्रह
 
-A free library of bhajan, aarti, chalisa and mantra lyrics. There is no advertising, and a small section has quiet music and sung bhajans to rest with. Anyone can read without an account.
+A free library of bhajan, aarti, chalisa and mantra lyrics. The site itself has no advertising. A small section has quiet music and sung bhajans to rest with. Anyone can read without an account.
 
 **Website:** https://gupataprashanna.github.io/BhajanSangrah/  
 **Android app:** https://github.com/gupataprashanna/BhajanSangrah/releases/latest
@@ -13,6 +13,7 @@ A free library of bhajan, aarti, chalisa and mantra lyrics. There is no advertis
 - See a bhajan of the day, the coming festivals, and a simple meaning of each text in Nepali
 - Read lyrics in English letters, and report a mistake
 - Start the prayers for the present time of day with one button and go from one to the next
+- Play a recording of the bhajan you are reading, from the singers' or publishers' own YouTube channels
 - Read hands-free: the words move by themselves at a speed you choose, and the screen stays on
 - Open the Bhojpuri album of old Krishna songs
 - Listen to quiet music and sung bhajans, also while reading, with a timer that stops the music
@@ -112,6 +113,8 @@ The verses of Mahamati Prannath follow the [Tartam Sagar](https://shritartamsaga
 
 ## Music and Bhojpuri sources
 
-The songs are listed in the `songs` table of the database and in `data/songs.json`; the files are `static/audio/<slug>.mp3`. The four quiet pieces were made for this site. The sung recordings come from Wikimedia Commons under CC BY-SA 3.0, with the credit and link on each card; "Yasomati-nandana" is a smaller mono copy of the original.
+The songs are listed in the `songs` table of the database and in `data/songs.json`. The four quiet pieces were made for this site; their files are `static/audio/<slug>.mp3`. The sung bhajans play from the singers' and music companies' own YouTube channels through YouTube's player; no copy is kept here. To add one, put its YouTube ID in the `video` column and one of the names in `ALBUMS` (`app.py`) in `album`.
 
 The Bhojpuri songs are by Mahendar Misir (1865–1946), from [Wikisource](https://wikisource.org/wiki/Author:महेंदर_मिसिर) with clear typing mistakes corrected, and from G. A. Grierson, "Some Bhoj'puri Folk-Songs", *Journal of the Royal Asiatic Society*, 1886, pp. 236–239 (10 of 21 verses).
+
+The Krishna Chalisa and the songs of Mirabai and Surdas are old texts, compared with [Bharat Discovery](https://bharatdiscovery.org/) and Ramchandra Shukla's history of Hindi literature on [Hindi Wikisource](https://hi.wikisource.org/).

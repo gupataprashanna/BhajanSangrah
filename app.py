@@ -18,15 +18,16 @@ INSTANCE_DIR = Path(os.environ.get("BHAJAN_INSTANCE", BASE_DIR / "instance"))
 DB_PATH = INSTANCE_DIR / "bhajansangrah.db"
 SEED_PATH = BASE_DIR / "data" / "bhajans.json"
 SONGS_PATH = BASE_DIR / "data" / "songs.json"
+ALBUMS = ["Hindi Krishna bhajans", "Pranami and Nepali bhajans", "Bhojpuri Krishna bhajans", "Quiet music", "Sung bhajans"]
 
 CATEGORIES = ["Bhajan", "Aarti", "Chalisa", "Mantra", "Stotra", "Kirtan"]
 LANGUAGES = ["Nepali", "Hindi", "Sanskrit", "Gujarati", "Awadhi", "Braj", "Bhojpuri", "Other"]
-COLLECTIONS = ["Pranami", "Bhojpuri", "Morning aarti", "Afternoon aarti", "Evening aarti", "Night aarti", "Morning prayer",
+COLLECTIONS = ["Pranami", "Hindi Krishna bhajans", "Bhojpuri", "Morning aarti", "Afternoon aarti", "Evening aarti", "Night aarti", "Morning prayer",
                "Janmashtami", "Shivaratri", "Navaratri",
                "Dashain", "Tihar", "Teej", "Ganesh Chaturthi"]
 # Field name -> maximum length
 TEXT_FIELDS = {"title": 200, "title_en": 200, "deity": 100, "author": 200, "lyrics": 50000, "meaning": 5000}
-PUBLIC_FIELDS = ["slug", "title", "title_en", "deity", "category", "language", "collection", "author", "lyrics", "meaning"]
+PUBLIC_FIELDS = ["slug", "title", "title_en", "deity", "category", "language", "collection", "author", "lyrics", "meaning", "video"]
 
 LOGIN_LIMIT = 5
 LOGIN_WINDOW = 15 * 60
@@ -83,11 +84,11 @@ def make_slug(conn, text):
 def insert_bhajan(conn, item):
     slug = make_slug(conn, item["title_en"] or item["title"])
     cur = conn.execute(
-        "INSERT INTO bhajans (slug, title, title_en, deity, category, language, collection, author, lyrics, meaning, published)"
-        " VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+        "INSERT INTO bhajans (slug, title, title_en, deity, category, language, collection, author, lyrics, meaning, video, published)"
+        " VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
         (slug, item["title"], item["title_en"], item["deity"], item["category"],
          item["language"], item.get("collection", ""), item["author"], item["lyrics"],
-         item.get("meaning", ""), int(item["published"])),
+         item.get("meaning", ""), item.get("video", ""), int(item["published"])),
     )
     return cur.lastrowid
 
@@ -109,11 +110,12 @@ def init_db():
                 author TEXT NOT NULL DEFAULT '',
                 lyrics TEXT NOT NULL,
                 meaning TEXT NOT NULL DEFAULT '',
+                video TEXT NOT NULL DEFAULT '',
                 published INTEGER NOT NULL DEFAULT 1,
                 created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
             )""")
         columns = [row["name"] for row in conn.execute("PRAGMA table_info(bhajans)")]
-        for name in ("collection", "meaning"):  # added after the first version
+        for name in ("collection", "meaning", "video"):  # added after the first version
             if name not in columns:
                 conn.execute("ALTER TABLE bhajans ADD COLUMN %s TEXT NOT NULL DEFAULT ''" % name)
         conn.execute("""
@@ -135,12 +137,18 @@ def init_db():
                 author TEXT NOT NULL DEFAULT '',
                 license TEXT NOT NULL DEFAULT '',
                 source_url TEXT NOT NULL DEFAULT '',
+                album TEXT NOT NULL DEFAULT '',
+                video TEXT NOT NULL DEFAULT '',
                 published INTEGER NOT NULL DEFAULT 0
             )""")
+        song_columns = [row["name"] for row in conn.execute("PRAGMA table_info(songs)")]
+        for name in ("album", "video"):  # added after the first version
+            if name not in song_columns:
+                conn.execute("ALTER TABLE songs ADD COLUMN %s TEXT NOT NULL DEFAULT ''" % name)
         if not conn.execute("SELECT 1 FROM songs").fetchone():
             conn.executemany(
-                "INSERT INTO songs (slug, title, title_en, about, author, license, source_url, published) VALUES"
-                " (:slug, :title, :title_en, :about, :author, :license, :source_url, :published)",
+                "INSERT INTO songs (slug, title, title_en, about, author, license, source_url, album, video, published) VALUES"
+                " (:slug, :title, :title_en, :about, :author, :license, :source_url, :album, :video, :published)",
                 json.loads(SONGS_PATH.read_text(encoding="utf-8")))
         if not conn.execute("SELECT 1 FROM admins").fetchone():
             username = os.environ.get("ADMIN_USERNAME", "admin")
@@ -221,7 +229,7 @@ def security_headers(response):
         # Firebase sign-in (static/js/account.js)
         "script-src 'self' https://www.gstatic.com https://apis.google.com https://www.google.com; "
         "connect-src 'self' https://*.googleapis.com https://www.google.com; "
-        "frame-src https://*.firebaseapp.com https://www.google.com; "
+        "frame-src https://*.firebaseapp.com https://www.google.com https://www.youtube-nocookie.com; "
         "style-src 'self' https://fonts.googleapis.com; "
         "font-src https://fonts.gstatic.com; frame-ancestors 'none'; base-uri 'none'")
     if request.path.startswith("/api/"):
@@ -234,7 +242,7 @@ def home():
     return render_template("index.html", source="api/bhajans", admin=True,
                            site_url=request.url_root, categories=CATEGORIES, languages=LANGUAGES,
                            collections=COLLECTIONS, bhajans=published_bhajans(),
-                           songs=all_songs())  # drafts too, marked "Draft"; build_static.py leaves them out
+                           songs=all_songs(), albums=ALBUMS)  # drafts too, marked "Draft"; build_static.py leaves them out
 
 
 @app.get("/bhajan/<slug>.html")

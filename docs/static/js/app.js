@@ -114,7 +114,9 @@ $("pujaStart").addEventListener("click", () => {
 });
 $("pujaNext").addEventListener("click", () => {
   const next = queue[queue.indexOf(current) + 1];
-  if (next) location.hash = `bhajan/${encodeURIComponent(next.slug)}`; else reader.close();
+  // Once the visitor is listening, each next bhajan of the puja plays too.
+  if (next && window.bhajanMusic?.reading()) openAndPlay(next);
+  else if (next) location.hash = `bhajan/${encodeURIComponent(next.slug)}`; else reader.close();
 });
 
 // ---------- Bhajan of the day and coming festivals ----------
@@ -275,6 +277,7 @@ function card(item) {
   };
   button(t("Read"), () => { location.hash = `bhajan/${encodeURIComponent(item.slug)}`; })
     .setAttribute("aria-label", `${t("Read")}: ${item.title}`);
+  if (item.video) button(t("▶ Play"), () => openAndPlay(item)).setAttribute("aria-label", `${t("▶ Play")}: ${item.title}`);
   const fav = button(favText(item), () => {
     toggleFavorite(item);
     if (showFavorites) render(); else fav.textContent = favText(item);
@@ -286,6 +289,11 @@ function card(item) {
   }
   box.append(actions);
   return box;
+}
+
+function openAndPlay(item) {
+  window.addEventListener("hashchange", () => { if (current === item && item.video) $("readerPlay").click(); }, {once: true});
+  location.hash = `bhajan/${encodeURIComponent(item.slug)}`;
 }
 
 function toggleFavorite(item) {
@@ -347,6 +355,7 @@ function syncReader() {
   try { slug = match && decodeURIComponent(match[1]); } catch { /* malformed link */ }
   current = bhajans.find(item => item.slug === slug) || null;
   if (!current) {
+    window.bhajanMusic?.show(null);
     if (reader.open) reader.close();
     return;
   }
@@ -357,6 +366,7 @@ function syncReader() {
   $("pujaNext").textContent = place < queue.length - 1 ? `${t("Next")} → ${place + 1}/${queue.length}` : t("Finish 🙏");
   $("readerTitle").textContent = current.title;
   $("readerMeta").textContent = [current.title_en, metaText(current), current.author].filter(Boolean).join(" · ");
+  window.bhajanMusic?.show(current);
   showLyrics();
   $("readerMeaning").hidden = !current.meaning;
   $("readerMeaning").open = false;
@@ -452,6 +462,7 @@ async function copy(button, text) {
 }
 window.addEventListener("hashchange", syncReader);
 reader.addEventListener("close", () => {
+  window.bhajanMusic?.show(null);
   if (location.hash.startsWith("#bhajan/")) history.replaceState(null, "", "#library");
   current = null;
   queue = [];

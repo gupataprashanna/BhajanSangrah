@@ -9,6 +9,8 @@
   let chosen = null;
   let minutes = 0;
   let endAt = 0;
+  let video = null; // the button whose YouTube video is open
+  let videoTimer = 0;
 
   function show() {
     const playing = !player.paused;
@@ -20,7 +22,41 @@
     readerMusic.setAttribute("aria-pressed", playing);
     document.getElementById("breath").classList.toggle("on", playing);
   }
+  function closeVideo() {
+    if (!video) return;
+    clearTimeout(videoTimer);
+    video.parentNode.querySelector("iframe").remove();
+    if (video === readerPlay) readerMusic.setAttribute("aria-pressed", false);
+    video.textContent = t(video.dataset.label || "▶ Play");
+    video.setAttribute("aria-pressed", false);
+    video = null;
+  }
+  // YouTube is contacted only after the visitor presses Play.
+  document.querySelectorAll("[data-video]").forEach(button => button.addEventListener("click", () => {
+    const open = button === video;
+    closeVideo();
+    player.pause();
+    message.textContent = "";
+    if (open) return;
+    if (!navigator.onLine) {
+      message.textContent = t("The music could not be played. Please check the internet.");
+      return;
+    }
+    const frame = document.createElement("iframe");
+    frame.title = button.dataset.title;
+    frame.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture";
+    frame.referrerPolicy = "strict-origin-when-cross-origin"; // YouTube refuses to play without it
+    frame.src = `https://www.youtube-nocookie.com/embed/${button.dataset.video}?autoplay=1&playsinline=1&rel=0`;
+    button.before(frame);
+    button.textContent = t("■ Stop");
+    button.setAttribute("aria-pressed", true);
+    video = button;
+    if (video === readerPlay) readerMusic.setAttribute("aria-pressed", true);
+    setEnd();
+  }));
   function setEnd() {
+    clearTimeout(videoTimer);
+    if (video && minutes) videoTimer = setTimeout(closeVideo, minutes * 60000);
     endAt = minutes && !player.paused ? Date.now() + minutes * 60000 : 0;
     player.volume = 1;
   }
@@ -38,8 +74,26 @@
       if (error.name !== "AbortError") message.textContent = t("The music could not be played. Please check the internet.");
     }
   }));
-  // The same music from inside the reader: the last one chosen, or the one that suits the hour.
+  // The open bhajan plays its own recording when it has one (its "video" field).
+  const readerPlay = document.getElementById("readerPlay");
+  const readerFind = document.getElementById("readerFind");
+  window.bhajanMusic = {
+    reading: () => video === readerPlay,
+    show(item) {
+      const id = item && item.video || "";
+      if (readerPlay.dataset.video !== id && video === readerPlay) closeVideo();
+      readerPlay.dataset.video = id;
+      if (!item) return;
+      readerPlay.dataset.title = item.title;
+      readerPlay.textContent = t(video === readerPlay ? "■ Stop" : readerPlay.dataset.label);
+      readerPlay.hidden = !id;
+      readerFind.hidden = Boolean(id);
+      readerFind.href = `https://www.youtube.com/results?search_query=${encodeURIComponent(item.title)}`;
+    }
+  };
+  // Music from inside the reader: this bhajan, or else the last piece chosen, or the one that suits the hour.
   readerMusic.addEventListener("click", () => {
+    if (readerPlay.dataset.video && player.paused) return readerPlay.click();
     const hour = new Date().getHours();
     (chosen || songs[hour >= 3 && hour < 11 ? 0 : hour >= 16 && hour < 20 ? 1 : hour >= 11 && hour < 16 ? 3 : 2] || songs[0]).click();
   });
@@ -48,7 +102,7 @@
     times.forEach(other => other.setAttribute("aria-pressed", other === button));
     setEnd();
   }));
-  player.addEventListener("play", () => { setEnd(); show(); });
+  player.addEventListener("play", () => { closeVideo(); setEnd(); show(); });
   player.addEventListener("waiting", () => { message.textContent = t("Please wait…"); });
   player.addEventListener("playing", () => { message.textContent = ""; });
   player.addEventListener("pause", () => { endAt = 0; message.textContent = ""; show(); }); // a finished timer must not stop the next song

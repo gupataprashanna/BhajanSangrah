@@ -29,7 +29,7 @@
       ["कोई भजन नहीं मिला। दूसरी वर्तनी लिखें या सभी भजन दिखाएँ।", "कुनै भजन भेटिएन। अर्को हिज्जे लेख्नुहोस् वा सबै भजन देखाउनुहोस्।"],
     "The library could not be loaded. Please refresh the page.":
       ["भजन नहीं खुल सके। पेज फिर से खोलें।", "भजन खुल्न सकेनन्। पृष्ठ फेरि खोल्नुहोस्।"],
-    "BhajanSangrah is a free collection of devotional lyrics for every Hindu home, with a special collection for the Pranami community. There is no advertising. The music loads only when you press Play, so the site opens quickly on slow connections.":
+    "BhajanSangrah is a free collection of devotional lyrics for every Hindu home, with a special collection for the Pranami community. The site itself has no advertising. The music loads only when you press Play, so the site opens quickly on slow connections.":
       ["भजन संग्रह हर हिन्दू घर के लिए भक्ति गीतों का निःशुल्क संग्रह है, जिसमें प्रणामी समाज के लिए विशेष संग्रह भी है। इसमें विज्ञापन नहीं है। संगीत तभी आता है जब आप “चलाएँ” दबाते हैं, इसलिए यह धीमे इंटरनेट पर भी जल्दी खुलता है।",
         "भजन सङ्ग्रह हरेक हिन्दु घरका लागि भक्ति गीतको निःशुल्क सङ्ग्रह हो, जसमा प्रणामी समाजका लागि विशेष सङ्ग्रह पनि छ। यसमा विज्ञापन छैन। धुन “बजाउनुहोस्” थिचेपछि मात्र आउँछ, त्यसैले ढिलो इन्टरनेटमा पनि छिटो खुल्छ।"],
     "You can read everything without an account. With an account, your favourites are saved and you can add your own bhajans. Each new bhajan is checked before it appears here.":
@@ -135,6 +135,12 @@
     "Temple bells, tanpura and a soft flute, for the evening": ["मंदिर की घंटी, तानपुरा और बाँसुरी, शाम के लिए", "मन्दिरको घण्टी, तानपुरा र बाँसुरी, साँझका लागि"],
     "River, singing bowls and a low flute, for sleep": ["नदी, सिंगिंग बाउल और बाँसुरी, नींद के लिए", "नदी, सिङ्गिङ बाउल र बाँसुरी, सुत्नका लागि"],
     "Slow santoor and tanpura, for reading and prayer": ["धीमा संतूर और तानपुरा, पढ़ने और प्रार्थना के लिए", "बिस्तारै बज्ने सन्तुर र तानपुरा, पढ्न र प्रार्थनाका लागि"],
+    "Hindi Krishna bhajans": ["हिन्दी कृष्ण भजन", "हिन्दी कृष्ण भजन"], "Bhojpuri Krishna bhajans": ["भोजपुरी कृष्ण भजन", "भोजपुरी कृष्ण भजन"],
+    "Pranami and Nepali bhajans": ["प्रणामी और नेपाली भजन", "प्रणामी र नेपाली भजन"], "■ Stop": ["■ बंद करें", "■ बन्द गर्नुहोस्"],
+    "The sung bhajans play from the singers' and music companies' own YouTube channels. They need internet, and YouTube may show its own advertisements.":
+      ["गाए हुए भजन गायकों और संगीत कंपनियों के अपने YouTube चैनल से चलते हैं। इनके लिए इंटरनेट चाहिए, और YouTube अपने विज्ञापन दिखा सकता है।",
+        "गाइएका भजन गायक र सङ्गीत कम्पनीका आफ्नै YouTube च्यानलबाट बज्छन्। यसका लागि इन्टरनेट चाहिन्छ, र YouTube ले आफ्ना विज्ञापन देखाउन सक्छ।"],
+    "▶ Play this bhajan": ["▶ यह भजन सुनें", "▶ यो भजन सुन्नुहोस्"], "Find it on YouTube": ["YouTube पर खोजें", "YouTube मा खोज्नुहोस्"],
     "Quiet music": ["शांत संगीत", "शान्त सङ्गीत"], "Sung bhajans": ["गाए हुए भजन", "गाइएका भजन"],
     "Village singer Nand, Bangaon, Bihar": ["गाँव के गायक नंद, बनगाँव, बिहार", "गाउँका गायक नन्द, बनगाँव, बिहार"],
     "A kirtan sung in Hindi": ["हिन्दी में गाया कीर्तन", "हिन्दीमा गाइएको कीर्तन"],

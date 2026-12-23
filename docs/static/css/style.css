@@ -216,3 +216,7 @@ button:disabled { opacity: .6; cursor: wait; }
 .song .muted { margin: 12px 0 0; }
 .timer { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; margin: 26px 0 12px; }
 .listen .group-title + .songs { margin-top: 16px; }
+.song iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 8px; margin-bottom: 14px; }
+.reader-play { margin: 16px 0; }
+.reader-play iframe { display: block; width: 100%; max-width: 560px; aspect-ratio: 16 / 9; border: 0; border-radius: 8px; margin-bottom: 12px; }
+@media print { .reader-play { display: none; } }

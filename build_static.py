@@ -9,7 +9,7 @@ import sys
 
 from flask import render_template
 
-from app import BASE_DIR, CATEGORIES, COLLECTIONS, LANGUAGES, all_songs, app, published_bhajans
+from app import ALBUMS, BASE_DIR, CATEGORIES, COLLECTIONS, LANGUAGES, all_songs, app, published_bhajans
 
 if len(sys.argv) != 2 or not sys.argv[1].startswith("https://"):
     sys.exit(__doc__)
@@ -31,7 +31,7 @@ items = published_bhajans()
 with app.app_context():
     page = render_template("index.html", source="bhajans.json", admin=False, site_url=site_url,
                            categories=CATEGORIES, languages=LANGUAGES, collections=COLLECTIONS,
-                           bhajans=items, songs=songs)
+                           bhajans=items, songs=songs, albums=ALBUMS)
     pages = {b["slug"]: render_template("bhajan.html", b=b, site_url=site_url) for b in items}
     github = re.match(r"https://([\w-]+)\.github\.io/([\w.-]+)/$", site_url)
     contact_url = "https://github.com/%s/%s/issues" % github.groups() if github else ""

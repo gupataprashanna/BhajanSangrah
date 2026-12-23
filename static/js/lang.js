@@ -29,9 +29,9 @@
       ["कोई भजन नहीं मिला। दूसरी वर्तनी लिखें या सभी भजन दिखाएँ।", "कुनै भजन भेटिएन। अर्को हिज्जे लेख्नुहोस् वा सबै भजन देखाउनुहोस्।"],
     "The library could not be loaded. Please refresh the page.":
       ["भजन नहीं खुल सके। पेज फिर से खोलें।", "भजन खुल्न सकेनन्। पृष्ठ फेरि खोल्नुहोस्।"],
-    "BhajanSangrah is a free collection of devotional lyrics for everyone, with a special collection for the Pranami community. There is no advertising and no audio, so it opens quickly on slow connections.":
-      ["भजन संग्रह सबके लिए भक्ति गीतों का निःशुल्क संग्रह है, जिसमें प्रणामी समाज के लिए विशेष संग्रह भी है। इसमें न विज्ञापन है न ऑडियो, इसलिए यह धीमे इंटरनेट पर भी जल्दी खुलता है।",
-        "भजन सङ्ग्रह सबैका लागि भक्ति गीतको निःशुल्क सङ्ग्रह हो, जसमा प्रणामी समाजका लागि विशेष सङ्ग्रह पनि छ। यसमा विज्ञापन र अडियो छैन, त्यसैले ढिलो इन्टरनेटमा पनि छिटो खुल्छ।"],
+    "BhajanSangrah is a free collection of devotional lyrics for every Hindu home, with a special collection for the Pranami community. There is no advertising and no audio, so it opens quickly on slow connections.":
+      ["भजन संग्रह हर हिन्दू घर के लिए भक्ति गीतों का निःशुल्क संग्रह है, जिसमें प्रणामी समाज के लिए विशेष संग्रह भी है। इसमें न विज्ञापन है न ऑडियो, इसलिए यह धीमे इंटरनेट पर भी जल्दी खुलता है।",
+        "भजन सङ्ग्रह हरेक हिन्दु घरका लागि भक्ति गीतको निःशुल्क सङ्ग्रह हो, जसमा प्रणामी समाजका लागि विशेष सङ्ग्रह पनि छ। यसमा विज्ञापन र अडियो छैन, त्यसैले ढिलो इन्टरनेटमा पनि छिटो खुल्छ।"],
     "You can read everything without an account. With an account, your favourites are saved and you can add your own bhajans. Each new bhajan is checked before it appears here.":
       ["बिना खाते के सब कुछ पढ़ सकते हैं। खाता बनाने पर पसंदीदा भजन सुरक्षित रहते हैं और आप अपने भजन जोड़ सकते हैं। हर नया भजन जाँच के बाद ही यहाँ दिखता है।",
         "खाता नखोली पनि सबै पढ्न सकिन्छ। खाता खोलेमा मनपर्ने भजन सुरक्षित रहन्छन् र आफ्नो भजन थप्न सकिन्छ। हरेक नयाँ भजन जाँचपछि मात्र यहाँ देखिन्छ।"],
@@ -46,7 +46,7 @@
     "Hanuman": ["हनुमान", "हनुमान"], "Vishnu": ["विष्णु", "विष्णु"], "Ganesh": ["गणेश", "गणेश"], "Ram": ["राम", "राम"],
     "Krishna": ["कृष्ण", "कृष्ण"], "Shiva": ["शिव", "शिव"], "Savitr": ["सविता", "सविता"], "Saraswati": ["सरस्वती", "सरस्वती"], "Guru": ["गुरु", "गुरु"],
     "Shri Raj Shyamaji": ["श्री राज श्यामाजी", "श्री राज श्यामाजी"], "Mahamati Prannath": ["महामति प्राणनाथ", "महामति प्राणनाथ"],
-    "Everything": ["सभी", "सबै"], "Pranami bhajans": ["प्रणामी भजन", "प्रणामी भजन"], "Other deities": ["अन्य देवी-देवता", "अन्य देवीदेवता"],
+    "Everything": ["सभी", "सबै"], "Pranami bhajans": ["प्रणामी भजन", "प्रणामी भजन"], "All Hindu deities": ["सभी देवी-देवता", "सबै देवीदेवता"],
     "Shri Devchandraji": ["श्री देवचन्द्रजी", "श्री देवचन्द्रजी"], "Durga": ["दुर्गा", "दुर्गा"], "Lakshmi": ["लक्ष्मी", "लक्ष्मी"],
     "The verses of Mahamati Prannath follow the Tartam Sagar published by Shri 5 Navtanpuri Dham, Jamnagar:":
       ["महामति प्राणनाथ के पद श्री ५ नवतनपुरी धाम, जामनगर के प्रकाशित तारतम सागर के अनुसार हैं:", "महामति प्राणनाथका पद श्री ५ नवतनपुरी धाम, जामनगरले प्रकाशित गरेको तारतम सागरअनुसार छन्:"], "Pranami": ["प्रणामी", "प्रणामी"], "Morning prayer": ["प्रातः प्रार्थना", "बिहानी प्रार्थना"],
@@ -57,11 +57,27 @@
     "Navaratri": ["नवरात्रि", "नवरात्रि"], "Dashain": ["दशैं", "दशैं"], "Tihar": ["तिहार", "तिहार"], "Teej": ["तीज", "तीज"], "Ganesh Chaturthi": ["गणेश चतुर्थी", "गणेश चतुर्थी"],
     // Welcome
     "🙏 Pranam ji 🙏": ["🙏 प्रणाम जी 🙏", "🙏 प्रणाम जी 🙏"], "Pranam 🙏": ["प्रणाम 🙏", "प्रणाम 🙏"],
-    "May the blessing of Shri Raj Shyamaji always be with you and your family.":
-      ["श्री राज श्यामाजी की कृपा आप और आपके परिवार पर सदा बनी रहे।", "श्री राज श्यामाजीको कृपा तपाईं र तपाईंको परिवारमाथि सधैं रहिरहोस्।"],
+    "May the blessing of Shri Raj Shyamaji and all the deities always be with you and your family.":
+      ["श्री राज श्यामाजी और सभी देवी-देवताओं की कृपा आप और आपके परिवार पर सदा बनी रहे।", "श्री राज श्यामाजी र सबै देवीदेवताको कृपा तपाईं र तपाईंको परिवारमाथि सधैं रहिरहोस्।"],
     "May your home be filled with peace, good health, love and happiness.":
       ["आपके घर में शांति, अच्छा स्वास्थ्य, प्रेम और खुशियाँ भरी रहें।", "तपाईंको घरमा शान्ति, सुस्वास्थ्य, प्रेम र खुशी छाइरहोस्।"],
+    "What would you like to see first?": ["आप पहले क्या देखना चाहेंगे?", "तपाईं पहिले के हेर्न चाहनुहुन्छ?"],
+    "Everything stays open to everyone. You can change this at any time.": ["सब कुछ सबके लिए खुला है। इसे कभी भी बदल सकते हैं।", "सबै कुरा सबैका लागि खुला छ। यो जहिले पनि बदल्न सकिन्छ।"],
+    "Show all Hindu deities first": ["सभी देवी-देवता पहले दिखाएँ", "सबै देवीदेवता पहिले देखाउनुहोस्"], "Show Pranami first": ["प्रणामी पहले दिखाएँ", "प्रणामी पहिले देखाउनुहोस्"],
+    "Aarti and prayer by time and festival": ["समय और पर्व के अनुसार आरती-प्रार्थना", "समय र पर्वअनुसार आरती–प्रार्थना"],
+    "🌅 Morning": ["🌅 सुबह", "🌅 बिहान"], "☀️ Afternoon": ["☀️ दोपहर", "☀️ दिउँसो"], "🪔 Evening": ["🪔 शाम", "🪔 साँझ"], "🌙 Night": ["🌙 रात", "🌙 राति"],
+    "The daily Pranami aartis and the Pranami festival days follow the Sewa Pooja book of the Shri Krishna Pranami Dharma Sabha, Mangaldham, Kalimpong (2012).":
+      ["प्रणामी नित्य आरती और पर्व की तिथियाँ श्री कृष्ण प्रणामी धर्म सभा, मंगलधाम, कालिम्पोंग की सेवा पूजा पुस्तक (2012) के अनुसार हैं।", "प्रणामी नित्य आरती र पर्वका तिथिहरू श्री कृष्ण प्रणामी धर्म सभा, मङ्गलधाम, कालिम्पोङको सेवा पूजा पुस्तक (२०१२) अनुसार छन्।"],
     // Today
+    "Maghe Sankranti": ["मकर संक्रांति", "माघे सङ्क्रान्ति"], "Nepali New Year": ["नेपाली नव वर्ष", "नेपाली नयाँ वर्ष"], "Hanuman Jayanti": ["हनुमान जयन्ती", "हनुमान जयन्ती"],
+    "Akshaya Tritiya": ["अक्षय तृतीया", "अक्षय तृतीया"], "Buddha Jayanti": ["बुद्ध जयन्ती", "बुद्ध जयन्ती"], "Nag Panchami": ["नाग पंचमी", "नाग पञ्चमी"], "Radha Ashtami": ["राधा अष्टमी", "राधा अष्टमी"],
+    "Govardhan Puja": ["गोवर्धन पूजा", "गोवर्धन पूजा"], "Chhath": ["छठ", "छठ"], "Vivah Panchami": ["विवाह पंचमी", "विवाह पञ्चमी"], "Gita Jayanti": ["गीता जयन्ती", "गीता जयन्ती"],
+    "Maharaja Chhatrasal Jayanti": ["महाराजा छत्रसाल जयन्ती", "महाराजा छत्रसाल जयन्ती"], "Maharaja Chhatrasal Dhamgaman": ["महाराजा छत्रसाल धामगमन", "महाराजा छत्रसाल धामगमन"],
+    "Shri Vijayabhinand Buddhaji Shaka": ["श्री विजयाभिनन्द बुद्धजी शाका स्थापना", "श्री विजयाभिनन्द बुद्धजी शाका स्थापना"],
+    "Shri Baijuraj Jayanti": ["श्री बाईजूराज जयन्ती", "श्री बाईजूराज जयन्ती"], "Shri Baijuraj Dhamgaman": ["श्री बाईजूराज धामगमन", "श्री बाईजूराज धामगमन"],
+    "Shriji Dhamgaman": ["श्रीजी (महामति प्राणनाथ) धामगमन", "श्रीजी (महामति प्राणनाथ) धामगमन"], "Bitak Katha begins": ["बीतक कथा प्रारम्भ", "बीतक कथा प्रारम्भ"],
+    "Shriji and Chhatrasal meeting day": ["श्रीजी–छत्रसाल मिलाप", "श्रीजी–छत्रसाल मिलाप"], "Shri Devchandraji Dhamgaman": ["श्री देवचन्द्रजी धामगमन", "श्री देवचन्द्रजी धामगमन"],
+    "Shri Prannath and Devchandraji meeting day": ["श्री प्राणनाथ–देवचन्द्रजी मिलाप", "श्री प्राणनाथ–देवचन्द्रजी मिलाप"],
     "Bhajan of the day": ["आज का भजन", "आजको भजन"], "Coming festivals": ["आने वाले पर्व", "आउँदा पर्वहरू"], "Show all festivals": ["सभी पर्व दिखाएँ", "सबै पर्व देखाउनुहोस्"],
     "Dates are for Nepal. Please check Pranami dates with your temple.": ["तिथियाँ नेपाल के लिए हैं। प्रणामी पर्व की तिथि अपने मंदिर से पूछ लें।", "मितिहरू नेपालका लागि हुन्। प्रणामी पर्वको मिति आफ्नो मन्दिरमा सोध्नुहोस्।"],
     "today": ["आज", "आज"], "tomorrow": ["कल", "भोलि"], "in {n} days": ["{n} दिन बाद", "{n} दिनपछि"], "Today": ["आज", "आज"],

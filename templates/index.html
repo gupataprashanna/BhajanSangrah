@@ -82,10 +82,11 @@
         <h2>Library</h2>
         <button class="gold-btn" id="submitOpen" type="button" hidden>+ Add your bhajan</button>
       </div>
+      <button class="small-btn first-switch" id="firstSwitch" type="button"></button>
       <div class="sections" role="group" aria-label="Collection">
         <button type="button" data-section="" aria-pressed="true">Everything</button>
         <button type="button" data-section="pranami" aria-pressed="false">Pranami</button>
-        <button type="button" data-section="others" aria-pressed="false">Other deities</button>
+        <button type="button" data-section="others" aria-pressed="false">All Hindu deities</button>
       </div>
       <div class="toolbar">
         <input id="searchInput" type="search" aria-label="Search" placeholder="Search: हनुमान or hanuman">
@@ -95,6 +96,7 @@
         <button class="outline-btn" id="favoritesToggle" type="button" aria-pressed="false">♡ Favourites</button>
       </div>
       <div class="collections" id="deityChips"></div>
+      <h3 class="chips-title">Aarti and prayer by time and festival</h3>
       <div class="collections" id="collections"></div>
       <div class="count"><span id="count" role="status"></span><button class="small-btn" id="clearFilters" type="button" hidden>Show all bhajans</button></div>
       <div class="collection-grid" id="bhajanGrid"><p class="empty">Loading the library…</p></div>
@@ -103,10 +105,11 @@
 
     <section class="section about" id="about">
       <h2>About</h2>
-      <p>BhajanSangrah is a free collection of devotional lyrics for everyone, with a special collection for the Pranami community. There is no advertising and no audio, so it opens quickly on slow connections.</p>
+      <p>BhajanSangrah is a free collection of devotional lyrics for every Hindu home, with a special collection for the Pranami community. There is no advertising and no audio, so it opens quickly on slow connections.</p>
       <p>You can read everything without an account. With an account, your favourites are saved and you can add your own bhajans. Each new bhajan is checked before it appears here.</p>
       <p>Wording can differ from one region or family to another. If you see a mistake, open the bhajan and press Report a mistake.</p>
       <p><span>The verses of Mahamati Prannath follow the Tartam Sagar published by Shri 5 Navtanpuri Dham, Jamnagar:</span> <a href="https://shritartamsagar.org/" rel="noopener">shritartamsagar.org</a></p>
+      <p>The daily Pranami aartis and the Pranami festival days follow the Sewa Pooja book of the Shri Krishna Pranami Dharma Sabha, Mangaldham, Kalimpong (2012).</p>
     </section>
   </main>
 
@@ -115,10 +118,18 @@
   <dialog class="welcome" id="welcome" aria-labelledby="welcomeTitle">
     <img src="static/img/logo-small.jpg" alt="" width="96" height="96">
     <h2 id="welcomeTitle">🙏 Pranam ji 🙏</h2>
-    <p>May the blessing of Shri Raj Shyamaji always be with you and your family.</p>
+    <p>May the blessing of Shri Raj Shyamaji and all the deities always be with you and your family.</p>
     <p>May your home be filled with peace, good health, love and happiness.</p>
     <p class="welcome-signs" aria-hidden="true">😇 🌸 ✨</p>
-    <button class="gold-btn" data-close type="button">Pranam 🙏</button>
+    <div id="welcomeAsk" hidden>
+      <p><strong>What would you like to see first?</strong></p>
+      <div class="welcome-choice">
+        <button class="gold-btn" data-first="pranami" type="button">Pranami bhajans</button>
+        <button class="gold-btn" data-first="others" type="button">All Hindu deities</button>
+      </div>
+      <p class="muted">Everything stays open to everyone. You can change this at any time.</p>
+    </div>
+    <button class="gold-btn" id="welcomeClose" data-close type="button">Pranam 🙏</button>
   </dialog>
 
   <dialog class="reader" id="reader" aria-labelledby="readerTitle">

@@ -8,8 +8,9 @@ A free library of bhajan, aarti, chalisa and mantra lyrics. It is text only: no 
 ## What you can do
 
 - Use the menus in English, Hindi or Nepali
-- Open the Pranami section or the section for other deities, and choose a deity, an aarti time or a festival
-- See a Pranami bhajan of the day, the coming festivals, and a simple meaning of each text in Nepali
+- Open the Pranami section or the section for all Hindu deities, and choose a deity, a time of day or a festival
+- Choose what comes first, Pranami or all Hindu deities; the site remembers it
+- See a bhajan of the day, the coming festivals, and a simple meaning of each text in Nepali
 - Read lyrics in English letters, and report a mistake
 - Search in Hindi or English letters; common spellings such as "hanumaan" also work
 - Filter by category, deity and language
@@ -91,7 +92,7 @@ The signing key is created in `instance/`. Keep a backup: phones accept updates 
 
 ## Festival dates
 
-The dates are in `static/js/festivals.js`. Add the next year's dates once a year, then publish again. Past dates disappear by themselves.
+The dates are in `static/js/festivals.js`. Add the next year's dates once a year, then publish again. Past dates disappear by themselves. The Pranami days follow the lunar days listed in the Sewa Pooja book of the Shri Krishna Pranami Dharma Sabha (2012); this method was checked against the printed 2021 Pranami calendar.
 
 ## Tests
 

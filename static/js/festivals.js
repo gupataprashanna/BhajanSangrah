@@ -1,22 +1,46 @@
 // Festival dates for Nepal (Kathmandu). Add the next year's dates here once a year.
-// The Pranami dates are worked out from the lunar day (tithi); a temple may choose the day before or after.
+// The Pranami dates follow the lunar days (tithi) listed in the Sewa Pooja book of the Shri Krishna Pranami
+// Dharma Sabha. The same method gives the days printed in the 2021 Pranami calendar. A temple may still choose
+// the day before or after.
 "use strict";
 window.FESTIVALS = [
+  {date: "2026-12-26", name: "Maharaja Chhatrasal Dhamgaman", pranami: true},
+  {date: "2027-01-15", name: "Maghe Sankranti"},
   {date: "2027-02-11", name: "Saraswati Puja"},
   {date: "2027-03-06", name: "Maha Shivaratri"},
   {date: "2027-03-21", name: "Holi (hill districts)"},
   {date: "2027-03-22", name: "Holi (Terai)"},
+  {date: "2027-04-14", name: "Nepali New Year"},
   {date: "2027-04-15", name: "Ram Navami"},
+  {date: "2027-04-15", name: "Shri Vijayabhinand Buddhaji Shaka", pranami: true},
+  {date: "2027-04-20", name: "Shri Baijuraj Jayanti", pranami: true},
+  {date: "2027-04-20", name: "Hanuman Jayanti"},
+  {date: "2027-05-09", name: "Akshaya Tritiya"},
+  {date: "2027-05-13", name: "Shri Baijuraj Dhamgaman", pranami: true},
+  {date: "2027-05-20", name: "Buddha Jayanti"},
+  {date: "2027-06-07", name: "Maharaja Chhatrasal Jayanti", pranami: true},
   {date: "2027-07-18", name: "Guru Purnima"},
+  {date: "2027-07-22", name: "Shriji Dhamgaman", pranami: true},
+  {date: "2027-07-24", name: "Bitak Katha begins", pranami: true},
+  {date: "2027-08-06", name: "Nag Panchami"},
   {date: "2027-08-17", name: "Janai Purnima"},
+  {date: "2027-08-17", name: "Shriji and Chhatrasal meeting day", pranami: true},
   {date: "2027-08-25", name: "Shri Krishna Janmashtami"},
   {date: "2027-09-03", name: "Haritalika Teej"},
   {date: "2027-09-04", name: "Ganesh Chaturthi"},
+  {date: "2027-09-08", name: "Radha Ashtami"},
+  {date: "2027-09-14", name: "Shri Devchandraji Dhamgaman", pranami: true},
   {date: "2027-09-29", name: "Mahamati Prannath Jayanti", pranami: true},
   {date: "2027-09-30", name: "Ghatasthapana"},
   {date: "2027-10-10", name: "Vijaya Dashami"},
   {date: "2027-10-14", name: "Shri Devchandraji Jayanti", pranami: true},
-  {date: "2027-10-14", name: "Sharad Purnima", pranami: true},
+  {date: "2027-10-15", name: "Sharad Purnima", pranami: true},
   {date: "2027-10-29", name: "Laxmi Puja"},
-  {date: "2027-10-31", name: "Bhai Tika"}
+  {date: "2027-10-30", name: "Govardhan Puja"},
+  {date: "2027-10-31", name: "Bhai Tika"},
+  {date: "2027-11-04", name: "Chhath"},
+  {date: "2027-12-03", name: "Vivah Panchami"},
+  {date: "2027-12-07", name: "Shri Prannath and Devchandraji meeting day", pranami: true},
+  {date: "2027-12-09", name: "Gita Jayanti"},
+  {date: "2027-12-16", name: "Maharaja Chhatrasal Dhamgaman", pranami: true}
 ];

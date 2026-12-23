@@ -112,6 +112,10 @@ dialog.welcome { width: min(430px, calc(100% - 32px)); text-align: center; borde
 .welcome h2 { color: var(--gold-light); margin: 12px 0; }
 .welcome p { margin: 0 0 10px; font-size: 17px; line-height: 1.7; }
 .welcome-signs { font-size: 26px !important; }
+.welcome-choice { display: grid; gap: 10px; margin-bottom: 12px; }
+.welcome #welcomeAsk .muted { font-size: 14px; margin: 0; }
+.first-switch { margin-bottom: 12px; }
+.chips-title { font-size: 15px; color: var(--gold-light); margin: 6px 0 8px; }
 .close { background: none; border: 0; color: var(--gold); font-size: 30px; line-height: 1; padding: 4px 10px; }
 dialog.admin h2 { padding-right: 44px; } /* room for the close button */
 .admin > .close { position: absolute; right: 12px; top: 12px; }

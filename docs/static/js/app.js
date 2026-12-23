@@ -13,6 +13,7 @@ let isAdmin = false;
 let showFavorites = false;
 // Always offered, even while empty, so people can see where to add aartis for each time of day.
 const DAILY = ["Morning aarti", "Afternoon aarti", "Evening aarti", "Night aarti"];
+const TIMES = {"Morning aarti": "🌅 Morning", "Afternoon aarti": "☀️ Afternoon", "Evening aarti": "🪔 Evening", "Night aarti": "🌙 Night"};
 const PRANAMI_DEITIES = ["Shri Raj Shyamaji", "Mahamati Prannath", "Shri Devchandraji"];
 const isPranami = item => item.collection === "Pranami" || PRANAMI_DEITIES.includes(item.deity);
 // Pranami deities come first in every list.
@@ -21,6 +22,8 @@ const KINDS = ["Aarti", "Chalisa", "Mantra", "Stotra", "Bhajan", "Kirtan"];
 const kind = item => KINDS.indexOf(item.category);
 let section = ""; // "pranami", "others", or "" for both
 const inSection = item => !section || isPranami(item) === (section === "pranami");
+// What this visitor wants to see first: "pranami" (the usual) or "others" (all Hindu deities).
+let first = load("bhajansangrah_first", "") === "others" ? "others" : "pranami";
 let collection = ""; // chosen time of day or festival
 let roman = load("bhajansangrah_roman", false) === true; // lyrics in English letters
 let current = null; // bhajan open in the reader
@@ -73,7 +76,7 @@ async function loadBhajans() {
 // ---------- Bhajan of the day and coming festivals ----------
 const dayNumber = date => Math.floor(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 864e5);
 function showDaily() {
-  const choices = bhajans.filter(item => isPranami(item) && !item.community);
+  const choices = bhajans.filter(item => isPranami(item) === (first === "pranami") && !item.community);
   $("dailyCard").hidden = !choices.length;
   if (!choices.length) return;
   const item = choices[dayNumber(new Date()) % choices.length]; // the same one for everybody, all day
@@ -88,9 +91,10 @@ function showFestivals(all) {
     .map(item => ({...item, day: new Date(`${item.date}T12:00:00`)}))
     .filter(item => dayNumber(item.day) >= today);
   $("festivalCard").hidden = !coming.length;
-  // The next three, and always the next Pranami festival.
+  // Pranami first: the next four, and always the next Pranami one. Otherwise the next four that everybody keeps.
   const nextPranami = coming.find(item => item.pranami);
-  const shown = all ? coming : coming.filter((item, index) => index < 3 || item === nextPranami);
+  const near = first === "pranami" ? coming : coming.filter(item => !item.pranami);
+  const shown = all ? coming : near.filter((item, index) => index < 4 || item === nextPranami);
   $("festivalMore").hidden = shown.length === coming.length;
   $("festivalList").replaceChildren(...shown.map(item => {
     const row = el("li", item.pranami ? "pranami" : "");
@@ -106,6 +110,26 @@ function showFestivals(all) {
 }
 $("festivalMore").addEventListener("click", () => showFestivals(true));
 showFestivals(false);
+function setFirst(value) {
+  first = value;
+  store("bhajansangrah_first", value);
+  showFirst();
+  showFestivals(false);
+  if (bhajans.length) {
+    showDaily();
+    render();
+  }
+}
+function showFirst() {
+  $("firstSwitch").textContent = t(first === "pranami" ? "Show all Hindu deities first" : "Show Pranami first");
+}
+$("firstSwitch").addEventListener("click", () => setFirst(first === "pranami" ? "others" : "pranami"));
+document.querySelectorAll("[data-first]").forEach(button =>
+  button.addEventListener("click", () => {
+    setFirst(button.dataset.first);
+    $("welcome").close();
+  }));
+showFirst();
 
 function fillFilters() {
   for (const [field, select] of Object.entries(filters)) {
@@ -124,7 +148,7 @@ function fillFilters() {
   // Pressing a chosen chip again switches it off.
   const chip = (name, pressed, choose, field) => {
     const amount = bhajans.filter(item => inSection(item) && item[field] === name).length;
-    const node = el("button", amount ? "chip" : "chip none", `${t(name)} (${amount})`);
+    const node = el("button", amount ? "chip" : "chip none", `${t(TIMES[name] || name)} (${amount})`);
     node.type = "button";
     node.setAttribute("aria-pressed", pressed);
     node.addEventListener("click", () => {
@@ -159,7 +183,7 @@ function render() {
     for (const [field, select] of Object.entries(filters)) {
       if (select.value && item[field] !== select.value) return false;
     }
-    const text = simplify([item.title, item.title_en, item.deity, item.category, item.collection, item.author, item.lyrics].join(" "));
+    const text = simplify([item.title, item.title_en, item.deity, item.category, TIMES[item.collection] || item.collection, item.author, item.lyrics].join(" "));
     return words.every(word => text.includes(word));
   });
   const filtered = showFavorites || section || collection || words.length > 0 || Object.values(filters).some(select => select.value);
@@ -177,12 +201,14 @@ function render() {
       : "No bhajan matches. Try another spelling or clear the filters.")));
     return;
   }
-  // Pranami bhajans come first; the headings appear only when both kinds are listed.
+  // The headings appear only when both kinds are listed.
   const pranami = items.filter(isPranami);
   const others = items.filter(item => !isPranami(item));
   const heading = text => el("h3", "group-title", t(text));
   grid.replaceChildren(...(pranami.length && others.length
-    ? [heading("Pranami bhajans"), ...pranami.map(card), heading("Other deities"), ...others.map(card)]
+    ? (first === "pranami" ? [["Pranami bhajans", pranami], ["All Hindu deities", others]]
+      : [["All Hindu deities", others], ["Pranami bhajans", pranami]])
+      .flatMap(([title, list]) => [heading(title), ...list.map(card)])
     : items.map(card)));
 }
 
@@ -446,6 +472,9 @@ function welcome() {
     if (sessionStorage.getItem("bhajansangrah_welcomed")) return;
     sessionStorage.setItem("bhajansangrah_welcomed", "1");
   } catch { /* storage blocked: greet anyway */ }
+  const asked = load("bhajansangrah_first", "") !== ""; // the question is asked until it is answered
+  $("welcomeAsk").hidden = asked;
+  $("welcomeClose").hidden = !asked;
   $("welcome").showModal();
 }
 $("welcome").addEventListener("click", event => { if (event.target === $("welcome")) $("welcome").close(); });

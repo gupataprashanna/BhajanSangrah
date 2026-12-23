@@ -1,5 +1,7 @@
 # BhajanSangrah · भजन संग्रह
 
+Created by **Prashanna Pranami** 🙏
+
 A free library of bhajan, aarti, chalisa and mantra lyrics. The site itself has no advertising. A small section has quiet music and sung bhajans to rest with. Anyone can read without an account.
 
 **Website:** https://gupataprashanna.github.io/BhajanSangrah/  

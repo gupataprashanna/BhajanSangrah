@@ -87,8 +87,10 @@
       readerPlay.dataset.title = item.title;
       readerPlay.textContent = t(video === readerPlay ? "■ Stop" : readerPlay.dataset.label);
       readerPlay.hidden = !id;
-      readerFind.hidden = Boolean(id);
-      readerFind.href = `https://www.youtube.com/results?search_query=${encodeURIComponent(item.title)}`;
+      // A way to listen when YouTube will not play inside this page.
+      readerFind.textContent = t(id ? "Open in YouTube" : "Find it on YouTube");
+      readerFind.href = id ? `https://www.youtube.com/watch?v=${id}`
+        : `https://www.youtube.com/results?search_query=${encodeURIComponent(item.title)}`;
     }
   };
   // Music from inside the reader: this bhajan, or else the last piece chosen, or the one that suits the hour.

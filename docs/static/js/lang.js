@@ -30,14 +30,16 @@
     "The library could not be loaded. Please refresh the page.":
       ["भजन नहीं खुल सके। पेज फिर से खोलें।", "भजन खुल्न सकेनन्। पृष्ठ फेरि खोल्नुहोस्।"],
     "BhajanSangrah is a free collection of devotional lyrics for every Hindu home, with a special collection for the Pranami community. The site itself has no advertising. The music loads only when you press Play, so the site opens quickly on slow connections.":
-      ["भजन संग्रह हर हिन्दू घर के लिए भक्ति गीतों का निःशुल्क संग्रह है, जिसमें प्रणामी समाज के लिए विशेष संग्रह भी है। इसमें विज्ञापन नहीं है। संगीत तभी आता है जब आप “चलाएँ” दबाते हैं, इसलिए यह धीमे इंटरनेट पर भी जल्दी खुलता है।",
-        "भजन सङ्ग्रह हरेक हिन्दु घरका लागि भक्ति गीतको निःशुल्क सङ्ग्रह हो, जसमा प्रणामी समाजका लागि विशेष सङ्ग्रह पनि छ। यसमा विज्ञापन छैन। धुन “बजाउनुहोस्” थिचेपछि मात्र आउँछ, त्यसैले ढिलो इन्टरनेटमा पनि छिटो खुल्छ।"],
+      ["भजन संग्रह हर हिन्दू घर के लिए भक्ति गीतों का निःशुल्क संग्रह है, जिसमें प्रणामी समाज के लिए विशेष संग्रह भी है। वेबसाइट का अपना कोई विज्ञापन नहीं है। संगीत तभी आता है जब आप “चलाएँ” दबाते हैं, इसलिए यह धीमे इंटरनेट पर भी जल्दी खुलता है।",
+        "भजन सङ्ग्रह हरेक हिन्दु घरका लागि भक्ति गीतको निःशुल्क सङ्ग्रह हो, जसमा प्रणामी समाजका लागि विशेष सङ्ग्रह पनि छ। वेबसाइटको आफ्नै विज्ञापन छैन। धुन “बजाउनुहोस्” थिचेपछि मात्र आउँछ, त्यसैले ढिलो इन्टरनेटमा पनि छिटो खुल्छ।"],
     "You can read everything without an account. With an account, your favourites are saved and you can add your own bhajans. Each new bhajan is checked before it appears here.":
       ["बिना खाते के सब कुछ पढ़ सकते हैं। खाता बनाने पर पसंदीदा भजन सुरक्षित रहते हैं और आप अपने भजन जोड़ सकते हैं। हर नया भजन जाँच के बाद ही यहाँ दिखता है।",
         "खाता नखोली पनि सबै पढ्न सकिन्छ। खाता खोलेमा मनपर्ने भजन सुरक्षित रहन्छन् र आफ्नो भजन थप्न सकिन्छ। हरेक नयाँ भजन जाँचपछि मात्र यहाँ देखिन्छ।"],
     "Wording can differ from one region or family to another. If you see a mistake, open the bhajan and press Report a mistake.":
       ["अलग-अलग क्षेत्र या परिवार में शब्द थोड़े अलग हो सकते हैं। गलती दिखे तो भजन खोलकर “गलती बताएँ” दबाएँ।",
         "ठाउँ वा परिवारअनुसार शब्द केही फरक हुन सक्छन्। गल्ती देखेमा भजन खोलेर “गल्ती बताउनुहोस्” थिच्नुहोस्।"],
+    "Created by": ["निर्माता:", "निर्माता:"],
+    "This website was created with devotion by": ["यह वेबसाइट श्रद्धा से बनाई है:", "यो वेबसाइट श्रद्धाका साथ बनाउने:"],
     "Privacy": ["गोपनीयता", "गोपनीयता"], "Close": ["बंद करें", "बन्द गर्नुहोस्"],
     // Kinds, deities and collections
     "Bhajan": ["भजन", "भजन"], "Aarti": ["आरती", "आरती"], "Chalisa": ["चालीसा", "चालीसा"], "Mantra": ["मंत्र", "मन्त्र"],
@@ -140,7 +142,7 @@
     "The sung bhajans play from the singers' and music companies' own YouTube channels. They need internet, and YouTube may show its own advertisements.":
       ["गाए हुए भजन गायकों और संगीत कंपनियों के अपने YouTube चैनल से चलते हैं। इनके लिए इंटरनेट चाहिए, और YouTube अपने विज्ञापन दिखा सकता है।",
         "गाइएका भजन गायक र सङ्गीत कम्पनीका आफ्नै YouTube च्यानलबाट बज्छन्। यसका लागि इन्टरनेट चाहिन्छ, र YouTube ले आफ्ना विज्ञापन देखाउन सक्छ।"],
-    "▶ Play this bhajan": ["▶ यह भजन सुनें", "▶ यो भजन सुन्नुहोस्"], "Find it on YouTube": ["YouTube पर खोजें", "YouTube मा खोज्नुहोस्"],
+    "▶ Play this bhajan": ["▶ यह भजन सुनें", "▶ यो भजन सुन्नुहोस्"], "Open in YouTube": ["YouTube में खोलें", "YouTube मा खोल्नुहोस्"], "Find it on YouTube": ["YouTube पर खोजें", "YouTube मा खोज्नुहोस्"],
     "Quiet music": ["शांत संगीत", "शान्त सङ्गीत"], "Sung bhajans": ["गाए हुए भजन", "गाइएका भजन"],
     "Village singer Nand, Bangaon, Bihar": ["गाँव के गायक नंद, बनगाँव, बिहार", "गाउँका गायक नन्द, बनगाँव, बिहार"],
     "A kirtan sung in Hindi": ["हिन्दी में गाया कीर्तन", "हिन्दीमा गाइएको कीर्तन"],

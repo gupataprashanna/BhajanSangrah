@@ -16,6 +16,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>BhajanSangrah | Free bhajan, aarti and mantra lyrics</title>
+  <meta name="author" content="Prashanna Pranami">
   <meta name="description" content="Read bhajans, aartis, chalisas and mantras in their original script. Free for everyone. नेपाली, हिन्दी र संस्कृत भजन, आरती र मन्त्र निःशुल्क पढ्नुहोस्।">
   <meta name="theme-color" content="#100e0b">
   <meta property="og:type" content="website">
@@ -30,7 +31,7 @@
   <link rel="manifest" href="static/manifest.json">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Hind:wght@400;500;600&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet" crossorigin media="print" id="fonts">
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cinzel:wght@500;600;700&family=Hind:wght@400;500;600&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet" crossorigin media="print" id="fonts">
   <link rel="preload" href="{{ source }}" as="fetch" crossorigin>
   <link rel="stylesheet" href="static/css/style.css">
 </head>
@@ -59,6 +60,7 @@
           <a class="outline-btn" href="#library">Browse the library</a>
           {% if songs %}<a class="outline-btn" href="#listen">🎵 Listen and rest</a>{% endif %}
         </div>
+        <p class="signed"><span class="signature">Prashanna Pranami</span></p>
       </div>
       <img class="hero-photo" src="static/img/logo.jpg" alt="Shri Raj Shyamaji" width="330" height="330">
     </section>
@@ -149,6 +151,7 @@
 
     <section class="section about" id="about">
       <h2>About</h2>
+      <p><span>This website was created with devotion by</span> <strong class="signature">Prashanna Pranami</strong> 🙏</p>
       <p>BhajanSangrah is a free collection of devotional lyrics for every Hindu home, with a special collection for the Pranami community. The site itself has no advertising. The music loads only when you press Play, so the site opens quickly on slow connections.</p>
       <p>You can read everything without an account. With an account, your favourites are saved and you can add your own bhajans. Each new bhajan is checked before it appears here.</p>
       <p>Wording can differ from one region or family to another. If you see a mistake, open the bhajan and press Report a mistake.</p>
@@ -157,7 +160,7 @@
     </section>
   </main>
 
-  <footer><span>© <span id="year"></span> BhajanSangrah</span><span lang="hi">श्रद्धा • भक्ति • शांति</span><a href="privacy.html">Privacy</a>{% if admin %}<button class="small-btn" id="adminOpen" type="button">Admin login</button>{% endif %}</footer>
+  <footer><p class="creator">🙏 <span>Created by</span> <strong class="signature">Prashanna Pranami</strong></p><span>© <span id="year"></span> BhajanSangrah</span><span lang="hi">श्रद्धा • भक्ति • शांति</span><a href="privacy.html">Privacy</a>{% if admin %}<button class="small-btn" id="adminOpen" type="button">Admin login</button>{% endif %}</footer>
 
   <dialog class="welcome" id="welcome" aria-labelledby="welcomeTitle">
     <img src="static/img/logo-small.jpg" alt="" width="96" height="96">
@@ -194,7 +197,7 @@
     </div>
     <div class="reader-play">
       <button class="gold-btn" id="readerPlay" type="button" data-video="" data-title="" data-label="▶ Play this bhajan" aria-pressed="false">▶ Play this bhajan</button>
-      <a class="small-btn" id="readerFind" target="_blank" rel="noopener" hidden>Find it on YouTube</a>
+      <a class="small-btn" id="readerFind" target="_blank" rel="noopener">Find it on YouTube</a>
     </div>
     <details class="meaning" id="readerMeaning" hidden>
       <summary>Simple meaning (in Nepali)</summary>

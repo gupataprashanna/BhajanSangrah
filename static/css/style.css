@@ -220,3 +220,7 @@ button:disabled { opacity: .6; cursor: wait; }
 .reader-play { margin: 16px 0; }
 .reader-play iframe { display: block; width: 100%; max-width: 560px; aspect-ratio: 16 / 9; border: 0; border-radius: 8px; margin-bottom: 12px; }
 @media print { .reader-play { display: none; } }
+.creator { flex-basis: 100%; margin: 0; text-align: center; font-size: 17px; }
+.signature { display: inline-block; font: 400 34px/1.3 "Great Vibes", "Brush Script MT", cursive; color: var(--gold-light); padding: 0 10px 2px; border-bottom: 1px solid var(--gold); border-radius: 0 0 60% 40% / 0 0 14px 8px; transform: rotate(-3deg); }
+.signed { margin: 26px 0 0; }
+.reader-play .small-btn { display: inline-block; margin: 8px 0 0 8px; padding: 10px 14px; vertical-align: top; }

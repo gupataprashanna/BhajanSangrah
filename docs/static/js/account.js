@@ -254,6 +254,7 @@ async function start() {
     showName(user);
     sync(user.uid).catch(error => console.error("Favourites could not be loaded", error));
     if (submitAfterSignIn) openSubmit();
+    if ($("accountDialog").open) loadLists().catch(error => console.error("Lists could not be loaded", error));
   });
   $("signUpTop").addEventListener("click", () => {
     say("");

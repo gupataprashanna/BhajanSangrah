@@ -11,6 +11,8 @@ let bhajans = [];
 let community = []; // approved bhajans added by visitors (from account.js)
 let isAdmin = false;
 let showFavorites = false;
+let collection = ""; // chosen collection, such as Pranami
+let roman = load("bhajansangrah_roman", false) === true; // lyrics in English letters
 let current = null; // bhajan open in the reader
 let editingId = null;
 
@@ -33,8 +35,8 @@ function el(tag, className, text) {
   if (text !== undefined) node.textContent = text;
   return node;
 }
-const metaText = item => [item.deity, item.category, item.language].join(" · ");
-const favText = item => favorites.has(item.slug) ? "♥ Favourite" : "♡ Favourite";
+const metaText = item => [item.deity, item.category, item.language].map(word => t(word)).join(" · ");
+const favText = item => t(favorites.has(item.slug) ? "♥ Favourite" : "♡ Favourite");
 
 // ---------- Library ----------
 // Lets common English spellings match each other: hanumaan/hanuman, shiva/siva, geeta/gita.
@@ -50,7 +52,7 @@ async function loadBhajans() {
     if (!response.ok) throw new Error(response.status);
     bhajans = (await response.json()).concat(community);
   } catch {
-    grid.replaceChildren(el("p", "empty", "The library could not be loaded. Please refresh the page."));
+    grid.replaceChildren(el("p", "empty", t("The library could not be loaded. Please refresh the page.")));
     return;
   }
   fillFilters();
@@ -61,9 +63,23 @@ function fillFilters() {
     const chosen = select.value;
     const values = [...new Set(bhajans.map(item => item[field]))].sort();
     select.length = 1;
-    values.forEach(value => select.add(new Option(value, value)));
+    values.forEach(value => select.add(new Option(t(value), value)));
     select.value = values.includes(chosen) ? chosen : "";
   }
+  const names = [...new Set(bhajans.map(item => item.collection).filter(Boolean))]
+    .sort((a, b) => (b === "Pranami") - (a === "Pranami") || a.localeCompare(b));
+  if (!names.includes(collection)) collection = "";
+  $("collections").replaceChildren(...(names.length ? ["", ...names] : []).map(name => {
+    const chip = el("button", "chip", t(name || "Everything"));
+    chip.type = "button";
+    chip.setAttribute("aria-pressed", name === collection);
+    chip.addEventListener("click", () => {
+      collection = name;
+      fillFilters();
+      render();
+    });
+    return chip;
+  }));
 }
 
 function render() {
@@ -72,19 +88,21 @@ function render() {
   const words = (useful.length ? useful : typed).map(simplify);
   const items = bhajans.filter(item => {
     if (showFavorites && !favorites.has(item.slug)) return false;
+    if (collection && item.collection !== collection) return false;
     for (const [field, select] of Object.entries(filters)) {
       if (select.value && item[field] !== select.value) return false;
     }
-    const text = simplify([item.title, item.title_en, item.deity, item.category, item.author, item.lyrics].join(" "));
+    const text = simplify([item.title, item.title_en, item.deity, item.category, item.collection, item.author, item.lyrics].join(" "));
     return words.every(word => text.includes(word));
   });
-  const filtered = showFavorites || words.length > 0 || Object.values(filters).some(select => select.value);
-  $("count").textContent = filtered ? `Showing ${items.length} of ${bhajans.length}` : `${bhajans.length} bhajans`;
+  const filtered = showFavorites || collection || words.length > 0 || Object.values(filters).some(select => select.value);
+  $("count").textContent = filtered
+    ? t("Showing {n} of {m}", {n: items.length, m: bhajans.length}) : t("{n} bhajans", {n: bhajans.length});
   $("clearFilters").hidden = !filtered;
   if (!items.length) {
-    grid.replaceChildren(el("p", "empty", showFavorites
+    grid.replaceChildren(el("p", "empty", t(showFavorites
       ? "No favourites here yet. Press ♡ Favourite on a bhajan to keep it."
-      : "No bhajan matches. Try another spelling or clear the filters."));
+      : "No bhajan matches. Try another spelling or clear the filters.")));
     return;
   }
   grid.replaceChildren(...items.map(card));
@@ -106,8 +124,8 @@ function card(item) {
     actions.append(node);
     return node;
   };
-  button("Read", () => { location.hash = `bhajan/${encodeURIComponent(item.slug)}`; })
-    .setAttribute("aria-label", `Read: ${item.title}`);
+  button(t("Read"), () => { location.hash = `bhajan/${encodeURIComponent(item.slug)}`; })
+    .setAttribute("aria-label", `${t("Read")}: ${item.title}`);
   const fav = button(favText(item), () => {
     toggleFavorite(item);
     if (showFavorites) render(); else fav.textContent = favText(item);
@@ -162,6 +180,8 @@ $("favoritesToggle").addEventListener("click", () => setShowFavorites(!showFavor
 $("clearFilters").addEventListener("click", () => {
   searchInput.value = "";
   Object.values(filters).forEach(select => { select.value = ""; });
+  collection = "";
+  fillFilters();
   setShowFavorites(false);
   searchInput.focus();
 });
@@ -178,12 +198,22 @@ function syncReader() {
   }
   $("readerTitle").textContent = current.title;
   $("readerMeta").textContent = [current.title_en, metaText(current), current.author].filter(Boolean).join(" · ");
-  $("readerLyrics").textContent = current.lyrics;
+  showLyrics();
   $("readerFav").textContent = favText(current);
   setTextSize(0);
   if (!reader.open) reader.showModal();
   reader.scrollTop = 0;
 }
+function showLyrics() {
+  $("readerLyrics").textContent = roman ? toRoman(current.lyrics, current.language) : current.lyrics;
+  $("romanToggle").textContent = t(roman ? "Original letters" : "In English letters");
+}
+$("romanToggle").addEventListener("click", () => {
+  roman = !roman;
+  store("bhajansangrah_roman", roman);
+  showLyrics();
+});
+window.bhajanReader = {current: () => current};
 function setTextSize(change) {
   textSize = Math.min(40, Math.max(14, textSize + change));
   $("readerLyrics").style.fontSize = `${textSize}px`;
@@ -191,7 +221,7 @@ function setTextSize(change) {
 }
 function flash(button, text) {
   const original = button.dataset.label || (button.dataset.label = button.textContent);
-  button.textContent = text;
+  button.textContent = t(text);
   setTimeout(() => { button.textContent = original; }, 1800);
 }
 const phoneApp = window.BhajanApp; // only inside the Android app
@@ -221,13 +251,15 @@ $("readerFav").addEventListener("click", event => {
   toggleFavorite(current);
   event.currentTarget.textContent = favText(current);
 });
-$("copyLyrics").addEventListener("click", event => copy(event.currentTarget, `${current.title}\n\n${current.lyrics}`));
+$("copyLyrics").addEventListener("click", event => copy(event.currentTarget, `${current.title}\n\n${$("readerLyrics").textContent}`));
 $("shareLink").addEventListener("click", async event => {
   const button = event.currentTarget;
   // An address inside the app is no use to other people, so share the words themselves.
-  if (phoneApp) return phoneApp.share(`${current.title}\n\n${current.lyrics}\n\nBhajanSangrah`);
-  if (!navigator.share) return copy(button, location.href);
-  try { await navigator.share({title: current.title, url: location.href}); } catch { /* cancelled */ }
+  if (phoneApp) return phoneApp.share(`${current.title}\n\n${$("readerLyrics").textContent}\n\nBhajanSangrah`);
+  // Library bhajans have their own page, which shows a proper title when shared.
+  const url = current.community ? location.href : new URL(`bhajan/${current.slug}.html`, document.baseURI).href;
+  if (!navigator.share) return copy(button, url);
+  try { await navigator.share({title: current.title, url}); } catch { /* cancelled */ }
 });
 $("printLyrics").addEventListener("click", () => {
   if (phoneApp) phoneApp.print(current.title); else window.print();
@@ -271,7 +303,7 @@ function openEditor(item) {
   $("formHeading").textContent = item ? "Edit bhajan" : "Add a bhajan";
   $("saveMessage").textContent = "";
   if (item) {
-    for (const name of ["title", "title_en", "deity", "author", "category", "language", "lyrics"]) {
+    for (const name of ["title", "title_en", "deity", "author", "category", "language", "collection", "lyrics"]) {
       form.elements[name].value = item[name];
     }
     form.elements.published.checked = Boolean(item.published);

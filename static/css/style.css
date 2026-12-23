@@ -25,7 +25,8 @@ button { cursor: pointer; }
 .topbar { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 6%; background: #0c0a08; border-bottom: 1px solid var(--line); }
 .brand { display: flex; align-items: center; gap: 10px; font: 700 19px/1.2 var(--display); }
 .brand small { display: block; color: var(--muted); font: 13px/1.4 var(--verse); }
-.om { color: var(--gold); font: 34px/1.2 var(--verse); }
+.logo { flex: none; }
+#languageSelect { margin-left: auto; padding: 7px 8px; font-size: 14px; }
 nav { display: flex; align-items: center; gap: 26px; }
 nav a:hover { color: var(--gold); }
 
@@ -40,13 +41,17 @@ nav a:hover { color: var(--gold); }
 .hero-content { position: relative; z-index: 1; max-width: 660px; }
 h1 { font: 600 clamp(32px, 5vw, 56px)/1.2 var(--display); margin: 0 0 18px; }
 .hero-copy { color: var(--muted); font-size: 18px; max-width: 520px; margin: 0 0 28px; }
-.hero-symbol { position: absolute; right: 8%; top: 50%; transform: translateY(-50%); font: clamp(200px, 26vw, 330px)/1.2 var(--verse); color: rgba(216, 182, 106, .16); }
+.hero-symbol { position: absolute; right: 7%; top: 50%; transform: translateY(-50%); width: clamp(200px, 26vw, 330px); height: auto; opacity: .55; }
 
 .section { max-width: 1180px; margin: auto; padding: 60px 24px; }
 h2 { font: 600 30px/1.3 var(--display); margin: 0 0 20px; }
 .toolbar { display: flex; flex-wrap: wrap; gap: 12px; }
 input, select, textarea { background: var(--panel); border: 1px solid var(--line); color: var(--text); padding: 10px 12px; border-radius: 4px; min-width: 0; }
 .toolbar input { flex: 1 1 260px; }
+.collections { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.chip { background: var(--panel); border: 1px solid var(--line); color: var(--text); border-radius: 20px; padding: 7px 16px; }
+.chip:hover { border-color: var(--gold); }
+.chip[aria-pressed="true"] { background: var(--gold); color: #211707; }
 .count { display: flex; align-items: center; gap: 14px; min-height: 36px; color: var(--muted); margin: 14px 0; }
 .collection-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 18px; }
 .bhajan-card { position: relative; display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line); border-radius: 7px; padding: 20px; min-width: 0; }
@@ -62,6 +67,8 @@ input, select, textarea { background: var(--panel); border: 1px solid var(--line
 .empty { grid-column: 1 / -1; text-align: center; color: var(--muted); padding: 50px 0; }
 .about { border-top: 1px solid var(--line); }
 .about p { max-width: 680px; color: var(--muted); }
+.bhajan-page h1 { font: 34px/1.4 var(--verse); color: var(--gold-light); margin: 0; }
+.bhajan-page .lyrics { font-size: 21px; }
 .privacy h1 { font-size: 36px; }
 .privacy h2 { font-size: 22px; margin: 30px 0 8px; }
 .privacy p, .privacy li { max-width: 680px; color: var(--muted); }
@@ -102,12 +109,13 @@ button:disabled { opacity: .6; cursor: wait; }
 
 @media (max-width: 600px) {
   .hero { padding: 40px 6%; }
-  .hero-symbol { right: -12%; }
+  .hero-symbol { right: -14%; opacity: .22; }
+  .logo { width: 36px; height: 36px; }
   .toolbar select, .toolbar button { flex: 1 1 40%; }
   /* Same menu as on a computer, on its own row. Only the menu row stays on screen while scrolling. */
-  .topbar { flex-direction: column; align-items: stretch; gap: 4px; padding: 8px 4%; top: -50px; }
+  .topbar { flex-wrap: wrap; gap: 4px; padding: 8px 4%; top: -54px; }
+  .topbar nav { flex: 1 0 100%; }
   .topbar nav { justify-content: space-between; font-size: 14px; }
-  .topbar .om { font-size: 26px; }
   .brand { font-size: 15px; gap: 6px; }
   .outline-btn { padding: 7px 10px; }
   dialog { padding: 18px; }
@@ -116,7 +124,9 @@ button:disabled { opacity: .6; cursor: wait; }
   .topbar nav a { padding: 11px 4px; }
   .topbar nav { gap: 4px; }
   .topbar .brand small { white-space: nowrap; }
-  .topbar .outline-btn { white-space: nowrap; padding: 7px 9px; }
+  .topbar .outline-btn { white-space: nowrap; padding: 7px 8px; }
+  .chip { min-height: 44px; }
+  #languageSelect { min-height: 40px; }
   .section { padding: 36px 18px; }
   /* Lyrics use the whole phone screen. */
   dialog.reader { width: 100%; max-width: none; height: 100vh; height: 100dvh; max-height: none; margin: 0; border: 0; border-radius: 0; padding: 0 18px calc(24px + env(safe-area-inset-bottom)); }

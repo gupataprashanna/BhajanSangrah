@@ -1,1 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#100e0b"/><text x="32" y="46" font-size="42" text-anchor="middle" fill="#d8b66a" font-family="serif">ॐ</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <circle cx="100" cy="100" r="96" fill="#1a150e" stroke="#d8b66a" stroke-width="5"/>
+  <circle cx="100" cy="100" r="87" fill="none" stroke="#d8b66a" stroke-width="1.5" opacity=".6"/>
+  <!-- peacock feather -->
+  <path d="M100 176C99 140 99 118 100 96" fill="none" stroke="#d8b66a" stroke-width="4" stroke-linecap="round"/>
+  <path d="M100 24C132 44 140 76 124 100C116 112 106 118 100 122C94 118 84 112 76 100C60 76 68 44 100 24Z" fill="#2f6b4f"/>
+  <path d="M100 38C123 54 129 78 117 96C111 105 104 109 100 112C96 109 89 105 83 96C71 78 77 54 100 38Z" fill="#d8b66a"/>
+  <ellipse cx="100" cy="82" rx="18" ry="22" fill="#1f7f8c"/>
+  <path d="M100 68C109 76 112 86 107 93C104 97 102 97 100 94C98 97 96 97 93 93C88 86 91 76 100 68Z" fill="#17275c"/>
+  <!-- flute -->
+  <g transform="rotate(-24 100 140)">
+    <rect x="30" y="134" width="140" height="12" rx="6" fill="#d8b66a"/>
+    <g fill="#1a150e"><circle cx="58" cy="140" r="3.4"/><circle cx="92" cy="140" r="2.8"/><circle cx="106" cy="140" r="2.8"/><circle cx="120" cy="140" r="2.8"/><circle cx="134" cy="140" r="2.8"/><circle cx="148" cy="140" r="2.8"/></g>
+    <path d="M40 134v12M160 134v12" stroke="#8a6526" stroke-width="3"/>
+  </g>
+</svg>

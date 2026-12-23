@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{ b.title }}{% if b.title_en %} ({{ b.title_en }}){% endif %} lyrics | BhajanSangrah</title>
+  <meta name="description" content="{{ b.title_en or b.title }} lyrics. {{ b.lyrics | replace('\n', ' ') | truncate(140) }}">
+  <meta name="theme-color" content="#100e0b">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="{{ b.title }}{% if b.title_en %} | {{ b.title_en }}{% endif %}">
+  <meta property="og:description" content="{{ b.lyrics | replace('\n', ' ') | truncate(140) }}">
+  <meta property="og:url" content="{{ site_url }}bhajan/{{ b.slug }}.html">
+  <meta property="og:image" content="{{ site_url }}static/img/share.png">
+  <link rel="canonical" href="{{ site_url }}bhajan/{{ b.slug }}.html">
+  <link rel="icon" href="../static/img/icon.svg" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Hind:wght@400;500;600&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet" crossorigin>
+  <link rel="stylesheet" href="../static/css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../"><img class="logo" src="../static/img/logo.svg" alt="" width="44" height="44"><span>Bhajan<span class="gold">Sangrah</span><small lang="hi">भजन संग्रह</small></span></a>
+    <nav aria-label="Main"><a href="../#library">All bhajans · सभी भजन</a></nav>
+  </header>
+  <main class="section bhajan-page">
+    <h1>{{ b.title }}</h1>
+    <p class="muted">{{ [b.title_en, b.deity, b.category, b.language, b.author] | select | join(' · ') }}</p>
+    <p><a class="gold-btn" href="../#bhajan/{{ b.slug }}">Larger text, copy and print</a></p>
+    <div class="lyrics">{{ b.lyrics }}</div>
+  </main>
+  <footer><span>BhajanSangrah</span><a href="../">Read more bhajans</a></footer>
+</body>
+</html>

@@ -25,7 +25,8 @@ service cloud.firestore {
         || isModerator();
       allow create: if request.auth != null
         && request.resource.data.keys().hasOnly(['title', 'title_en', 'deity', 'author', 'category',
-          'language', 'lyrics', 'uid', 'status', 'createdAt'])
+          'language', 'collection', 'lyrics', 'uid', 'status', 'createdAt'])
+        && (!('collection' in request.resource.data) || text('collection', 40))
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.status == 'pending'
         && request.resource.data.createdAt == request.time
@@ -38,6 +39,18 @@ service cloud.firestore {
         && request.resource.data.status in ['approved', 'rejected'];
       allow delete: if isModerator()
         || (request.auth != null && resource.data.uid == request.auth.uid);
+    }
+
+    // Reports of mistakes: only the sender and moderators can see them.
+    match /reports/{id} {
+      allow read, delete: if isModerator()
+        || (request.auth != null && resource.data.uid == request.auth.uid);
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(['title', 'slug', 'text', 'uid', 'createdAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.createdAt == request.time
+        && text('title', 200) && text('slug', 200)
+        && text('text', 2000) && request.resource.data.text.size() > 0;
     }
   }
 }

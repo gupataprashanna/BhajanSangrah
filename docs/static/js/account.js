@@ -14,13 +14,14 @@ const local = {
   remove(key) { try { localStorage.removeItem(key); } catch { /* storage blocked */ } }
 };
 const MESSAGES = {
-  "auth/invalid-credential": "The name or password is not correct. New here? Press Create account.",
-  "auth/user-not-found": "No account uses this name yet. Press Create account.",
+  "auth/invalid-credential": "The name or password is not correct. If you are new, press “I am new here” below.",
+  "auth/user-not-found": "The name or password is not correct. If you are new, press “I am new here” below.",
   "auth/wrong-password": "The name or password is not correct.",
   "auth/invalid-email": "Please enter a valid email address.",
-  "auth/email-already-in-use": "This name is already taken. If it is yours, press Sign in. If not, choose another.",
-  "app/bad-username": "A username needs 3 to 30 English letters or numbers. It may also contain . _ and -",
-  "app/no-reset": "A username account has no email, so its password cannot be reset. If you signed up with an email, type that instead.",
+  "auth/email-already-in-use": "Someone already uses this name. Add a number or surname, for example Ram Sharma 25. If it is your account, press “I already have an account”.",
+  "app/bad-name": "Please write a name with 2 to 40 letters.",
+  "auth/missing-password": "Please write a password.",
+  "app/no-reset": "To reset a password, type the email you signed up with. An account made with only a name cannot be reset.",
   "auth/weak-password": "Please use a longer password, at least 6 characters.",
   "auth/password-does-not-meet-requirements": "Please choose a stronger password.",
   "auth/popup-blocked": "Your browser blocked the sign-in window. Allow pop-ups and try again.",
@@ -48,16 +49,20 @@ async function start() {
   const store = F.getFirestore(app);
   auth.useDeviceLanguage();
 
-  const say = text => { $("accountMessage").textContent = text; };
+  const say = text => { $("accountMessage").textContent = t(text); };
   const run = async (button, action, tell = say) => {
     button.disabled = true;
-    tell("");
+    tell("Please wait…");
+    const waiting = t("Please wait…");
     try {
       await action();
     } catch (error) {
       if (!MESSAGES[error.code]) console.error(error);
       tell(MESSAGES[error.code] || "Something went wrong. Please try again.");
     } finally {
+      for (const line of document.querySelectorAll(".form-message")) {
+        if (line.textContent === waiting) line.textContent = "";
+      }
       button.disabled = false;
     }
   };
@@ -103,33 +108,33 @@ async function start() {
 
   // ---------- Bhajans added by visitors ----------
   const submissions = F.collection(store, "submissions");
-  const FIELDS = ["title", "title_en", "deity", "author", "category", "language", "lyrics"];
+  const FIELDS = ["title", "title_en", "deity", "author", "category", "language", "collection", "lyrics"];
   const STATUS = {pending: "Waiting for approval", approved: "Published", rejected: "Not accepted"};
   const find = async (field, value) =>
     (await F.getDocs(F.query(submissions, F.where(field, "==", value)))).docs;
 
   async function loadCommunity() {
     const docs = await find("status", "approved");
-    window.bhajanCommunity.show(docs.map(entry => ({...entry.data(), slug: `community-${entry.id}`})));
+    window.bhajanCommunity.show(docs.map(entry => ({...entry.data(), slug: `community-${entry.id}`, community: true})));
   }
   function entryBox(entry, status, buttons) {
     const data = entry.data();
     const box = document.createElement("details");
     const title = document.createElement("summary");
-    title.textContent = status ? `${data.title} (${status})` : data.title;
+    title.textContent = status ? `${data.title} (${t(status)})` : data.title;
     const info = document.createElement("p");
     info.className = "muted";
-    info.textContent = [data.title_en, data.deity, data.category, data.language, data.author].filter(Boolean).join(" · ");
+    info.textContent = [data.title_en, data.deity, data.category, data.language, data.collection, data.author].filter(Boolean).join(" · ");
     const lyrics = document.createElement("div");
     lyrics.className = "lyrics";
-    lyrics.textContent = data.lyrics;
+    lyrics.textContent = data.lyrics || data.text;
     const actions = document.createElement("div");
     actions.className = "card-actions";
     for (const [text, action] of buttons) {
       const button = document.createElement("button");
       button.type = "button";
       button.className = "small-btn";
-      button.textContent = text;
+      button.textContent = t(text);
       button.addEventListener("click", () => run(button, async () => {
         if (await action() === false) return;
         await Promise.all([loadLists(), loadCommunity()]);
@@ -141,7 +146,7 @@ async function start() {
   }
   function fill(list, boxes, emptyText) {
     list.replaceChildren(...boxes);
-    if (!boxes.length) list.textContent = emptyText;
+    if (!boxes.length) list.textContent = t(emptyText);
   }
   async function loadLists() {
     const uid = auth.currentUser.uid;
@@ -153,14 +158,49 @@ async function start() {
     const isModerator = moderators.includes(uid);
     $("reviewSection").hidden = !isModerator;
     if (!isModerator) return;
+    await loadReports();
     const decide = (entry, status) => () => F.updateDoc(entry.ref, {status});
     fill($("reviewList"), (await find("status", "pending")).map(entry => entryBox(entry, "", [
       ["Approve", decide(entry, "approved")], ["Do not accept", decide(entry, "rejected")]])), "Nothing to check.");
   }
+  // ---------- Reports of mistakes ----------
+  const reports = F.collection(store, "reports");
+  async function loadReports() {
+    const all = (await F.getDocs(reports)).docs;
+    fill($("reportList"), all.map(entry => entryBox(entry, "", [["Done", () => F.deleteDoc(entry.ref)]])),
+      "Nothing to check.");
+  }
+  let reportFor = null;
+  $("reportOpen").addEventListener("click", () => {
+    reportFor = window.bhajanReader.current();
+    if (!auth.currentUser) {
+      say("Please sign in first. Then you can report the mistake.");
+      $("accountDialog").showModal();
+      return;
+    }
+    $("reportTitle").textContent = reportFor.title;
+    $("reportMessage").textContent = "";
+    $("reportDialog").showModal();
+  });
+  $("reportForm").addEventListener("submit", event => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const sayHere = text => { $("reportMessage").textContent = t(text); };
+    run($("reportSend"), async () => {
+      const text = form.elements.text.value.trim();
+      if (!text) return;
+      await F.addDoc(reports, {title: reportFor.title, slug: reportFor.slug, text,
+        uid: auth.currentUser.uid, createdAt: F.serverTimestamp()});
+      form.reset();
+      sayHere("Thank you! We will check it.");
+    }, sayHere);
+  });
+
   let submitAfterSignIn = false;
   function openSubmit() {
     submitAfterSignIn = !auth.currentUser;
     if (submitAfterSignIn) {
+      setMode(true);
       say("Please sign in first. Then you can add your bhajan.");
       $("accountDialog").showModal();
       return;
@@ -175,7 +215,7 @@ async function start() {
   $("submitForm").addEventListener("submit", event => {
     event.preventDefault();
     const form = event.currentTarget;
-    const sayHere = text => { $("submitMessage").textContent = text; };
+    const sayHere = text => { $("submitMessage").textContent = t(text); };
     run($("submitSend"), async () => {
       const item = Object.fromEntries(FIELDS.map(name => [name, form.elements[name].value.trim()]));
       if (!item.title || !item.lyrics) return sayHere("Please write the title and the lyrics.");
@@ -194,24 +234,35 @@ async function start() {
     const worksHere = !window.BhajanApp || part.dataset.provider === "email";
     part.hidden = !worksHere || !providers.includes(part.dataset.provider);
   });
+  const showName = user => {
+    $("accountName").textContent = user.displayName || user.email?.replace(USERNAME_DOMAIN, "")
+      || user.phoneNumber || "";
+  };
   A.onAuthStateChanged(auth, user => {
+    $("signUpTop").hidden = Boolean(user);
+    $("reportOpen").hidden = false;
     $("accountOpen").hidden = false;
     $("submitOpen").hidden = false;
     $("signOutTop").hidden = !user;
-    $("accountOpen").textContent = user ? "Account" : "Sign in";
+    $("accountOpen").textContent = t(user ? "Account" : "Sign in");
     $("signedOut").hidden = Boolean(user);
     $("signedIn").hidden = !user;
     if (!user) {
       $("submitDialog").close();
       return;
     }
-    $("accountName").textContent = user.displayName || user.email?.replace(USERNAME_DOMAIN, "")
-      || user.phoneNumber || "Signed in";
+    showName(user);
     sync(user.uid).catch(error => console.error("Favourites could not be loaded", error));
     if (submitAfterSignIn) openSubmit();
   });
+  $("signUpTop").addEventListener("click", () => {
+    say("");
+    setMode(true);
+    $("accountDialog").showModal();
+  });
   $("accountOpen").addEventListener("click", () => {
     say("");
+    setMode(false);
     $("accountDialog").showModal();
     if (auth.currentUser) {
       loadLists().catch(error => {
@@ -231,42 +282,66 @@ async function start() {
     return A.signInWithPopup(auth, apple);
   }));
 
-  // ---------- Email ----------
+  // ---------- Name or email, with a password ----------
   const emailForm = $("emailForm");
-  const isEmail = () => emailForm.elements.email.value.includes("@");
-  const email = () => {
-    const name = emailForm.elements.email.value.trim();
+  const typedName = () => emailForm.elements.email.value.normalize("NFKC").trim().replace(/\s+/g, " ");
+  const isEmail = () => typedName().includes("@");
+  const sayEmail = text => { $("emailMessage").textContent = t(text); };
+  let creating = false;
+  function setMode(create) {
+    creating = create;
+    $("authHeading").textContent = t(create ? "Create your account" : "Sign in");
+    $("emailSubmit").textContent = t(create ? "Create account" : "Sign in");
+    $("authSwitch").textContent = t(create ? "I already have an account" : "I am new here: create account");
+    $("signUpHelp").hidden = !create;
+    $("resetPassword").hidden = create;
+    emailForm.elements.password.autocomplete = create ? "new-password" : "current-password";
+    sayEmail("");
+  }
+  // Any name works, such as "Ram Kumar" or "राम". Firebase needs an email address, so names become one.
+  async function address() {
+    const name = typedName();
     if (isEmail()) return name;
-    if (!/^[a-z0-9](?:[._-]?[a-z0-9]){2,29}$/i.test(name)) throw {code: "app/bad-username"};
-    return name.toLowerCase() + USERNAME_DOMAIN;
-  };
-  const password = () => emailForm.elements.password.value;
+    if ([...name].length < 2 || [...name].length > 40) throw {code: "app/bad-name"};
+    const plain = name.toLowerCase().replace(/ /g, "_");
+    if (/^[a-z0-9](?:[._-]?[a-z0-9]){2,29}$/.test(plain)) return plain + USERNAME_DOMAIN;
+    const hash = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(name.toLowerCase())));
+    return "u-" + [...hash.slice(0, 20)].map(byte => byte.toString(16).padStart(2, "0")).join("") + USERNAME_DOMAIN;
+  }
+  async function createAccount(password) {
+    const name = typedName();
+    const canReset = isEmail();
+    const {user} = await A.createUserWithEmailAndPassword(auth, await address(), password);
+    emailForm.reset();
+    if (canReset) {
+      await A.sendEmailVerification(user);
+      return say("Account created. Please open the link we sent to your email.");
+    }
+    say("Account created. Please write down your name and password: the password cannot be reset.");
+    await A.updateProfile(user, {displayName: name});
+    showName(user);
+  }
   emailForm.addEventListener("submit", event => {
     event.preventDefault();
-    run($("emailSignIn"), async () => {
-      await A.signInWithEmailAndPassword(auth, email(), password());
+    run($("emailSubmit"), async () => {
+      const password = emailForm.elements.password.value;
+      if (!typedName()) throw {code: "app/bad-name"};
+      if (!password) throw {code: "auth/missing-password"};
+      if (creating) return createAccount(password);
+      await A.signInWithEmailAndPassword(auth, await address(), password);
       emailForm.reset();
-    });
+    }, sayEmail);
   });
-  $("emailSignUp").addEventListener("click", event => {
-    if (!emailForm.reportValidity()) return;
-    run(event.currentTarget, async () => {
-      const canReset = isEmail();
-      const {user} = await A.createUserWithEmailAndPassword(auth, email(), password());
-      emailForm.reset();
-      if (!canReset) return say("Account created. Please write down your password: it cannot be reset.");
-      await A.sendEmailVerification(user);
-      say("Account created. Please open the link we sent to your email.");
-    });
+  $("authSwitch").addEventListener("click", () => setMode(!creating));
+  $("showPassword").addEventListener("change", event => {
+    emailForm.elements.password.type = event.currentTarget.checked ? "text" : "password";
   });
-  $("resetPassword").addEventListener("click", event => {
-    if (!emailForm.elements.email.reportValidity()) return;
-    run(event.currentTarget, async () => {
-      if (!isEmail()) throw {code: "app/no-reset"};
-      await A.sendPasswordResetEmail(auth, email());
-      say("If this email has an account, a reset link is on its way.");
-    });
-  });
+  emailForm.addEventListener("reset", () => { emailForm.elements.password.type = "password"; });
+  $("resetPassword").addEventListener("click", event => run(event.currentTarget, async () => {
+    if (!isEmail()) throw {code: "app/no-reset"};
+    await A.sendPasswordResetEmail(auth, await address());
+    sayEmail("If this email has an account, a reset link is on its way.");
+  }, sayEmail));
 
   // ---------- Phone ----------
   let confirmation = null;
@@ -315,7 +390,8 @@ async function start() {
     }
     if (!confirm("Delete your account, its favourites and the bhajans you added permanently?")) return;
     await saving;
-    await Promise.all((await find("uid", user.uid)).map(entry => F.deleteDoc(entry.ref)));
+    const mine = (await F.getDocs(F.query(reports, F.where("uid", "==", user.uid)))).docs;
+    await Promise.all([...await find("uid", user.uid), ...mine].map(entry => F.deleteDoc(entry.ref)));
     await F.deleteDoc(record(user.uid));
     await A.deleteUser(user);
     forgetDevice();

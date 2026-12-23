@@ -1,0 +1,139 @@
+// Menu language: English, Hindi or Nepali. The English text is the key; missing entries stay English.
+"use strict";
+(() => {
+  const WORDS = {
+    // English: [Hindi, Nepali]
+    "Skip to the bhajans": ["सीधे भजनों पर जाएँ", "सिधै भजनमा जानुहोस्"],
+    "Home": ["होम", "गृहपृष्ठ"], "Library": ["संग्रह", "सङ्ग्रह"], "About": ["परिचय", "परिचय"],
+    "Sign in": ["लॉग इन", "लग इन"], "Sign up": ["खाता बनाएँ", "खाता खोल्नुहोस्"],
+    "Account": ["खाता", "खाता"], "Log out": ["लॉग आउट", "लग आउट"], "Admin login": ["एडमिन लॉग इन", "एडमिन लग इन"],
+    "Bhajans to read,": ["पढ़ने के लिए भजन,", "पढ्नका लागि भजन,"],
+    "free for everyone": ["सबके लिए निःशुल्क", "सबैका लागि निःशुल्क"],
+    "Aartis, chalisas, mantras and bhajans in their original script. Open one, make the text as large as you need, and sing along.":
+      ["आरती, चालीसा, मंत्र और भजन। कोई भी खोलें, अक्षर अपनी सुविधा से बड़े करें और साथ गाएँ।",
+        "आरती, चालीसा, मन्त्र र भजन। कुनै पनि खोल्नुहोस्, अक्षर आफ्नो सुविधाअनुसार ठूलो पार्नुहोस् र सँगै गाउनुहोस्।"],
+    "Browse the library": ["भजन देखें", "भजन हेर्नुहोस्"], "+ Add your bhajan": ["+ अपना भजन जोड़ें", "+ आफ्नो भजन थप्नुहोस्"],
+    "Search": ["खोजें", "खोज्नुहोस्"], "Search: हनुमान or hanuman": ["खोजें: हनुमान या hanuman", "खोज्नुहोस्: हनुमान वा hanuman"],
+    "All categories": ["सभी प्रकार", "सबै प्रकार"], "All deities": ["सभी देवता", "सबै देवता"], "All languages": ["सभी भाषाएँ", "सबै भाषा"],
+    "♡ Favourites": ["♡ पसंदीदा", "♡ मनपर्ने"], "♡ Favourite": ["♡ पसंद", "♡ मनपर्ने"], "♥ Favourite": ["♥ पसंद", "♥ मनपर्ने"],
+    "Show all bhajans": ["सभी भजन दिखाएँ", "सबै भजन देखाउनुहोस्"], "Loading the library…": ["भजन आ रहे हैं…", "भजन आउँदैछन्…"],
+    "{n} bhajans": ["{n} भजन", "{n} भजन"], "Showing {n} of {m}": ["{m} में से {n}", "{m} मध्ये {n}"],
+    "Read": ["पढ़ें", "पढ्नुहोस्"], "← Back": ["← वापस", "← फर्कनुहोस्"], "Share": ["भेजें", "पठाउनुहोस्"],
+    "Copy lyrics": ["बोल कॉपी करें", "बोल कपी गर्नुहोस्"], "Print": ["प्रिंट", "प्रिन्ट"],
+    "Copied": ["कॉपी हो गया", "कपी भयो"], "Could not copy": ["कॉपी नहीं हुआ", "कपी भएन"],
+    "In English letters": ["अंग्रेज़ी अक्षरों में", "अङ्ग्रेजी अक्षरमा"], "Original letters": ["मूल अक्षरों में", "मूल अक्षरमा"],
+    "Report a mistake": ["गलती बताएँ", "गल्ती बताउनुहोस्"],
+    "No favourites here yet. Press ♡ Favourite on a bhajan to keep it.":
+      ["अभी कोई पसंदीदा भजन नहीं है। भजन पर ♡ पसंद दबाएँ।", "अहिले कुनै मनपर्ने भजन छैन। भजनमा ♡ मनपर्ने थिच्नुहोस्।"],
+    "No bhajan matches. Try another spelling or clear the filters.":
+      ["कोई भजन नहीं मिला। दूसरी वर्तनी लिखें या सभी भजन दिखाएँ।", "कुनै भजन भेटिएन। अर्को हिज्जे लेख्नुहोस् वा सबै भजन देखाउनुहोस्।"],
+    "The library could not be loaded. Please refresh the page.":
+      ["भजन नहीं खुल सके। पेज फिर से खोलें।", "भजन खुल्न सकेनन्। पृष्ठ फेरि खोल्नुहोस्।"],
+    "BhajanSangrah is a free collection of devotional lyrics for everyone, with a special collection for the Pranami community. There is no advertising and no audio, so it opens quickly on slow connections.":
+      ["भजन संग्रह सबके लिए भक्ति गीतों का निःशुल्क संग्रह है, जिसमें प्रणामी समाज के लिए विशेष संग्रह भी है। इसमें न विज्ञापन है न ऑडियो, इसलिए यह धीमे इंटरनेट पर भी जल्दी खुलता है।",
+        "भजन सङ्ग्रह सबैका लागि भक्ति गीतको निःशुल्क सङ्ग्रह हो, जसमा प्रणामी समाजका लागि विशेष सङ्ग्रह पनि छ। यसमा विज्ञापन र अडियो छैन, त्यसैले ढिलो इन्टरनेटमा पनि छिटो खुल्छ।"],
+    "You can read everything without an account. With an account, your favourites are saved and you can add your own bhajans. Each new bhajan is checked before it appears here.":
+      ["बिना खाते के सब कुछ पढ़ सकते हैं। खाता बनाने पर पसंदीदा भजन सुरक्षित रहते हैं और आप अपने भजन जोड़ सकते हैं। हर नया भजन जाँच के बाद ही यहाँ दिखता है।",
+        "खाता नखोली पनि सबै पढ्न सकिन्छ। खाता खोलेमा मनपर्ने भजन सुरक्षित रहन्छन् र आफ्नो भजन थप्न सकिन्छ। हरेक नयाँ भजन जाँचपछि मात्र यहाँ देखिन्छ।"],
+    "Wording can differ from one region or family to another. If you see a mistake, open the bhajan and press Report a mistake.":
+      ["अलग-अलग क्षेत्र या परिवार में शब्द थोड़े अलग हो सकते हैं। गलती दिखे तो भजन खोलकर “गलती बताएँ” दबाएँ।",
+        "ठाउँ वा परिवारअनुसार शब्द केही फरक हुन सक्छन्। गल्ती देखेमा भजन खोलेर “गल्ती बताउनुहोस्” थिच्नुहोस्।"],
+    "Privacy": ["गोपनीयता", "गोपनीयता"], "Close": ["बंद करें", "बन्द गर्नुहोस्"],
+    // Kinds, deities and collections
+    "Bhajan": ["भजन", "भजन"], "Aarti": ["आरती", "आरती"], "Chalisa": ["चालीसा", "चालीसा"], "Mantra": ["मंत्र", "मन्त्र"],
+    "Stotra": ["स्तोत्र", "स्तोत्र"], "Kirtan": ["कीर्तन", "कीर्तन"], "Hindi": ["हिन्दी", "हिन्दी"], "Sanskrit": ["संस्कृत", "संस्कृत"],
+    "Nepali": ["नेपाली", "नेपाली"], "Gujarati": ["गुजराती", "गुजराती"], "Awadhi": ["अवधी", "अवधी"], "Braj": ["ब्रज", "ब्रज"], "Other": ["अन्य", "अन्य"],
+    "Hanuman": ["हनुमान", "हनुमान"], "Vishnu": ["विष्णु", "विष्णु"], "Ganesh": ["गणेश", "गणेश"], "Ram": ["राम", "राम"],
+    "Krishna": ["कृष्ण", "कृष्ण"], "Shiva": ["शिव", "शिव"], "Savitr": ["सविता", "सविता"], "Saraswati": ["सरस्वती", "सरस्वती"], "Guru": ["गुरु", "गुरु"],
+    "Shri Raj Shyamaji": ["श्री राज श्यामाजी", "श्री राज श्यामाजी"], "Mahamati Prannath": ["महामति प्राणनाथ", "महामति प्राणनाथ"],
+    "Everything": ["सभी", "सबै"], "Pranami": ["प्रणामी", "प्रणामी"], "Morning prayer": ["प्रातः प्रार्थना", "बिहानी प्रार्थना"],
+    "Evening aarti": ["संध्या आरती", "साँझको आरती"], "Janmashtami": ["जन्माष्टमी", "जन्माष्टमी"], "Shivaratri": ["शिवरात्रि", "शिवरात्रि"],
+    "Navaratri": ["नवरात्रि", "नवरात्रि"], "Ganesh Chaturthi": ["गणेश चतुर्थी", "गणेश चतुर्थी"],
+    // Account
+    "Create your account": ["अपना खाता बनाएँ", "आफ्नो खाता खोल्नुहोस्"], "Create account": ["खाता बनाएँ", "खाता खोल्नुहोस्"],
+    "Keep your favourites on all your devices and add your own bhajans.":
+      ["अपने पसंदीदा भजन हर फ़ोन पर पाएँ और अपने भजन जोड़ें।", "आफूलाई मनपर्ने भजन हरेक फोनमा पाउनुहोस् र आफ्नो भजन थप्नुहोस्।"],
+    "Your name or email": ["आपका नाम या ईमेल", "तपाईंको नाम वा इमेल"], "Password": ["पासवर्ड", "पासवर्ड"],
+    "Show password": ["पासवर्ड दिखाएँ", "पासवर्ड देखाउनुहोस्"], "Forgot password?": ["पासवर्ड भूल गए?", "पासवर्ड बिर्सनुभयो?"],
+    "Choose any name, in any language, and a password of at least 6 letters or numbers. With an email, you can reset a forgotten password.":
+      ["किसी भी भाषा में कोई भी नाम चुनें और कम से कम 6 अक्षर या अंक का पासवर्ड रखें। ईमेल लिखेंगे तो भूला हुआ पासवर्ड बदल सकेंगे।",
+        "जुनसुकै भाषामा कुनै पनि नाम छान्नुहोस् र कम्तीमा ६ अक्षर वा अङ्कको पासवर्ड राख्नुहोस्। इमेल लेखेमा बिर्सेको पासवर्ड बदल्न सकिन्छ।"],
+    "I already have an account": ["मेरा खाता पहले से है", "मेरो खाता पहिले नै छ"], "I am new here: create account": ["मैं नया हूँ: खाता बनाएँ", "म नयाँ हुँ: खाता खोल्नुहोस्"],
+    "Continue with Google": ["Google से जारी रखें", "Google बाट जारी राख्नुहोस्"], "Continue with Apple": ["Apple से जारी रखें", "Apple बाट जारी राख्नुहोस्"],
+    "Phone number": ["फ़ोन नंबर", "फोन नम्बर"], "Number with country code": ["देश के कोड के साथ नंबर", "देशको कोडसहित नम्बर"],
+    "Send code by SMS": ["SMS से कोड भेजें", "SMS बाट कोड पठाउनुहोस्"], "Code from the SMS": ["SMS में आया कोड", "SMS मा आएको कोड"],
+    "My account": ["मेरा खाता", "मेरो खाता"], "Signed in as": ["आपका नाम:", "तपाईंको नाम:"],
+    "Is someone else using this phone? Press Log out first. Then they can create their own account.":
+      ["क्या कोई और यह फ़ोन इस्तेमाल कर रहा है? पहले लॉग आउट दबाएँ, फिर वे अपना खाता बना सकते हैं।",
+        "यो फोन अरू कसैले चलाउँदै हुनुहुन्छ? पहिले लग आउट थिच्नुहोस्, अनि उहाँले आफ्नो खाता खोल्न सक्नुहुन्छ।"],
+    "Delete my account": ["मेरा खाता मिटाएँ", "मेरो खाता मेटाउनुहोस्"], "Bhajans you added": ["आपके जोड़े भजन", "तपाईंले थपेका भजन"],
+    "Waiting for your approval": ["आपकी मंज़ूरी बाकी", "तपाईंको स्वीकृति बाँकी"], "Mistakes reported": ["बताई गई गलतियाँ", "बताइएका गल्तीहरू"],
+    "Nothing yet.": ["अभी कुछ नहीं।", "अहिले केही छैन।"], "Nothing to check.": ["जाँचने को कुछ नहीं।", "जाँच्न केही छैन।"],
+    "Waiting for approval": ["मंज़ूरी बाकी", "स्वीकृति बाँकी"], "Published": ["प्रकाशित", "प्रकाशित"], "Not accepted": ["स्वीकार नहीं हुआ", "स्वीकृत भएन"],
+    "Approve": ["मंज़ूर करें", "स्वीकृत गर्नुहोस्"], "Do not accept": ["स्वीकार न करें", "अस्वीकार गर्नुहोस्"], "Delete": ["मिटाएँ", "मेटाउनुहोस्"], "Done": ["हो गया", "भयो"],
+    // Adding and reporting
+    "Add your bhajan": ["अपना भजन जोड़ें", "आफ्नो भजन थप्नुहोस्"],
+    "Only the title and lyrics are needed. We check each bhajan before everyone can see it.":
+      ["केवल शीर्षक और बोल ज़रूरी हैं। सबको दिखाने से पहले हम हर भजन जाँचते हैं।", "शीर्षक र बोल मात्र आवश्यक छन्। सबैलाई देखाउनुअघि हामी हरेक भजन जाँच्छौं।"],
+    "Title": ["शीर्षक", "शीर्षक"], "Title in English letters": ["अंग्रेज़ी अक्षरों में शीर्षक", "अङ्ग्रेजी अक्षरमा शीर्षक"],
+    "Deity": ["देवता", "देवता"], "Author": ["रचयिता", "रचयिता"], "Category": ["प्रकार", "प्रकार"], "Language": ["भाषा", "भाषा"],
+    "Collection": ["विशेष संग्रह", "विशेष सङ्ग्रह"], "None": ["कोई नहीं", "कुनै पनि होइन"], "Lyrics": ["बोल", "बोल"],
+    "One line per row, with an empty row between verses": ["हर पंक्ति अलग लिखें, पदों के बीच एक खाली पंक्ति छोड़ें", "हरेक पङ्क्ति अलग लेख्नुहोस्, पदहरूबीच एउटा खाली पङ्क्ति छोड्नुहोस्"],
+    "This is traditional, my own work, or I have permission to share it":
+      ["यह पारंपरिक है, मेरी अपनी रचना है, या मुझे इसे बाँटने की अनुमति है", "यो परम्परागत हो, मेरै रचना हो, वा मसँग यसलाई बाँड्ने अनुमति छ"],
+    "Send bhajan": ["भजन भेजें", "भजन पठाउनुहोस्"], "What should be corrected?": ["क्या ठीक करना है?", "के सच्याउनुपर्छ?"], "Send": ["भेजें", "पठाउनुहोस्"],
+    // Messages
+    "Please wait…": ["कृपया रुकें…", "कृपया पर्खनुहोस्…"],
+    "Something went wrong. Please try again.": ["कुछ गड़बड़ हुई। फिर से कोशिश करें।", "केही गडबड भयो। फेरि प्रयास गर्नुहोस्।"],
+    "No internet connection. Please try again.": ["इंटरनेट नहीं है। फिर से कोशिश करें।", "इन्टरनेट छैन। फेरि प्रयास गर्नुहोस्।"],
+    "The name or password is not correct.": ["नाम या पासवर्ड सही नहीं है।", "नाम वा पासवर्ड मिलेन।"],
+    "The name or password is not correct. If you are new, press “I am new here” below.":
+      ["नाम या पासवर्ड सही नहीं है। नए हैं तो नीचे “मैं नया हूँ” दबाएँ।", "नाम वा पासवर्ड मिलेन। नयाँ हुनुहुन्छ भने तल “म नयाँ हुँ” थिच्नुहोस्।"],
+    "Someone already uses this name. Add a number or surname, for example Ram Sharma 25. If it is your account, press “I already have an account”.":
+      ["यह नाम कोई और ले चुका है। नंबर या उपनाम जोड़ें, जैसे Ram Sharma 25। यह आपका खाता है तो “मेरा खाता पहले से है” दबाएँ।",
+        "यो नाम अरू कसैले लिइसकेको छ। नम्बर वा थर थप्नुहोस्, जस्तै Ram Sharma 25। यो तपाईंकै खाता हो भने “मेरो खाता पहिले नै छ” थिच्नुहोस्।"],
+    "Please use a longer password, at least 6 characters.": ["कम से कम 6 अक्षर का पासवर्ड रखें।", "कम्तीमा ६ अक्षरको पासवर्ड राख्नुहोस्।"],
+    "Please enter a valid email address.": ["सही ईमेल लिखें।", "सही इमेल लेख्नुहोस्।"],
+    "Please write a name with 2 to 40 letters.": ["2 से 40 अक्षर का नाम लिखें।", "२ देखि ४० अक्षरको नाम लेख्नुहोस्।"],
+    "Please write a password.": ["पासवर्ड लिखें।", "पासवर्ड लेख्नुहोस्।"],
+    "Account created. Please write down your name and password: the password cannot be reset.":
+      ["खाता बन गया। अपना नाम और पासवर्ड लिखकर रखें: पासवर्ड बदला नहीं जा सकता।", "खाता खुल्यो। आफ्नो नाम र पासवर्ड लेखेर राख्नुहोस्: पासवर्ड फेर्न मिल्दैन।"],
+    "Account created. Please open the link we sent to your email.": ["खाता बन गया। ईमेल में भेजा गया लिंक खोलें।", "खाता खुल्यो। इमेलमा पठाइएको लिङ्क खोल्नुहोस्।"],
+    "Too many attempts. Please wait a while and try again.": ["बहुत बार कोशिश हुई। थोड़ी देर बाद फिर करें।", "धेरै पटक प्रयास भयो। केही समयपछि फेरि गर्नुहोस्।"],
+    "You are logged out.": ["आप लॉग आउट हो गए।", "तपाईं लग आउट हुनुभयो।"],
+    "Please sign in first. Then you can add your bhajan.": ["पहले खाता बनाएँ या लॉग इन करें, फिर भजन जोड़ें।", "पहिले खाता खोल्नुहोस् वा लग इन गर्नुहोस्, अनि भजन थप्नुहोस्।"],
+    "Please sign in first. Then you can report the mistake.": ["पहले खाता बनाएँ या लॉग इन करें, फिर गलती बताएँ।", "पहिले खाता खोल्नुहोस् वा लग इन गर्नुहोस्, अनि गल्ती बताउनुहोस्।"],
+    "Please write the title and the lyrics.": ["शीर्षक और बोल लिखें।", "शीर्षक र बोल लेख्नुहोस्।"],
+    "Thank you! Your bhajan was sent and will appear after it is checked.": ["धन्यवाद! आपका भजन मिल गया। जाँच के बाद दिखेगा।", "धन्यवाद! तपाईंको भजन प्राप्त भयो। जाँचपछि देखिनेछ।"],
+    "Thank you! We will check it.": ["धन्यवाद! हम इसे जाँचेंगे।", "धन्यवाद! हामी यसलाई जाँच्नेछौं।"]
+  };
+  const CODES = ["en", "hi", "ne"];
+  let code = null;
+  try { code = localStorage.getItem("bhajansangrah_language"); } catch { /* storage blocked */ }
+  if (!CODES.includes(code)) code = CODES.find(c => (navigator.language || "").toLowerCase().startsWith(c)) || "en";
+  const column = CODES.indexOf(code) - 1;
+
+  window.t = (text, values = {}) => {
+    const found = column >= 0 && Object.hasOwn(WORDS, text) ? WORDS[text][column] : text;
+    return found.replace(/\{(\w+)\}/g, (all, name) => values[name] ?? all);
+  };
+  document.documentElement.lang = code;
+  if (column >= 0) {
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) {
+      const node = walker.currentNode;
+      const text = node.data.replace(/\s+/g, " ").trim();
+      if (node.parentElement.closest(".brand")) continue; // the site's name stays the same
+      if (text && t(text) !== text) node.data = node.data.replace(/\S[\s\S]*\S|\S/, () => t(text));
+    }
+    for (const name of ["placeholder", "aria-label"]) {
+      document.querySelectorAll(`[${name}]`).forEach(node => node.setAttribute(name, t(node.getAttribute(name))));
+    }
+  }
+  const select = document.getElementById("languageSelect");
+  select.value = code;
+  select.addEventListener("change", () => {
+    try { localStorage.setItem("bhajansangrah_language", select.value); } catch { /* storage blocked */ }
+    location.reload();
+  });
+})();

@@ -10,7 +10,7 @@ from functools import wraps
 from pathlib import Path
 
 import click
-from flask import Flask, jsonify, render_template, request, session
+from flask import Flask, abort, jsonify, render_template, request, session
 from werkzeug.security import check_password_hash, generate_password_hash
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -20,9 +20,11 @@ SEED_PATH = BASE_DIR / "data" / "bhajans.json"
 
 CATEGORIES = ["Bhajan", "Aarti", "Chalisa", "Mantra", "Stotra", "Kirtan"]
 LANGUAGES = ["Hindi", "Sanskrit", "Nepali", "Gujarati", "Awadhi", "Braj", "Other"]
+COLLECTIONS = ["Pranami", "Morning prayer", "Evening aarti", "Janmashtami", "Shivaratri", "Navaratri",
+               "Ganesh Chaturthi"]
 # Field name -> maximum length
 TEXT_FIELDS = {"title": 200, "title_en": 200, "deity": 100, "author": 200, "lyrics": 50000}
-PUBLIC_FIELDS = ["slug", "title", "title_en", "deity", "category", "language", "author", "lyrics"]
+PUBLIC_FIELDS = ["slug", "title", "title_en", "deity", "category", "language", "collection", "author", "lyrics"]
 
 LOGIN_LIMIT = 5
 LOGIN_WINDOW = 15 * 60
@@ -79,10 +81,10 @@ def make_slug(conn, text):
 def insert_bhajan(conn, item):
     slug = make_slug(conn, item["title_en"] or item["title"])
     cur = conn.execute(
-        "INSERT INTO bhajans (slug, title, title_en, deity, category, language, author, lyrics, published)"
-        " VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+        "INSERT INTO bhajans (slug, title, title_en, deity, category, language, collection, author, lyrics, published)"
+        " VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
         (slug, item["title"], item["title_en"], item["deity"], item["category"],
-         item["language"], item["author"], item["lyrics"], int(item["published"])),
+         item["language"], item.get("collection", ""), item["author"], item["lyrics"], int(item["published"])),
     )
     return cur.lastrowid
 
@@ -100,11 +102,14 @@ def init_db():
                 deity TEXT NOT NULL DEFAULT 'Other',
                 category TEXT NOT NULL,
                 language TEXT NOT NULL,
+                collection TEXT NOT NULL DEFAULT '',
                 author TEXT NOT NULL DEFAULT '',
                 lyrics TEXT NOT NULL,
                 published INTEGER NOT NULL DEFAULT 1,
                 created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
             )""")
+        if "collection" not in [row["name"] for row in conn.execute("PRAGMA table_info(bhajans)")]:
+            conn.execute("ALTER TABLE bhajans ADD COLUMN collection TEXT NOT NULL DEFAULT ''")
         conn.execute("""
             CREATE TABLE IF NOT EXISTS admins (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -169,8 +174,11 @@ def clean_bhajan(data):
         return None, "Unknown category"
     if data.get("language") not in LANGUAGES:
         return None, "Unknown language"
+    if data.get("collection", "") not in [""] + COLLECTIONS:
+        return None, "Unknown collection"
     item["deity"] = item["deity"] or "Other"
     item.update(category=data["category"], language=data["language"],
+                collection=data.get("collection", ""),
                 published=data.get("published") is True)
     return item, None
 
@@ -196,7 +204,16 @@ def security_headers(response):
 @app.get("/")
 def home():
     return render_template("index.html", source="api/bhajans", admin=True,
-                           site_url=request.url_root, categories=CATEGORIES, languages=LANGUAGES)
+                           site_url=request.url_root, categories=CATEGORIES, languages=LANGUAGES,
+                           collections=COLLECTIONS, bhajans=published_bhajans())
+
+
+@app.get("/bhajan/<slug>.html")
+def bhajan_page(slug):
+    for item in published_bhajans():
+        if item["slug"] == slug:
+            return render_template("bhajan.html", b=item, site_url=request.url_root)
+    abort(404)
 
 
 @app.get("/privacy.html")
@@ -265,9 +282,9 @@ def update_bhajan(bhajan_id):
         # The slug stays the same so links people have already shared keep working.
         cur = conn.execute(
             "UPDATE bhajans SET title = ?, title_en = ?, deity = ?, category = ?, language = ?,"
-            " author = ?, lyrics = ?, published = ? WHERE id = ?",
+            " collection = ?, author = ?, lyrics = ?, published = ? WHERE id = ?",
             (item["title"], item["title_en"], item["deity"], item["category"], item["language"],
-             item["author"], item["lyrics"], int(item["published"]), bhajan_id))
+             item["collection"], item["author"], item["lyrics"], int(item["published"]), bhajan_id))
     if not cur.rowcount:
         return jsonify(error="Bhajan not found"), 404
     return jsonify(message="Bhajan saved")

@@ -33,7 +33,7 @@ Start with Google and username/email. Add the others later. An account made with
 2. In Firebase, open **Authentication → Users** and copy your **User UID**.
 3. Put it in `moderators` in `static/js/firebase-config.js`, and in place of `PASTE-YOUR-USER-ID` in `firestore.rules`. Publish the rules again in Firebase, then publish the site again.
 
-New bhajans now appear under **Account → Waiting for your approval**. Nothing a visitor sends is public until you press **Approve**.
+New bhajans now appear under **Account → Waiting for your approval**, and reports of mistakes under **Mistakes reported**. Nothing a visitor sends is public until you press **Approve**.
 
 Every visit reads each approved bhajan once, and the free tier allows 50,000 reads a day. If the list grows past a few hundred, move bhajans into the main library through the admin form.
 

@@ -7,6 +7,9 @@ A free library of bhajan, aarti, chalisa and mantra lyrics. It is text only: no 
 
 ## What you can do
 
+- Use the menus in English, Hindi or Nepali
+- Open special collections, including one for the Pranami community
+- Read lyrics in English letters, and report a mistake
 - Search in Hindi or English letters; common spellings such as "hanumaan" also work
 - Filter by category, deity and language
 - Read in large text, copy, print, or share a link to one bhajan

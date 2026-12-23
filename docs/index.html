@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>BhajanSangrah | Free bhajan, aarti and mantra lyrics</title>
+  <meta name="description" content="Read bhajans, aartis, chalisas and mantras in their original script. Free for everyone.">
+  <meta name="theme-color" content="#100e0b">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="BhajanSangrah | भजन संग्रह">
+  <meta property="og:description" content="Bhajans, aartis, chalisas and mantras to read, free for everyone.">
+  <meta property="og:url" content="https://gupataprashanna.github.io/BhajanSangrah/">
+  <meta property="og:image" content="https://gupataprashanna.github.io/BhajanSangrah/static/img/share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://gupataprashanna.github.io/BhajanSangrah/">
+  <link rel="icon" href="static/img/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="static/img/icon-192.png">
+  <link rel="manifest" href="static/manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Hind:wght@400;500;600&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet" crossorigin>
+  <link rel="stylesheet" href="static/css/style.css">
+</head>
+<body data-source="bhajans.json">
+  <a class="skip" href="#library">Skip to the bhajans</a>
+  <header class="topbar">
+    <a class="brand" href="#home"><span class="om" aria-hidden="true">ॐ</span><span>Bhajan<span class="gold">Sangrah</span><small lang="hi">भजन संग्रह</small></span></a>
+    <nav aria-label="Main">
+      <a href="#home">Home</a>
+      <a href="#library">Library</a>
+      <a href="#about">About</a>
+      <button class="outline-btn" id="accountOpen" type="button" hidden>Sign in</button>
+      <button class="outline-btn" id="signOutTop" type="button" hidden>Log out</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <h1>Bhajans to read,<br><span class="gold">free for everyone</span></h1>
+        <p class="hero-copy">Aartis, chalisas, mantras and bhajans in their original script. Open one, make the text as large as you need, and sing along.</p>
+        <a class="gold-btn" href="#library">Browse the library</a>
+      </div>
+      <div class="hero-symbol" aria-hidden="true">ॐ</div>
+    </section>
+
+    <section class="section" id="library" tabindex="-1">
+      <div class="library-head">
+        <h2>Library</h2>
+        <button class="gold-btn" id="submitOpen" type="button" hidden>+ Add your bhajan</button>
+      </div>
+      <div class="toolbar">
+        <input id="searchInput" type="search" aria-label="Search" placeholder="Search: हनुमान or hanuman">
+        <select id="categoryFilter" aria-label="Category"><option value="">All categories</option></select>
+        <select id="deityFilter" aria-label="Deity"><option value="">All deities</option></select>
+        <select id="languageFilter" aria-label="Language"><option value="">All languages</option></select>
+        <button class="outline-btn" id="favoritesToggle" type="button" aria-pressed="false">♡ Favourites</button>
+      </div>
+      <div class="count"><span id="count" role="status"></span><button class="small-btn" id="clearFilters" type="button" hidden>Show all bhajans</button></div>
+      <div class="collection-grid" id="bhajanGrid"><p class="empty">Loading the library…</p></div>
+      <noscript><p class="empty">Please turn on JavaScript to read the bhajans.</p></noscript>
+    </section>
+
+    <section class="section about" id="about">
+      <h2>About</h2>
+      <p>BhajanSangrah is a free collection of devotional lyrics. You can read everything without an account. There is no advertising and no audio, so it stays light on slow connections.</p>
+      <p>Favourites are saved in your own browser. If you sign in, they are also saved to your account through Google Firebase, together with the email, name or phone number you sign in with. You can delete your account at any time.</p>
+      <p>Signed-in visitors can add their own bhajans. Each one is checked before it appears here.</p>
+      <p>The starting collection is made up of traditional texts and the work of poets such as Tulsidas, Mirabai and Narsinh Mehta. Wording can differ from one region or family to another.</p>
+    </section>
+  </main>
+
+  <footer><span>© <span id="year"></span> BhajanSangrah</span><span lang="hi">श्रद्धा • भक्ति • शांति</span><a href="privacy.html">Privacy</a></footer>
+
+  <dialog class="reader" id="reader" aria-labelledby="readerTitle">
+    <div class="reader-bar">
+      <button class="small-btn back" data-close type="button">← Back</button>
+      <button class="small-btn" id="textSmaller" type="button" aria-label="Smaller text">A−</button>
+      <button class="small-btn" id="textLarger" type="button" aria-label="Larger text">A+</button>
+      <button class="small-btn" id="readerFav" type="button"></button>
+      <button class="small-btn" id="shareLink" type="button">Share</button>
+    </div>
+    <h2 id="readerTitle"></h2>
+    <p class="muted" id="readerMeta"></p>
+    <div class="card-actions">
+      <button class="small-btn" id="copyLyrics" type="button">Copy lyrics</button>
+      <button class="small-btn" id="printLyrics" type="button">Print</button>
+    </div>
+    <div id="readerLyrics" class="lyrics"></div>
+  </dialog>
+
+  <dialog class="admin" id="accountDialog" aria-label="Account">
+    <button class="close" data-close type="button" aria-label="Close">×</button>
+    <div id="signedOut">
+      <h2>Sign in</h2>
+      <p class="muted">Keep your favourites on all your devices and add your own bhajans.</p>
+      <div class="sign-in">
+        <button class="outline-btn" id="googleSignIn" data-provider="google" type="button">Continue with Google</button>
+        <button class="outline-btn" id="appleSignIn" data-provider="apple" type="button">Continue with Apple</button>
+        <section data-provider="email">
+          <h3>Username or email</h3>
+          <form id="emailForm">
+            <label>Username or email<input name="email" required maxlength="200" autocomplete="username" autocapitalize="none" spellcheck="false"></label>
+            <label>Password<input name="password" type="password" required minlength="6" autocomplete="current-password"></label>
+            <p class="muted">New here? Choose a username and password, then press Create account. Use your email instead if you want to be able to reset a forgotten password.</p>
+            <div class="card-actions">
+              <button class="gold-btn" id="emailSignIn" type="submit">Sign in</button>
+              <button class="outline-btn" id="emailSignUp" type="button">Create account</button>
+              <button class="small-btn" id="resetPassword" type="button">Forgot password?</button>
+            </div>
+          </form>
+        </section>
+        <section data-provider="phone">
+          <h3>Phone number</h3>
+          <form id="phoneForm">
+            <label>Number with country code<input name="phone" type="tel" required autocomplete="tel" placeholder="+977 9812345678"></label>
+            <button class="outline-btn" id="sendCode" type="submit">Send code by SMS</button>
+          </form>
+          <form id="codeForm" hidden>
+            <label>Code from the SMS<input name="code" required inputmode="numeric" autocomplete="one-time-code" maxlength="6"></label>
+            <button class="gold-btn" id="checkCode" type="submit">Sign in</button>
+          </form>
+          <div id="recaptcha"></div>
+        </section>
+      </div>
+    </div>
+    <div id="signedIn" hidden>
+      <h2>My account</h2>
+      <p>Signed in as <strong id="accountName"></strong>. Your favourites are saved to this account.</p>
+      <div class="card-actions">
+        <button class="outline-btn" id="submitFromAccount" type="button">+ Add your bhajan</button>
+        <button class="gold-btn" id="signOut" type="button">Log out</button>
+        <button class="small-btn" id="deleteAccount" type="button">Delete my account</button>
+      </div>
+      <section id="reviewSection" hidden>
+        <h3>Waiting for your approval</h3>
+        <div id="reviewList" class="entries"></div>
+      </section>
+      <section>
+        <h3>Bhajans you added</h3>
+        <div id="myList" class="entries"></div>
+      </section>
+    </div>
+    <p class="form-message" id="accountMessage" role="status"></p>
+  </dialog>
+
+  <dialog class="admin" id="submitDialog" aria-labelledby="submitHeading">
+    <button class="close" data-close type="button" aria-label="Close">×</button>
+    <h2 id="submitHeading">Add your bhajan</h2>
+    <p class="muted">Only the title and lyrics are needed. We check each bhajan before everyone can see it.</p>
+    <form id="submitForm">
+      
+        <label>Title<input name="title" required maxlength="200" placeholder="हनुमान चालीसा"></label>
+        <label>Title in English letters<input name="title_en" maxlength="200" placeholder="Hanuman Chalisa"></label>
+        <div class="two-col">
+          <label>Deity<input name="deity" maxlength="100" placeholder="Hanuman"></label>
+          <label>Author<input name="author" maxlength="200" placeholder="Tulsidas"></label>
+          <label>Category<select name="category"><option>Bhajan</option><option>Aarti</option><option>Chalisa</option><option>Mantra</option><option>Stotra</option><option>Kirtan</option></select></label>
+          <label>Language<select name="language"><option>Hindi</option><option>Sanskrit</option><option>Nepali</option><option>Gujarati</option><option>Awadhi</option><option>Braj</option><option>Other</option></select></label>
+        </div>
+        <label>Lyrics<textarea name="lyrics" rows="7" required maxlength="50000" placeholder="One line per row, with an empty row between verses"></textarea></label>
+
+      <label class="check"><input name="rights" type="checkbox" required>This is traditional, my own work, or I have permission to share it</label>
+      <button class="gold-btn" id="submitSend" type="submit">Send bhajan</button>
+    </form>
+    <p class="form-message" id="submitMessage" role="status"></p>
+  </dialog>
+
+  
+
+  <script src="static/js/app.js"></script>
+  <script type="module" src="static/js/account.js"></script>
+</body>
+</html>

@@ -1,0 +1,218 @@
+package org.bhajansangrah.app;
+
+import android.app.Activity;
+import android.content.Context;
+import android.content.Intent;
+import android.net.Uri;
+import android.os.Bundle;
+import android.print.PrintAttributes;
+import android.print.PrintManager;
+import android.view.View;
+import android.view.WindowInsets;
+import android.webkit.JavascriptInterface;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceResponse;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import android.webkit.WebChromeClient;
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.nio.charset.StandardCharsets;
+
+/** Shows the website from files inside the app, so every bhajan can be read without internet. */
+public class MainActivity extends Activity {
+    /** Pages are served from this made-up secure address; requests to it never leave the phone. */
+    private static final String HOST = "app.bhajansangrah.invalid";
+    private static final String HOME = "https://" + HOST + "/";
+    private static final int MAX_LIBRARY = 20 * 1024 * 1024;
+
+    private WebView web;
+
+    @Override
+    protected void onCreate(Bundle state) {
+        super.onCreate(state);
+        web = new WebView(this);
+        web.setBackgroundColor(0xFF100E0B);
+        WebSettings settings = web.getSettings();
+        settings.setJavaScriptEnabled(true);
+        settings.setDomStorageEnabled(true);
+        settings.setAllowFileAccess(false);
+        settings.setAllowContentAccess(false);
+        settings.setUserAgentString(settings.getUserAgentString() + " BhajanSangrahApp");
+        web.addJavascriptInterface(new Bridge(), "BhajanApp");
+        web.setWebChromeClient(new WebChromeClient());
+        web.setWebViewClient(new Client());
+        // Android 15 and later draw apps behind the system bars and keyboard.
+        if (android.os.Build.VERSION.SDK_INT >= 30) {
+            web.setOnApplyWindowInsetsListener(new View.OnApplyWindowInsetsListener() {
+                @Override
+                public WindowInsets onApplyWindowInsets(View view, WindowInsets insets) {
+                    android.graphics.Insets bars = insets.getInsets(WindowInsets.Type.systemBars()
+                            | WindowInsets.Type.displayCutout() | WindowInsets.Type.ime());
+                    ((View) view.getParent()).setPadding(bars.left, bars.top, bars.right, bars.bottom);
+                    return WindowInsets.CONSUMED;
+                }
+            });
+        }
+        setContentView(web);
+        if (state == null || web.restoreState(state) == null) {
+            web.loadUrl(HOME);
+        }
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle state) {
+        super.onSaveInstanceState(state);
+        web.saveState(state);
+    }
+
+    @Override
+    public void onBackPressed() {
+        // The page closes an open bhajan or form first and answers true if it did.
+        web.evaluateJavascript("window.bhajanBack ? window.bhajanBack() : false",
+                new android.webkit.ValueCallback<String>() {
+                    @Override
+                    public void onReceiveValue(String handled) {
+                        if (!"true".equals(handled)) {
+                            finish();
+                        }
+                    }
+                });
+    }
+
+    @Override
+    protected void onDestroy() {
+        web.destroy();
+        super.onDestroy();
+    }
+
+    /** Phone features the page may use. Only pages shipped in the app can load in this WebView. */
+    private class Bridge {
+        @JavascriptInterface
+        public void share(String text) {
+            Intent send = new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text);
+            startActivity(Intent.createChooser(send, null));
+        }
+
+        @JavascriptInterface
+        public void copy(final String text) {
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    android.content.ClipboardManager board =
+                            (android.content.ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+                    board.setPrimaryClip(android.content.ClipData.newPlainText("BhajanSangrah", text));
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public void print(final String title) {
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    PrintManager printer = (PrintManager) getSystemService(Context.PRINT_SERVICE);
+                    printer.print(title, web.createPrintDocumentAdapter(title), new PrintAttributes.Builder().build());
+                }
+            });
+        }
+    }
+
+    private class Client extends WebViewClient {
+        @Override
+        public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+            Uri url = request.getUrl();
+            if (HOST.equals(url.getHost()) || !request.isForMainFrame()) {
+                return false;
+            }
+            try {
+                startActivity(new Intent(Intent.ACTION_VIEW, url));
+            } catch (android.content.ActivityNotFoundException ignored) {
+                // No browser installed: stay in the app.
+            }
+            return true;
+        }
+
+        @Override
+        public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
+            Uri url = request.getUrl();
+            if (!HOST.equals(url.getHost())) {
+                return null;
+            }
+            String path = url.getPath() == null ? "" : url.getPath().replaceFirst("^/+", "");
+            if (path.isEmpty()) {
+                path = "index.html";
+            }
+            try {
+                InputStream body = path.equals("bhajans.json") ? library() : getAssets().open("www/" + path);
+                return new WebResourceResponse(mimeType(path), "utf-8", body);
+            } catch (IOException missing) {
+                return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", null,
+                        new ByteArrayInputStream(new byte[0]));
+            }
+        }
+    }
+
+    /** The newest library: from the website, else the last download, else the copy inside the app. */
+    private InputStream library() throws IOException {
+        File saved = new File(getFilesDir(), "bhajans-" + getString(R.string.build) + ".json");
+        String site = getString(R.string.site_url);
+        if (!site.isEmpty()) {
+            try {
+                byte[] fresh = download(site + "bhajans.json");
+                new org.json.JSONArray(new String(fresh, StandardCharsets.UTF_8)); // refuse error pages
+                File part = new File(getFilesDir(), "bhajans.part");
+                try (FileOutputStream out = new FileOutputStream(part)) {
+                    out.write(fresh);
+                }
+                part.renameTo(saved);
+                return new ByteArrayInputStream(fresh);
+            } catch (IOException | org.json.JSONException offline) {
+                // Fall back to a stored copy.
+            }
+        }
+        return saved.exists() ? new FileInputStream(saved) : getAssets().open("www/bhajans.json");
+    }
+
+    private static byte[] download(String address) throws IOException {
+        HttpURLConnection connection = (HttpURLConnection) new URL(address).openConnection();
+        connection.setConnectTimeout(3000);
+        connection.setReadTimeout(5000);
+        try {
+            if (connection.getResponseCode() != 200) {
+                throw new IOException("HTTP " + connection.getResponseCode());
+            }
+            try (InputStream in = connection.getInputStream()) {
+                ByteArrayOutputStream out = new ByteArrayOutputStream();
+                byte[] buffer = new byte[16384];
+                for (int n; (n = in.read(buffer)) > 0; ) {
+                    out.write(buffer, 0, n);
+                    if (out.size() > MAX_LIBRARY) {
+                        throw new IOException("Library is too large");
+                    }
+                }
+                return out.toByteArray();
+            }
+        } finally {
+            connection.disconnect();
+        }
+    }
+
+    private static String mimeType(String path) {
+        if (path.endsWith(".html")) return "text/html";
+        if (path.endsWith(".js")) return "text/javascript";
+        if (path.endsWith(".css")) return "text/css";
+        if (path.endsWith(".json")) return "application/json";
+        if (path.endsWith(".svg")) return "image/svg+xml";
+        if (path.endsWith(".png")) return "image/png";
+        return "application/octet-stream";
+    }
+}

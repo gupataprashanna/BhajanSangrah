@@ -1,0 +1,329 @@
+"use strict";
+const $ = id => document.getElementById(id);
+const grid = $("bhajanGrid");
+const searchInput = $("searchInput");
+const filters = {category: $("categoryFilter"), deity: $("deityFilter"), language: $("languageFilter")};
+const reader = $("reader");
+const adminDialog = $("adminDialog"); // missing on the static (GitHub Pages) site
+
+let bhajans = [];
+let community = []; // approved bhajans added by visitors (from account.js)
+let isAdmin = false;
+let showFavorites = false;
+let current = null; // bhajan open in the reader
+let editingId = null;
+
+// localStorage throws when the visitor blocks site data; the site still has to work.
+function load(key, fallback) {
+  try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }
+}
+function store(key, value) {
+  try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* not saved */ }
+}
+const savedFavorites = load("bhajansangrah_favorites", []);
+const favorites = new Set(Array.isArray(savedFavorites) ? savedFavorites : []);
+let textSize = Number(load("bhajansangrah_text_size", 20)) || 20;
+
+$("year").textContent = new Date().getFullYear();
+
+function el(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+const metaText = item => [item.deity, item.category, item.language].join(" · ");
+const favText = item => favorites.has(item.slug) ? "♥ Favourite" : "♡ Favourite";
+
+// ---------- Library ----------
+// Lets common English spellings match each other: hanumaan/hanuman, shiva/siva, geeta/gita.
+function simplify(text) {
+  return text.toLowerCase().replace(/aa+/g, "a").replace(/ee+/g, "i").replace(/oo+/g, "u")
+    .replace(/w/g, "v").replace(/([a-z])h/g, "$1");
+}
+const FILLER = new Set(["ji", "jee", "shri", "shree", "sri", "lyrics", "जी"]);
+
+async function loadBhajans() {
+  try {
+    const response = await fetch(document.body.dataset.source);
+    if (!response.ok) throw new Error(response.status);
+    bhajans = (await response.json()).concat(community);
+  } catch {
+    grid.replaceChildren(el("p", "empty", "The library could not be loaded. Please refresh the page."));
+    return;
+  }
+  fillFilters();
+  render();
+}
+function fillFilters() {
+  for (const [field, select] of Object.entries(filters)) {
+    const chosen = select.value;
+    const values = [...new Set(bhajans.map(item => item[field]))].sort();
+    select.length = 1;
+    values.forEach(value => select.add(new Option(value, value)));
+    select.value = values.includes(chosen) ? chosen : "";
+  }
+}
+
+function render() {
+  const typed = searchInput.value.toLowerCase().split(/\s+/).filter(Boolean);
+  const useful = typed.filter(word => !FILLER.has(word));
+  const words = (useful.length ? useful : typed).map(simplify);
+  const items = bhajans.filter(item => {
+    if (showFavorites && !favorites.has(item.slug)) return false;
+    for (const [field, select] of Object.entries(filters)) {
+      if (select.value && item[field] !== select.value) return false;
+    }
+    const text = simplify([item.title, item.title_en, item.deity, item.category, item.author, item.lyrics].join(" "));
+    return words.every(word => text.includes(word));
+  });
+  const filtered = showFavorites || words.length > 0 || Object.values(filters).some(select => select.value);
+  $("count").textContent = filtered ? `Showing ${items.length} of ${bhajans.length}` : `${bhajans.length} bhajans`;
+  $("clearFilters").hidden = !filtered;
+  if (!items.length) {
+    grid.replaceChildren(el("p", "empty", showFavorites
+      ? "No favourites here yet. Press ♡ Favourite on a bhajan to keep it."
+      : "No bhajan matches. Try another spelling or clear the filters."));
+    return;
+  }
+  grid.replaceChildren(...items.map(card));
+}
+
+function card(item) {
+  const box = el("article", "bhajan-card");
+  const heading = el("h3");
+  const link = el("a", "", item.title);
+  link.href = `#bhajan/${encodeURIComponent(item.slug)}`;
+  heading.append(link);
+  box.append(heading, el("p", "title-en", item.title_en), el("p", "preview", item.lyrics.replace(/\n+/g, "\n")),
+    el("p", "muted", metaText(item)));
+  const actions = el("div", "card-actions");
+  const button = (text, action) => {
+    const node = el("button", "small-btn", text);
+    node.type = "button";
+    node.addEventListener("click", action);
+    actions.append(node);
+    return node;
+  };
+  button("Read", () => { location.hash = `bhajan/${encodeURIComponent(item.slug)}`; })
+    .setAttribute("aria-label", `Read: ${item.title}`);
+  const fav = button(favText(item), () => {
+    toggleFavorite(item);
+    if (showFavorites) render(); else fav.textContent = favText(item);
+  });
+  if (isAdmin && item.id) {
+    if (!item.published) box.prepend(el("span", "draft", "Draft"));
+    button("Edit", () => openEditor(item));
+    button("Delete", () => removeBhajan(item));
+  }
+  box.append(actions);
+  return box;
+}
+
+function toggleFavorite(item) {
+  if (!favorites.delete(item.slug)) favorites.add(item.slug);
+  store("bhajansangrah_favorites", [...favorites]);
+  document.dispatchEvent(new Event("favoriteschanged"));
+}
+window.bhajanCommunity = {
+  show(items) {
+    bhajans = bhajans.filter(item => !community.includes(item)).concat(items);
+    community = items;
+    fillFilters();
+    render();
+    syncReader();
+  }
+};
+// Used by account.js to keep favourites in step with the signed-in account.
+window.bhajanFavorites = {
+  list: () => [...favorites],
+  replace(slugs) {
+    favorites.clear();
+    slugs.forEach(slug => favorites.add(slug));
+    store("bhajansangrah_favorites", slugs);
+    if (current) $("readerFav").textContent = favText(current);
+    if (bhajans.length) render();
+  }
+};
+
+let searchTimer;
+searchInput.addEventListener("input", () => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(render, 150);
+});
+Object.values(filters).forEach(select => select.addEventListener("change", render));
+function setShowFavorites(value) {
+  showFavorites = value;
+  $("favoritesToggle").setAttribute("aria-pressed", value);
+  render();
+}
+$("favoritesToggle").addEventListener("click", () => setShowFavorites(!showFavorites));
+$("clearFilters").addEventListener("click", () => {
+  searchInput.value = "";
+  Object.values(filters).forEach(select => { select.value = ""; });
+  setShowFavorites(false);
+  searchInput.focus();
+});
+
+// ---------- Reader: the address (#bhajan/name) decides what is open ----------
+function syncReader() {
+  const match = location.hash.match(/^#bhajan\/(.+)$/);
+  let slug = null;
+  try { slug = match && decodeURIComponent(match[1]); } catch { /* malformed link */ }
+  current = bhajans.find(item => item.slug === slug) || null;
+  if (!current) {
+    if (reader.open) reader.close();
+    return;
+  }
+  $("readerTitle").textContent = current.title;
+  $("readerMeta").textContent = [current.title_en, metaText(current), current.author].filter(Boolean).join(" · ");
+  $("readerLyrics").textContent = current.lyrics;
+  $("readerFav").textContent = favText(current);
+  setTextSize(0);
+  if (!reader.open) reader.showModal();
+  reader.scrollTop = 0;
+}
+function setTextSize(change) {
+  textSize = Math.min(40, Math.max(14, textSize + change));
+  $("readerLyrics").style.fontSize = `${textSize}px`;
+  store("bhajansangrah_text_size", textSize);
+}
+function flash(button, text) {
+  const original = button.dataset.label || (button.dataset.label = button.textContent);
+  button.textContent = text;
+  setTimeout(() => { button.textContent = original; }, 1800);
+}
+const phoneApp = window.BhajanApp; // only inside the Android app
+// The phone's back button in the Android app: close whatever is open, or report false to leave.
+window.bhajanBack = () => {
+  const open = [...document.querySelectorAll("dialog[open]")].pop();
+  if (open) open.close();
+  return Boolean(open);
+};
+async function copy(button, text) {
+  try {
+    if (phoneApp) phoneApp.copy(text); else await navigator.clipboard.writeText(text);
+    flash(button, "Copied");
+  } catch {
+    flash(button, "Could not copy");
+  }
+}
+window.addEventListener("hashchange", syncReader);
+reader.addEventListener("close", () => {
+  if (location.hash.startsWith("#bhajan/")) history.replaceState(null, "", "#library");
+  current = null;
+  render();
+});
+$("textSmaller").addEventListener("click", () => setTextSize(-2));
+$("textLarger").addEventListener("click", () => setTextSize(2));
+$("readerFav").addEventListener("click", event => {
+  toggleFavorite(current);
+  event.currentTarget.textContent = favText(current);
+});
+$("copyLyrics").addEventListener("click", event => copy(event.currentTarget, `${current.title}\n\n${current.lyrics}`));
+$("shareLink").addEventListener("click", async event => {
+  const button = event.currentTarget;
+  // An address inside the app is no use to other people, so share the words themselves.
+  if (phoneApp) return phoneApp.share(`${current.title}\n\n${current.lyrics}\n\nBhajanSangrah`);
+  if (!navigator.share) return copy(button, location.href);
+  try { await navigator.share({title: current.title, url: location.href}); } catch { /* cancelled */ }
+});
+$("printLyrics").addEventListener("click", () => {
+  if (phoneApp) phoneApp.print(current.title); else window.print();
+});
+
+document.querySelectorAll("dialog").forEach(dialog => {
+  dialog.querySelector("[data-close]").addEventListener("click", () => dialog.close());
+});
+// Clicking outside closes the reader only: the admin form may hold unsaved text.
+reader.addEventListener("click", event => {
+  const box = reader.getBoundingClientRect();
+  if (event.target === reader && (event.clientX < box.left || event.clientX > box.right
+      || event.clientY < box.top || event.clientY > box.bottom)) reader.close();
+});
+
+// ---------- Admin ----------
+async function api(method, path, body) {
+  try {
+    const response = await fetch(`api/admin/${path}`, {
+      method,
+      headers: body ? {"Content-Type": "application/json"} : {},
+      body: body && JSON.stringify(body)
+    });
+    const data = await response.json();
+    return {ok: response.ok, data, error: data.error || "Something went wrong."};
+  } catch {
+    return {ok: false, data: {}, error: "The server could not be reached."};
+  }
+}
+async function checkAdmin() {
+  const result = await api("GET", "status");
+  isAdmin = result.data.logged_in === true;
+  $("adminOpen").textContent = isAdmin ? "Add a bhajan" : "Admin login";
+  $("loginPanel").hidden = isAdmin;
+  $("adminPanel").hidden = !isAdmin;
+}
+function openEditor(item) {
+  const form = $("bhajanForm");
+  form.reset();
+  editingId = item ? item.id : null;
+  $("formHeading").textContent = item ? "Edit bhajan" : "Add a bhajan";
+  $("saveMessage").textContent = "";
+  if (item) {
+    for (const name of ["title", "title_en", "deity", "author", "category", "language", "lyrics"]) {
+      form.elements[name].value = item[name];
+    }
+    form.elements.published.checked = Boolean(item.published);
+  }
+  if (!adminDialog.open) adminDialog.showModal();
+}
+async function removeBhajan(item) {
+  if (!confirm(`Delete "${item.title}" permanently?`)) return;
+  const result = await api("DELETE", `bhajans/${item.id}`);
+  if (!result.ok) alert(result.error);
+  await loadBhajans();
+}
+if (adminDialog) {
+  // Reopening keeps a half-written new bhajan, in case the form was closed by accident.
+  $("adminOpen").addEventListener("click", () => {
+    if (editingId) openEditor(null); else adminDialog.showModal();
+  });
+  $("newBhajan").addEventListener("click", () => openEditor(null));
+  $("loginForm").addEventListener("submit", async event => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const result = await api("POST", "login", Object.fromEntries(new FormData(form)));
+    $("loginMessage").textContent = result.ok ? "" : result.error;
+    if (!result.ok) return;
+    form.reset();
+    await checkAdmin();
+    await loadBhajans();
+  });
+  $("bhajanForm").addEventListener("submit", async event => {
+    event.preventDefault();
+    const body = Object.fromEntries(new FormData(event.currentTarget));
+    body.published = event.currentTarget.elements.published.checked;
+    const result = editingId
+      ? await api("PUT", `bhajans/${editingId}`, body)
+      : await api("POST", "bhajans", body);
+    if (result.ok) {
+      openEditor(null);
+      await loadBhajans();
+    }
+    $("saveMessage").textContent = result.ok ? "Saved." : result.error;
+  });
+  $("logoutButton").addEventListener("click", async () => {
+    await api("POST", "logout");
+    await checkAdmin();
+    await loadBhajans();
+  });
+}
+
+// Offline reading, on the published site only.
+if (!adminDialog && !phoneApp && "serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+
+(async () => {
+  if (adminDialog) await checkAdmin();
+  await loadBhajans();
+  syncReader();
+})();

@@ -1,0 +1,95 @@
+# BhajanSangrah · भजन संग्रह
+
+A free library of bhajan, aarti, chalisa and mantra lyrics. It is text only: no audio and no advertising. Anyone can read without an account.
+
+**Website:** https://gupataprashanna.github.io/BhajanSangrah/  
+**Android app:** https://github.com/gupataprashanna/BhajanSangrah/releases/latest
+
+## What you can do
+
+- Search in Hindi or English letters; common spellings such as "hanumaan" also work
+- Filter by category, deity and language
+- Read in large text, copy, print, or share a link to one bhajan
+- Keep favourites in your browser, or sign in to have them on every device
+- Sign in to add your own bhajan, which is checked before it is published
+- Log in as admin to add, edit, delete, or keep a bhajan as a private draft
+
+Built with Flask, SQLite and plain HTML, CSS and JavaScript.
+
+## Run it on your computer
+
+You need Python 3.8 or newer.
+
+```bash
+./run.sh
+```
+
+This installs Flask if it is missing and opens http://127.0.0.1:5000. On Windows:
+
+```bash
+python -m venv .venv
+.venv\Scripts\pip install -r requirements.txt
+.venv\Scripts\python app.py
+```
+
+## Use it on a phone
+
+- **Published site:** open the link on any phone. To add it to the home screen, choose **Install app** or **Add to Home screen** in the browser menu. Bhajans can then be read without internet.
+- **From your own computer:** run `./run.sh --phone` and open the address it prints on a phone using the same Wi-Fi. Use this only on a Wi-Fi network you trust, and do not log in as admin over it, because the connection is not encrypted.
+
+## Admin login
+
+The first start creates a random password and saves it in `instance/admin_login.txt`. Press **Admin login** at the bottom of the page to use it. To choose your own password:
+
+```bash
+.venv/bin/flask --app app set-password
+```
+
+The `instance/` folder holds the database and the password. Git ignores it. Back it up, and never publish it.
+
+## Visitor accounts
+
+Sign-in with Google, email, phone number or Apple ID is built in and stays hidden until you connect a Firebase project. See [ACCOUNTS.md](ACCOUNTS.md) for the steps and costs.
+
+## Publish it free on GitHub Pages
+
+GitHub Pages serves a read-only copy of the published bhajans. You add and edit bhajans on your own computer, then rebuild the copy.
+
+1. Create an empty public repository on GitHub, for example `BhajanSangrah`.
+2. In this folder, run the following with your own username:
+
+   ```bash
+   .venv/bin/python build_static.py https://YOUR-USERNAME.github.io/BhajanSangrah/
+   git init
+   git add .
+   git commit -m "BhajanSangrah website"
+   git branch -M main
+   git remote add origin https://github.com/YOUR-USERNAME/BhajanSangrah.git
+   git push -u origin main
+   ```
+
+3. On GitHub, open **Settings → Pages**, choose **Deploy from a branch**, then `main` and `/docs`.
+
+After adding bhajans, run `build_static.py` again, then commit and push. Drafts are never included.
+
+To host the admin area online as well, run `gunicorn app:app` on a Python host with permanent storage, behind HTTPS, and set `HTTPS=1`.
+
+## Android app
+
+The app contains the whole library, so it works without internet. When the phone is online, it also picks up new bhajans from the published site.
+
+To install it, download `BhajanSangrah.apk` from the repository's **Releases** page on an Android 7 or newer phone, open it, and allow installs from your browser when asked.
+
+To build it, run `build_static.py`, then `android/build.sh VERSION_NUMBER https://YOUR-USERNAME.github.io/BhajanSangrah/`. The top of `android/build.sh` lists the tools it needs. Use a higher version number each time.
+
+The signing key is created in `instance/`. Keep a backup: phones accept updates only if they are signed with the same key.
+
+## Tests
+
+```bash
+.venv/bin/python -m unittest discover tests
+```
+
+## Content
+
+The starting texts are traditional or by poets whose work is long out of copyright. Film songs and modern bhajans usually belong to someone, so publish them only with permission.

@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+# Database, secret key and admin login: never publish these
+instance/
+*.db
+# Private lyrics that are not ready to publish
+drafts/
+# Android app: publish it as a GitHub release, not in the code
+*.apk

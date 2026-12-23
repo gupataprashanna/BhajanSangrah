@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://gupataprashanna.github.io/BhajanSangrah/sitemap.xml

@@ -1,0 +1,43 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Each person can reach only their own favourites. Everything else is refused.
+    match /users/{uid} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['favorites'])
+        && request.resource.data.favorites is list
+        && request.resource.data.favorites.size() <= 2000;
+    }
+
+    // People who may approve bhajans. Replace with your own user ID (see ACCOUNTS.md).
+    function isModerator() {
+      return request.auth != null && request.auth.uid in ['PASTE-YOUR-USER-ID'];
+    }
+    function text(field, limit) {
+      return request.resource.data[field] is string && request.resource.data[field].size() <= limit;
+    }
+
+    // Bhajans added by visitors. They stay private until a moderator approves them.
+    match /submissions/{id} {
+      allow read: if resource.data.status == 'approved'
+        || (request.auth != null && resource.data.uid == request.auth.uid)
+        || isModerator();
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(['title', 'title_en', 'deity', 'author', 'category',
+          'language', 'lyrics', 'uid', 'status', 'createdAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.status == 'pending'
+        && request.resource.data.createdAt == request.time
+        && text('title', 200) && request.resource.data.title.size() > 0
+        && text('lyrics', 50000) && request.resource.data.lyrics.size() > 0
+        && text('title_en', 200) && text('deity', 100) && text('author', 200)
+        && text('category', 30) && text('language', 30);
+      allow update: if isModerator()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+        && request.resource.data.status in ['approved', 'rejected'];
+      allow delete: if isModerator()
+        || (request.auth != null && resource.data.uid == request.auth.uid);
+    }
+  }
+}

@@ -1,9 +1,9 @@
 {
- "version": 17,
+ "version": 18,
  "native": 16,
  "news": {
-  "en": "96 new Pranami bhajans from the Sewa Pooja and Nitya Path books. Three folders on the first page. The app now opens everything without internet.",
-  "hi": "सेवा पूजा और नित्य पाठ पुस्तक से 96 नए प्रणामी भजन। पहले पेज पर तीन फ़ोल्डर। अब बिना इंटरनेट भी सब कुछ खुलता है।",
-  "ne": "सेवा पूजा र नित्य पाठ पुस्तकबाट 96 नयाँ प्रणामी भजन। पहिलो पेजमा तीन फोल्डर। अब इन्टरनेट बिना पनि सबै खुल्छ।"
+  "en": "The first page shows only three sections: Pranami, Bani and Others. The app now updates by itself; pull the first page down to update at once.",
+  "hi": "पहले पेज पर अब केवल तीन भाग हैं: प्रणामी, वाणी और अन्य। ऐप अब अपने आप अपडेट होता है; तुरंत अपडेट के लिए पहले पेज को नीचे खींचें।",
+  "ne": "पहिलो पेजमा अब तीन भाग मात्र छन्: प्रणामी, वाणी र अन्य। एप अब आफैँ अपडेट हुन्छ; तुरुन्तै अपडेट गर्न पहिलो पेज तल तान्नुहोस्।"
  }
 }

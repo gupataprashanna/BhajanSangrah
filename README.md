@@ -62,7 +62,7 @@ The `instance/` folder holds the database and the password. Git ignores it. Back
 
 ## Folders
 
-The first page has three folders (`FOLDERS` in `static/js/app.js`): Pranami, वाणी (Bani), and all other deities with mantras and chalisas. Inside a folder are small groups (`PARTS`). A text goes into a Pranami group by its collection: Prabhati, Parikrama, Swaroop, Bhog, Gauri, Pranami aarti, Paudhavani, Badhai or Nitya Path. To put a text into **वाणी (Bani)**, choose the collection **Bani** when you add or edit it in the admin page, then build and publish.
+The first page shows only three folders, on the website and in the app; Library, Puja, Music and About are separate pages of the menu (`VIEWS` in `static/js/app.js`). The folders are (`FOLDERS` in `static/js/app.js`): Pranami, वाणी (Bani), and all other deities with mantras and chalisas. Inside a folder are small groups (`PARTS`). A text goes into a Pranami group by its collection: Prabhati, Parikrama, Swaroop, Bhog, Gauri, Pranami aarti, Paudhavani, Badhai or Nitya Path. To put a text into **वाणी (Bani)**, choose the collection **Bani** when you add or edit it in the admin page, then build and publish.
 
 ## Visitor accounts
 
@@ -95,7 +95,7 @@ To host the admin area online as well, run `gunicorn app:app` on a Python host w
 
 The app contains the whole library, so it works without internet. When the phone is online, it also picks up new bhajans from the published site. Songs kept on the site play inside the app; YouTube songs open in the phone's YouTube app.
 
-The app has its own look: a photo of Shri Raj Shyamaji (`android/res/drawable-nodpi/welcome.jpg`) for a few seconds, then Home, Bhajans, Music, Favourites and Profile. Without signing in, Home shows six everyday prayers (`EVERYDAY` in `phone.js`), the bhajan of the day and the festivals; the rest asks people to sign in. The ⋮ button opens a side menu with the account, language, About, Privacy and Log out; the website has no such menu. `android/www/phone.css` and `android/www/phone.js` make it from the same pages; `android/build.sh` adds them to the app only. The sign-in screen is for order, not secrecy: the same texts are free on the website.
+The app has its own look: a photo of Shri Raj Shyamaji (`android/res/drawable-nodpi/welcome.jpg`) for a few seconds, then Home, Bhajans, Music, Favourites and Profile. Home shows only the three folders. The screen **Puja, jap and festivals** (in the ⋮ menu) is open to everyone and shows six everyday prayers (`EVERYDAY` in `phone.js`), the bhajan of the day and the festivals; the rest asks people to sign in. The ⋮ button opens a side menu with the account, language, About, Privacy and Log out; the website has no such menu. `android/www/phone.css` and `android/www/phone.js` make it from the same pages; `android/build.sh` adds them to the app only. The sign-in screen is for order, not secrecy: the same texts are free on the website.
 
 Under ⋮ → **Reminders** people can switch on a morning prayer, an evening prayer and festivals one day before. `Reminder.java` keeps the times on the phone, so they work without internet. From Android 14, people must allow "Alarms & reminders" in the phone settings to get them at the exact minute; otherwise they can come up to an hour late. The app says so and opens the right settings page.
 
@@ -103,7 +103,7 @@ To install it, download `BhajanSangrah.apk` from the repository's **Releases** p
 
 To build it, run `build_static.py`, then `android/build.sh VERSION_NUMBER https://YOUR-USERNAME.github.io/BhajanSangrah/`. The top of `android/build.sh` lists the tools it needs. Use a higher version number each time.
 
-Installed apps show an **Update** message when `static/app.json` on the published site has a higher `version` than their own. From 1.16 on, pressing **Update** fetches the new pages from the site and shows them; nothing has to be installed. For each new version:
+Installed apps look at `static/app.json` on the published site when they are opened. If its `version` is higher than their own, apps from 1.18 on fetch the new pages by themselves (on the first page, or when the app is left; never while a song plays), and pulling the first page down does it at once. Apps 1.16 and 1.17 do it after **Update** is pressed. Nothing has to be installed. For each new version:
 
 1. In `static/app.json`, raise `version` and write what is new in English, Hindi and Nepali. Set `native` to this version only if Java code, the manifest, icons or song files changed; then people install the new APK.
 2. Run `build_static.py`, then `android/pack_update.sh VERSION_NUMBER` (makes and signs `docs/app/pages-N.zip`) and `android/build.sh`.

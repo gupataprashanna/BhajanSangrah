@@ -9,7 +9,7 @@ body > footer, .topbar, .hero, .skip, #favoritesToggle, #firstSwitch, .library-h
 
 /* Only the chosen screen is shown. */
 main > section { display: none !important; }
-body[data-screen="home"] main > .on-home, body[data-screen="library"] main > #library, body[data-screen="favourites"] main > #library,
+body[data-screen="home"] main > .on-home, body[data-screen="today"] main > .on-today, body[data-screen="library"] main > #library, body[data-screen="favourites"] main > #library,
 body[data-screen="music"] main > #listen, body[data-screen="profile"] main > #profile, body[data-screen="about"] main > #aboutApp, body[data-screen="gate"] main > #gate { display: block !important; animation: arrive .18s ease-out; }
 @keyframes arrive { from { opacity: 0; transform: translateY(8px); } }
 @media (prefers-reduced-motion: reduce) { main > section { animation: none !important; } }
@@ -63,14 +63,18 @@ body:not(.guest) .guest-only, .guest .member-only, body[data-screen]:not(.guest)
 #gate .wait { padding: 30px 10px; }
 
 /* Home */
-body[data-screen="home"] main > .folders { display: grid !important; grid-template-columns: repeat(3, 1fr); gap: 9px; padding-bottom: 10px; }
-.folder { padding: 13px 4px 11px; border-radius: 16px; }
-.folder img { width: 80px; height: 80px; }
-.free-note { grid-column: 1 / -1; margin: 0; }
+body[data-screen="home"] main > .folders { display: grid !important; grid-template-columns: 1fr; gap: 14px; }
+.folder { border-radius: 18px; }
+.toast { position: fixed; z-index: 30; left: 50%; bottom: calc(var(--tabs) + 18px); transform: translateX(-50%); margin: 0; padding: 11px 20px; border-radius: 24px; background: var(--gold); color: #211707; font-weight: 600; white-space: nowrap; }
+.puller { position: fixed; z-index: 30; left: 50%; top: 56px; width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; background: var(--panel); border: 1px solid var(--gold); color: var(--gold); font-size: 24px; line-height: 1; pointer-events: none; opacity: .6; }
+.puller[hidden] { display: none; }
+.puller.ready { opacity: 1; background: var(--gold); color: #211707; }
+.puller.turning { animation: turning 1s linear infinite; }
+@keyframes turning { to { rotate: 360deg; } }
 .nobody .someone-only { display: none !important; }
 .parts { grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); }
 .part { border-radius: 14px; }
-body[data-screen="home"] main > .today { display: grid !important; gap: 14px; padding-top: 0; }
+body[data-screen="today"] main > .today { display: grid !important; gap: 14px; padding-top: 16px; }
 .today-card { border-radius: 16px; padding: 16px; }
 .today-card .preview { min-height: 0; }
 

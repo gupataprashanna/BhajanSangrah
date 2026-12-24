@@ -175,7 +175,7 @@ button:disabled { opacity: .6; cursor: wait; }
   /* Same menu as on a computer, on its own row. Only the menu row stays on screen while scrolling. */
   .topbar { flex-wrap: wrap; gap: 4px; padding: 8px 4%; top: -54px; }
   .topbar nav { flex: 1 0 100%; }
-  .topbar nav { justify-content: space-between; font-size: 14px; }
+  .topbar nav { flex-wrap: wrap; justify-content: space-between; font-size: 14px; }
   .brand { font-size: 15px; gap: 6px; }
   .outline-btn { padding: 7px 10px; }
   dialog { padding: 18px; }
@@ -259,14 +259,27 @@ dialog.jap { width: min(420px, calc(100% - 24px)); text-align: center; }
 .ways.with-google #emailWay { grid-column: 1 / -1; }
 .way.google-on:hover { background: #f1f1f1; }
 
+/* The website shows one page at a time (showView in app.js) */
+body[data-view] main > section { display: none; }
+body[data-view="home"] main > #folders, body[data-view="today"] main > #today { display: grid; }
+body[data-view="library"] main > #library, body[data-view="listen"] main > #listen, body[data-view="about"] main > #about { display: block; }
+body[data-view] main { min-height: 72vh; }
+nav a[aria-current] { color: var(--gold); text-decoration: underline; text-underline-offset: 6px; }
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 /* The three folders on the first page */
 .folders { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding-bottom: 18px; }
 .folder { display: grid; justify-items: center; align-content: start; gap: 6px; padding: 18px 8px 14px; background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 14px; }
 .folder:hover { border-color: var(--gold); }
-.folder img { width: 104px; height: 104px; border-radius: 50%; border: 2px solid var(--gold); }
-.folder strong { font-size: 17px; line-height: 1.3; color: var(--gold-light); }
-.folder small { color: var(--muted); }
-@media (max-width: 700px) { .folders { gap: 8px; } .folder { padding: 12px 4px 10px; } .folder img { width: 76px; height: 76px; } .folder strong { font-size: 15px; } }
+.folder { align-content: center; min-height: 330px; }
+.folder img { width: 190px; height: 190px; border-radius: 50%; border: 2px solid var(--gold); }
+.folder strong { font-size: 24px; line-height: 1.3; color: var(--gold-light); }
+.folder small { color: var(--muted); font-size: 15px; }
+@media (max-width: 700px) {
+  .folders { grid-template-columns: 1fr; gap: 12px; }
+  .folder { grid-template-columns: auto 1fr; grid-template-rows: 1fr 1fr; column-gap: 18px; min-height: 0; padding: 14px; justify-items: start; text-align: left; }
+  .folder img { grid-row: 1 / 3; width: 116px; height: 116px; }
+  .folder strong { font-size: 23px; align-self: end; }
+}
 /* The small groups inside a folder */
 .parts { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; margin-bottom: 14px; }
 .parts:empty { display: none; }

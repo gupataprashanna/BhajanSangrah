@@ -283,13 +283,13 @@ function setSection(name) {
 }
 document.querySelectorAll("[data-section]").forEach(tab =>
   tab.addEventListener("click", () => setSection(tab.dataset.section)));
-$("heroPranami").addEventListener("click", () => setSection("pranami"));
 document.querySelectorAll("[data-folder]").forEach(folder =>
   folder.addEventListener("click", () => {
     const name = folder.dataset.folder;
     if (window.bhajanFolder) return window.bhajanFolder(name); // the Android app has its own screens
     window.bhajanLibrary({section: name});
-    $("library").scrollIntoView();
+    location.hash = "library";
+    showView();
     $("library").focus({preventScroll: true});
   }));
 function showFolders() {
@@ -566,10 +566,29 @@ async function copy(button, text) {
     flash(button, "Could not copy");
   }
 }
+// The website shows one page at a time; the first one has only the three folders. The Android app has its own screens.
+const VIEWS = ["library", "today", "listen", "about"];
+let view = "home";
+function showView() {
+  if (phoneApp) return;
+  const name = location.hash.slice(1);
+  if (name.startsWith("bhajan/")) { // the reader opens over the page that is shown
+    if (!document.body.dataset.view) view = "library";
+  } else {
+    const next = VIEWS.includes(name) ? name : "home";
+    if (next !== view) scrollTo({top: 0, behavior: "instant"});
+    view = next;
+  }
+  document.body.dataset.view = view;
+  document.querySelectorAll("nav a").forEach(link =>
+    link.hash === `#${view}` ? link.setAttribute("aria-current", "page") : link.removeAttribute("aria-current"));
+}
+showView();
+window.addEventListener("hashchange", showView);
 window.addEventListener("hashchange", syncReader);
 reader.addEventListener("close", () => {
   window.bhajanMusic?.show(null);
-  if (location.hash.startsWith("#bhajan/")) history.replaceState(null, "", "#library");
+  if (location.hash.startsWith("#bhajan/")) history.replaceState(null, "", `#${phoneApp ? "library" : view}`);
   current = null;
   queue = [];
   stopScroll();

@@ -29,7 +29,9 @@
     "A new version of the app is ready": ["ऐप का नया वर्शन आ गया है", "एपको नयाँ संस्करण आयो"], "Download": ["डाउनलोड करें", "डाउनलोड गर्नुहोस्"],
     "Updating the app…": ["ऐप अपडेट हो रहा है…", "एप अपडेट हुँदैछ…"], "It takes a few seconds. Please keep the internet on.": ["कुछ सेकंड लगेंगे। इंटरनेट चालू रखें।", "केही सेकेन्ड लाग्छ। इन्टरनेट खुला राख्नुहोस्।"],
     "The update did not work. Check the internet and try again.": ["अपडेट नहीं हुआ। इंटरनेट देखें और फिर कोशिश करें।", "अपडेट भएन। इन्टरनेट हेरेर फेरि प्रयास गर्नुहोस्।"],
-    "No internet: all bhajans, puja and music in the app are open.": ["इंटरनेट नहीं है: ऐप के सभी भजन, पूजा और संगीत खुले हैं।", "इन्टरनेट छैन: एपका सबै भजन, पूजा र सङ्गीत खुला छन्।"],
+    "Puja, jap and festivals": ["पूजा, जप और पर्व", "पूजा, जप र पर्व"],
+    "You have the newest app ✓": ["आपका ऐप सबसे नया है ✓", "तपाईंको एप सबैभन्दा नयाँ छ ✓"],
+    "No internet. Everything still opens.": ["इंटरनेट नहीं है। फिर भी सब खुलता है।", "इन्टरनेट छैन। तर सबै खुल्छ।"],
     "The app is updated ✓": ["ऐप अपडेट हो गया ✓", "एप अपडेट भयो ✓"],
     "Press Download. Your browser opens.": ["“डाउनलोड करें” दबाएँ। ब्राउज़र खुलेगा।", "“डाउनलोड गर्नुहोस्” थिच्नुहोस्। ब्राउजर खुल्छ।"],
     "When it is finished, open the file BhajanSangrah.apk.": ["पूरा होने पर BhajanSangrah.apk फ़ाइल खोलें।", "सकिएपछि BhajanSangrah.apk फाइल खोल्नुहोस्।"],
@@ -53,6 +55,7 @@
     return box;
   };
   const DRAW = {
+    puja: '<path d="M12 3c2 2.500 2 4 0 6-2-2-2-3.500 0-6zM3 12h18c-1 5-4 7-9 7s-8-2-9-7z"/>',
     home: '<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',
     library: '<path d="M12 6c-2-2-5-2-8-2v14c3 0 6 0 8 2 2-2 5-2 8-2V4c-3 0-6 0-8 2zm0 0v14"/>',
     music: '<path d="M9 18V6l11-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',
@@ -102,18 +105,18 @@
   }
   document.body.append(tabs);
 
-  // ---------- Home: the three folders, then the prayers of today ----------
-  $("today").classList.add("on-home");
+  // ---------- Home: only the three folders. Puja, jap and festivals have their own screen, "today" ----------
+  $("today").classList.add("on-today");
   $("folders").classList.add("on-home");
   $("today").before($("folders"));
   window.bhajanFolder = name => open("library", {section: name});
 
   // What everybody can read without signing in, besides the bhajan of the day.
   const EVERYDAY = ["mangal-aarti-sukh-ko-nidhan", "hare-krishna-mahamantra", "gayatri-mantra", "vakratunda-mahakaya", "om-jai-jagdish-hare", "hanuman-chalisa"];
-  const everyday = make("section", "section on-home guest-only everyday");
+  const everyday = make("section", "section on-today guest-only everyday");
   const prayers = make("div");
   everyday.append(make("h2", "", say("Everyday prayers")), prayers);
-  $("folders").after(everyday);
+  $("today").before(everyday);
   window.bhajansReady.then(() => {
     prayers.replaceChildren(...EVERYDAY.map(slug => bhajans.find(item => item.slug === slug)).filter(Boolean).map(item => {
       const row = make("a");
@@ -185,6 +188,7 @@
     menu.append(button);
     return button;
   };
+  row("puja", "Puja, jap and festivals", () => open("today"));
   group("Account");
   row("add", "Create account", () => { $("signUpTop").click(); ask(); }, "guest-only main-row");
   row("enter", "Sign in", () => { $("accountOpen").click(); ask(); }, "guest-only");
@@ -311,7 +315,6 @@
   const DOWNLOAD = "https://github.com/gupataprashanna/BhajanSangrah/releases/latest/download/BhajanSangrah.apk";
   const version = window.BhajanApp?.version?.() || 0;
   versionState.textContent = `1.${version}`;
-  const updateBox = make("section", "section on-home");
   const news = make("p");
   const steps = make("dialog", "steps");
   const stepList = make("ol");
@@ -323,19 +326,8 @@
   const notNow = make("button", "outline-btn", say("Later"));
   notNow.addEventListener("click", () => steps.close());
   stepButtons.append(download, notNow);
-  steps.append(make("h2", "", say("Update app")), stepList, make("p", "", say("Do not remove the old app. Your account and favourites stay.")), stepButtons);
+  steps.append(make("h2", "", say("A new version of the app is ready")), news, stepList, make("p", "", say("Do not remove the old app. Your account and favourites stay.")), stepButtons);
   document.body.append(steps);
-  {
-    const box = make("article", "today-card update");
-    const buttons = make("div", "card-actions");
-    const now = make("button", "gold-btn", say("Update"));
-    now.addEventListener("click", update);
-    const hide = make("button", "outline-btn", say("Later")); // comes back the next time the app opens
-    hide.addEventListener("click", () => updateBox.remove());
-    buttons.append(now, hide);
-    box.append(make("h2", "", say("A new version of the app is ready")), news, buttons);
-    updateBox.append(box);
-  }
   // Most updates are only new pages: the app fetches them itself and nothing has to be installed.
   const UPDATED = "bhajansangrah_updated";
   let newest = null;
@@ -347,40 +339,68 @@
   working.addEventListener("cancel", event => { if (workingClose.hidden) event.preventDefault(); });
   working.append(workingTitle, workingText, workingClose);
   document.body.append(working);
+  const bySelf = () => Boolean(window.BhajanApp.update) && (newest.native || 0) <= window.BhajanApp.build();
+  let busy = false; // new pages are on their way
+  function fetchPages() {
+    if (busy) return;
+    busy = true;
+    store(UPDATED, {version: newest.version});
+    window.BhajanApp.update(newest.version); // opens the new pages, or calls bhajanUpdateFailed
+  }
+  let quiet = 0; // when the app last began to update by itself
+  // New pages are fetched while nobody is waiting: on the first page, or when the app is left. A song is never cut off.
+  function updateQuietly() {
+    if (!found || !bySelf() || !navigator.onLine || Date.now() - quiet < 10 * 60 * 1000 || !player.paused || screen === "gate") return;
+    if ([...document.querySelectorAll("dialog[open]")].some(dialog => !["reader", "welcome"].includes(dialog.id))) return;
+    quiet = Date.now();
+    fetchPages();
+  }
+  const PLACE = "bhajansangrah_place"; // where the person was when the new pages came
+  window.addEventListener("pagehide", () => { if (load(UPDATED, null)) store(PLACE, {screen, hash: location.hash, time: Date.now()}); });
   function update() {
-    if (!window.BhajanApp.update || newest.native > window.BhajanApp.build()) return steps.showModal(); // needs a new APK
+    if (!bySelf()) return steps.showModal(); // needs a new APK
     workingTitle.textContent = say("Updating the app…");
     workingText.textContent = say("It takes a few seconds. Please keep the internet on.");
     workingClose.hidden = true;
-    working.showModal();
-    store(UPDATED, {version: newest.version, news: news.textContent});
-    window.BhajanApp.update(newest.version); // opens the new pages, or calls the next line
+    if (!working.open) working.showModal();
+    quiet = 0;
+    fetchPages();
   }
   window.bhajanUpdateFailed = () => {
+    busy = false;
+    if (quiet) return; // tried by itself: it tries again later
     workingTitle.textContent = say("Update app");
     workingText.textContent = say("The update did not work. Check the internet and try again.");
     workingClose.hidden = false;
   };
   const updated = load(UPDATED, null);
-  if (version && updated?.version === version) {
-    store(UPDATED, null);
-    const box = make("article", "today-card update");
-    const fine = make("button", "gold-btn", say("Done"));
-    const place = make("section", "section on-home");
-    fine.addEventListener("click", () => place.remove());
-    box.append(make("h2", "", say("The app is updated ✓")), make("p", "", updated.news), fine);
-    place.append(box);
-    $("today").parentElement.prepend(place);
+  store(UPDATED, null);
+  function toast(text) {
+    document.querySelector(".toast")?.remove();
+    const note = make("p", "toast", say(text));
+    note.setAttribute("role", "status");
+    document.body.append(note);
+    setTimeout(() => note.remove(), 5000);
+  }
+  function showUpdated() { // a short message, and back to where the person was
+    if (!version || updated?.version !== version) return;
+    toast("The app is updated ✓");
+    const place = load(PLACE, null);
+    if (!place || Date.now() - place.time > 2 * 60 * 1000) return;
+    if (place.screen !== "gate" && place.screen !== "home") open(place.screen);
+    if (/^#bhajan\//.test(place.hash)) location.hash = place.hash;
   }
 
+  const TOLD = "bhajansangrah_told";
   let checked = 0;
   let found = false;
-  async function lookForUpdate() {
-    if (!version || found || Date.now() - checked < 60 * 60 * 1000) return;
+  async function lookForUpdate(byHand) {
+    if (!version || found || Date.now() - checked < 5 * 60 * 1000) return;
     try {
       const response = await fetch("latest.json", {cache: "no-store"});
       if (!response.ok) return; // no internet: look again the next time the app is opened
       const latest = await response.json();
+      if (found) return; // another look was faster
       checked = Date.now();
       if (!Number.isInteger(latest.version)) return;
       newest = latest;
@@ -390,14 +410,62 @@
         return;
       }
       news.textContent = latest.news?.[document.documentElement.lang] || latest.news?.en || "";
-      $("today").parentElement.prepend(updateBox);
       row("update", "Update app", update, "main-row");
       menuTop.after(menu.lastElementChild);
       dots.classList.add("has-update");
+      if (byHand) return;
+      if (bySelf()) {
+        if (screen === "home") updateQuietly();
+      } else if (screen === "home" && !document.querySelector("dialog[open]") && Date.now() - load(TOLD, 0) > 12 * 60 * 60 * 1000) {
+        store(TOLD, Date.now()); // twice a day at most
+        steps.showModal();
+      }
     } catch { /* no internet */ }
   }
   lookForUpdate();
-  document.addEventListener("visibilitychange", () => { if (!document.hidden) lookForUpdate(); });
+  document.addEventListener("visibilitychange", () => { if (document.hidden || found && screen === "home") updateQuietly(); else lookForUpdate(); });
+
+  // Pulling the first page down looks for a new version at once and opens it.
+  async function refresh() {
+    checked = 0;
+    await lookForUpdate(true);
+    if (found) update();
+    else toast(checked ? "You have the newest app ✓" : "No internet. Everything still opens.");
+  }
+  const PULL = 90; // how far the finger has to go
+  const puller = make("div", "puller", "↻");
+  puller.setAttribute("aria-hidden", "true");
+  puller.hidden = true;
+  document.body.append(puller);
+  let from = null;
+  let pulled = 0;
+  function pullTo(length) {
+    pulled = length;
+    puller.hidden = length < 10;
+    puller.style.transform = `translate(-50%, ${Math.min(length, PULL + 20) / 2}px) rotate(${length * 2}deg)`;
+    puller.classList.toggle("ready", length >= PULL);
+  }
+  document.addEventListener("touchstart", event => {
+    const free = version && screen === "home" && scrollY <= 0 && event.touches.length === 1 && !document.querySelector("dialog[open]");
+    from = free ? event.touches[0] : null;
+  }, {passive: true});
+  document.addEventListener("touchmove", event => {
+    if (!from) return;
+    const down = event.touches[0].clientY - from.clientY;
+    const aside = Math.abs(event.touches[0].clientX - from.clientX);
+    if (event.touches.length > 1 || scrollY > 0 || aside > Math.max(30, down)) from = null;
+    pullTo(from ? Math.max(0, down) : 0);
+  }, {passive: true});
+  document.addEventListener("touchend", async () => {
+    const enough = from && pulled >= PULL;
+    from = null;
+    if (!enough) return pullTo(0);
+    puller.classList.add("turning");
+    await refresh();
+    puller.classList.remove("turning");
+    pullTo(0);
+  });
+  document.addEventListener("touchcancel", () => { from = null; pullTo(0); });
 
   const message = $("accountMessage");
   // The website opens a window for the account; here it is a screen.
@@ -447,7 +515,7 @@
     show("gate");
   }
   function open(name, choice) {
-    if (nobody() && name === "profile" || guest() && name !== "home" && name !== "about") return ask(name, choice);
+    if (nobody() && name === "profile" || guest() && !["home", "about", "today"].includes(name)) return ask(name, choice);
     show(name);
     if (name === "library" || name === "favourites") window.bhajanLibrary({favorites: name === "favourites", ...choice});
     if (name === "profile" && !$("signedIn").hidden) $("accountOpen").click(); // loads the person's own bhajans
@@ -457,9 +525,9 @@
     document.body.dataset.screen = name;
     document.body.classList.toggle("guest", guest());
     document.body.classList.toggle("nobody", nobody());
-    title.textContent = name === "home" ? `${say("Pranam ji")} ${memory.get() || ""}` : say(name === "about" ? "About this app" : SCREENS[name] || "");
+    title.textContent = name === "home" ? `${say("Pranam ji")} ${memory.get() || ""}` : say({about: "About this app", today: "Puja, jap and festivals"}[name] || SCREENS[name] || "");
     logo.hidden = name !== "home";
-    find.hidden = name === "library" || name === "profile" || name === "about";
+    find.hidden = name === "today" || name === "library" || name === "profile" || name === "about";
     tabs.querySelectorAll("button").forEach(button =>
       button.dataset.tab === name ? button.setAttribute("aria-current", "page") : button.removeAttribute("aria-current"));
     (name === "gate" ? gate : profile).append(message);
@@ -511,10 +579,7 @@
   });
 
   // The internet went or came back: only the locks change; what is being read stays open.
-  const freeNote = make("p", "muted free-note", say("No internet: all bhajans, puja and music in the app are open."));
-  $("folders").prepend(freeNote);
   function netChanged() {
-    freeNote.hidden = !noNet();
     document.body.classList.toggle("guest", guest());
     if (nobody() && noNet() && screen === "gate" && wanted[0] && wanted[0] !== "profile") {
       open(...wanted);
@@ -529,5 +594,6 @@
 
   if (memory.get() !== null) enter(memory.get()); else show("home");
   netChanged();
+  window.bhajansReady.then(showUpdated);
   window.bhajansReady.then(() => window.BhajanApp?.started?.()); // everything above works: keep these pages
 })();

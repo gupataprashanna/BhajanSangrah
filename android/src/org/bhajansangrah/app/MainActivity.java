@@ -66,6 +66,69 @@ public class MainActivity extends Activity {
         if (state == null || web.restoreState(state) == null) {
             web.loadUrl(HOME);
         }
+        if (state == null) {
+            greet();
+        }
+    }
+
+    /** A photo of Shri Raj Shyamaji for a few seconds while the app gets ready. A tap closes it sooner. */
+    private void greet() {
+        final android.widget.LinearLayout screen = new android.widget.LinearLayout(this);
+        screen.setOrientation(android.widget.LinearLayout.VERTICAL);
+        screen.setBackgroundColor(0xFF070E21); // the colour at the top of the photo
+        android.widget.ImageView photo = new android.widget.ImageView(this);
+        photo.setImageResource(R.drawable.welcome);
+        photo.setScaleType(android.widget.ImageView.ScaleType.FIT_END); // the whole photo, never cut
+        photo.setContentDescription("Shri Raj Shyamaji");
+        screen.addView(photo, new android.widget.LinearLayout.LayoutParams(
+                android.view.ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
+        android.widget.LinearLayout words = new android.widget.LinearLayout(this);
+        words.setOrientation(android.widget.LinearLayout.VERTICAL);
+        words.setBackground(new android.graphics.drawable.GradientDrawable(
+                android.graphics.drawable.GradientDrawable.Orientation.TOP_BOTTOM,
+                new int[] {0xFFB40C12, 0xFF5E0710})); // begins with the colour at the bottom of the photo
+        words.addView(line("\uD83D\uDE4F \u092A\u094D\u0930\u0923\u093E\u092E \u091C\u0940 \uD83D\uDE4F", 30, 0xFFFFE9B0, 10)); // Pranam ji
+        words.addView(line("BhajanSangrah \u00B7 \u092D\u091C\u0928 \u0938\u0902\u0917\u094D\u0930\u0939", 17, 0xFFFFFFFF, 22));
+        screen.addView(words);
+        addContentView(screen, new android.view.ViewGroup.LayoutParams(
+                android.view.ViewGroup.LayoutParams.MATCH_PARENT, android.view.ViewGroup.LayoutParams.MATCH_PARENT));
+        final Runnable leave = new Runnable() {
+            @Override
+            public void run() {
+                screen.setClickable(false);
+                screen.animate().alpha(0f).setDuration(400).withEndAction(new Runnable() {
+                    @Override
+                    public void run() {
+                        if (screen.getParent() != null) {
+                            ((android.view.ViewGroup) screen.getParent()).removeView(screen);
+                        }
+                    }
+                });
+            }
+        };
+        screen.postOnAnimation(new Runnable() { // counts from when the photo can be seen
+            @Override
+            public void run() {
+                screen.postDelayed(leave, 3500);
+            }
+        });
+        screen.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                screen.removeCallbacks(leave);
+                leave.run();
+            }
+        });
+    }
+
+    private android.widget.TextView line(String text, int size, int colour, int below) {
+        android.widget.TextView view = new android.widget.TextView(this);
+        view.setText(text);
+        view.setTextSize(size);
+        view.setTextColor(colour);
+        view.setGravity(android.view.Gravity.CENTER);
+        view.setPadding(0, 0, 0, Math.round(below * getResources().getDisplayMetrics().density));
+        return view;
     }
 
     @Override

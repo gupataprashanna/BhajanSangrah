@@ -91,7 +91,7 @@ To host the admin area online as well, run `gunicorn app:app` on a Python host w
 
 The app contains the whole library, so it works without internet. When the phone is online, it also picks up new bhajans from the published site. Songs kept on the site play inside the app; YouTube songs open in the phone's YouTube app.
 
-The app has its own look: a sign-in screen, then Home, Bhajans, Music, Favourites and Profile. `android/www/phone.css` and `android/www/phone.js` make it from the same pages; `android/build.sh` adds them to the app only. The sign-in screen is for order, not secrecy: the same texts are free on the website.
+The app has its own look: a photo of Shri Raj Shyamaji (`android/res/drawable-nodpi/welcome.jpg`) for a few seconds, a sign-in screen, then Home, Bhajans, Music, Favourites and Profile. `android/www/phone.css` and `android/www/phone.js` make it from the same pages; `android/build.sh` adds them to the app only. The sign-in screen is for order, not secrecy: the same texts are free on the website.
 
 To install it, download `BhajanSangrah.apk` from the repository's **Releases** page on an Android 7 or newer phone, open it, and allow installs from your browser when asked.
 

@@ -10,7 +10,7 @@ body > footer, .topbar, .hero, .skip, #favoritesToggle, #firstSwitch, .library-h
 /* Only the chosen screen is shown. */
 main > section { display: none !important; }
 body[data-screen="home"] main > .on-home, body[data-screen="library"] main > #library, body[data-screen="favourites"] main > #library,
-body[data-screen="music"] main > #listen, body[data-screen="profile"] main > #profile, body[data-screen="gate"] main > #gate { display: block !important; animation: arrive .18s ease-out; }
+body[data-screen="music"] main > #listen, body[data-screen="profile"] main > #profile, body[data-screen="about"] main > #aboutApp, body[data-screen="gate"] main > #gate { display: block !important; animation: arrive .18s ease-out; }
 @keyframes arrive { from { opacity: 0; transform: translateY(8px); } }
 @media (prefers-reduced-motion: reduce) { main > section { animation: none !important; } }
 .section { padding: 16px; max-width: 700px; }
@@ -38,13 +38,10 @@ body[data-screen="gate"] :is(.tabs, .app-bar, .mini) { display: none !important;
 .mini strong { flex: 1; font: 18px/1.4 var(--verse); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 /* Without signing in: everyday things are open, the rest has a lock */
-body:not(.guest) .guest-only, body[data-screen]:not(.guest) main > .guest-only, .guest #pujaCard, .guest .mini, .guest .app-bar .icon-btn, .guest #readerFav, .guest #readerMusic, .guest #reader #reportOpen { display: none !important; }
-.app-bar .gold-btn { padding: 8px 16px; min-height: 44px; }
+body:not(.guest) .guest-only, .guest .member-only, body[data-screen]:not(.guest) main > .guest-only, .guest #pujaCard, .guest .mini, .guest .app-bar .icon-btn:not(:last-child), .guest #readerFav, .guest #readerMusic, .guest #reader #reportOpen { display: none !important; }
 .everyday h2 { font-size: 20px; margin: 0 0 6px; color: var(--gold); }
 .everyday a { display: flex; align-items: center; gap: 12px; min-height: 58px; font: 19px/1.4 var(--verse); color: var(--gold-light); border-bottom: 1px solid var(--line); }
 .everyday a::before { content: "ॐ"; flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: rgba(216, 182, 106, .16); color: var(--gold); }
-.invite { background: var(--panel); border: 1px solid var(--gold); border-radius: 16px; padding: 14px 16px; margin-top: 16px; }
-.invite p { margin: 0 0 10px; }
 .guest .tiles button, .guest .tabs button:not(:first-child) { position: relative; }
 .guest .tiles button::after, .guest .tabs button:not(:first-child)::after { content: "🔒"; position: absolute; top: 5px; right: 6px; font-size: 12px; line-height: 1; }
 .guest .tabs button:not(:first-child)::after { right: 14%; }
@@ -108,15 +105,32 @@ body[data-screen="favourites"] #library { min-height: 60vh; }
 #profile .who { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
 #profile .who b { flex: none; width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; background: var(--gold); color: #211707; font-size: 27px; }
 #profile .who strong { font-size: 21px; overflow-wrap: anywhere; }
-#profile .rows { border: 1px solid var(--line); border-radius: 16px; overflow: hidden; margin: 16px 0; background: var(--panel); }
-#profile .rows > * { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 54px; padding: 8px 16px; background: none; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; color: var(--text); font-size: 16px; text-align: left; }
-#profile .rows > :last-child { border-bottom: 0; }
-#profile .rows select { width: auto; margin: 0; }
 #profile #signedIn > h2, #profile #signedIn > p, #profile #signOut { display: none; }
-#profile .about-text { padding: 0; border: 0; }
-#profile .about-text p { font-size: 14px; color: var(--muted); }
 #deleteAccount { display: block; margin: 26px auto 0; border: 0; color: var(--muted); text-decoration: underline; }
-.exit { width: 100%; min-height: 50px; border-radius: 14px; }
+
+/* About */
+#aboutApp .today-card { margin-bottom: 14px; }
+#aboutApp p { color: var(--muted); font-size: 15px; margin: 0 0 10px; overflow-wrap: anywhere; }
+#aboutApp a { text-decoration: underline; }
+#aboutApp .made-by { text-align: center; }
+
+/* Side menu */
+dialog.drawer { margin: 0 0 0 auto; width: min(320px, 86vw); max-width: none; height: 100vh; height: 100dvh; max-height: none; padding: 0 0 20px; border: 0; border-left: 1px solid var(--line); border-radius: 22px 0 0 22px; background: #17120c; }
+dialog.drawer[open] { animation: slide .2s ease-out; }
+@keyframes slide { from { transform: translateX(100%); } }
+@media (prefers-reduced-motion: reduce) { dialog.drawer[open] { animation: none; } }
+.drawer-top { display: flex; align-items: center; gap: 12px; padding: 16px 8px 14px 18px; background: linear-gradient(120deg, rgba(151, 105, 36, .5), transparent); border-bottom: 1px solid var(--line); }
+.drawer-top img { border-radius: 50%; border: 2px solid var(--gold); }
+.drawer-top strong { flex: 1; font-size: 19px; line-height: 1.35; overflow-wrap: anywhere; }
+.drawer h3 { font-size: 13px; font-weight: 600; color: var(--gold); margin: 14px 18px 2px; }
+.row { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 52px; padding: 6px 18px; background: none; border: 0; color: var(--text); font-size: 16px; text-align: left; }
+.row > span:first-child { display: grid; color: var(--gold-light); }
+.row .words { flex: 1; }
+.row select { width: auto; font-size: 15px; }
+.row strong { font-size: 14px; }
+button.row:active { background: rgba(216, 182, 106, .16); }
+.row.main-row { width: calc(100% - 28px); margin: 6px 14px; padding: 6px 14px; border-radius: 14px; background: var(--gold); color: #211707; font-weight: 600; }
+.row.main-row > span:first-child { color: #211707; }
 
 /* Reading */
 .gold-btn, .outline-btn { border-radius: 14px; }

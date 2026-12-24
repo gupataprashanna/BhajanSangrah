@@ -7,7 +7,11 @@
     "Home": ["होम", "गृहपृष्ठ"], "Bhajans": ["भजन", "भजन"], "Music": ["संगीत", "सङ्गीत"], "Favourites": ["पसंदीदा", "मनपर्ने"], "Profile": ["प्रोफ़ाइल", "प्रोफाइल"],
     "Pranam ji": ["प्रणाम जी", "प्रणाम जी"], "Sign in to open all bhajans, puja and music. It is free.": ["सभी भजन, पूजा और संगीत खोलने के लिए लॉग इन करें। यह निःशुल्क है।", "सबै भजन, पूजा र सङ्गीत खोल्न लग इन गर्नुहोस्। यो निःशुल्क छ।"],
     "Everyday prayers": ["रोज़ की प्रार्थनाएँ", "दैनिक प्रार्थना"], "Later": ["बाद में", "पछि"],
-    "Sign in": ["लॉग इन", "लग इन"], "All bhajans, puja, music and favourites open after signing in. It is free.": ["सभी भजन, पूजा, संगीत और पसंदीदा लॉग इन के बाद खुलेंगे। यह निःशुल्क है।", "सबै भजन, पूजा, सङ्गीत र मनपर्ने लग इन गरेपछि खुल्छन्। यो निःशुल्क छ।"],
+    "Menu": ["मेनू", "मेनु"], "Close": ["बंद करें", "बन्द गर्नुहोस्"], "Create account": ["खाता बनाएँ", "खाता खोल्नुहोस्"], "Sign in": ["लॉग इन", "लग इन"], "My account": ["मेरा खाता", "मेरो खाता"],
+    "Account": ["खाता", "खाता"], "Settings": ["सेटिंग", "सेटिङ"], "Information": ["जानकारी", "जानकारी"], "Sources": ["स्रोत", "स्रोत"],
+    "Everyday prayers, the bhajan of the day and the festivals are open to everyone. All bhajans, puja, music and favourites open after signing in. It is free, and you can add your own bhajans.":
+      ["रोज़ की प्रार्थनाएँ, आज का भजन और पर्व सबके लिए खुले हैं। सभी भजन, पूजा, संगीत और पसंदीदा लॉग इन के बाद खुलते हैं। यह निःशुल्क है, और आप अपने भजन भी जोड़ सकते हैं।",
+        "दैनिक प्रार्थना, आजको भजन र पर्व सबैका लागि खुला छन्। सबै भजन, पूजा, सङ्गीत र मनपर्ने लग इन गरेपछि खुल्छन्। यो निःशुल्क छ, र तपाईं आफ्नो भजन पनि थप्न सक्नुहुन्छ।"],
     "Connecting…": ["जुड़ रहा है…", "जोडिँदैछ…"], "Internet is needed to sign in the first time.": ["पहली बार लॉग इन के लिए इंटरनेट चाहिए।", "पहिलो पटक लग इन गर्न इन्टरनेट चाहिन्छ।"],
     "Try again": ["फिर कोशिश करें", "फेरि प्रयास गर्नुहोस्"], "Search": ["खोजें", "खोज्नुहोस्"], "Back": ["वापस", "फर्कनुहोस्"], "Share": ["भेजें", "पठाउनुहोस्"],
     "Pranami": ["प्रणामी", "प्रणामी"], "Aarti": ["आरती", "आरती"], "Chalisa": ["चालीसा", "चालीसा"], "Mantra": ["मंत्र", "मन्त्र"], "Hindi Krishna": ["हिन्दी कृष्ण", "हिन्दी कृष्ण"], "Bhojpuri": ["भोजपुरी", "भोजपुरी"],
@@ -39,6 +43,10 @@
     search: '<circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/>',
     back: '<path d="M15 5l-7 7 7 7"/>',
     share: '<circle cx="6" cy="12" r="2.500"/><circle cx="18" cy="5" r="2.500"/><circle cx="18" cy="19" r="2.500"/><path d="M8 11l8-5M8 13l8 5"/>',
+    menu: '<circle cx="12" cy="5" r="1.300"/><circle cx="12" cy="12" r="1.300"/><circle cx="12" cy="19" r="1.300"/>', close: '<path d="M6 6l12 12M18 6L6 18"/>',
+    add: '<path d="M12 5v14M5 12h14"/>', enter: '<path d="M11 4h8v16h-8M4 12h10M10 8l4 4-4 4"/>', leave: '<path d="M13 4H5v16h8M10 12h10M16 8l4 4-4 4"/>',
+    language: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>', first: '<path d="M7 4v16M3 8l4-4 4 4M14 7h7M14 12h5M14 17h3"/>',
+    about: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v.500"/>', privacy: '<path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/>',
     pause: '<path d="M8 5v14M16 5v14"/>', play: '<path d="M7 4l13 8-13 8z"/>'
   };
   const MEMBER = "bhajansangrah_member"; // the name of the person signed in, so the app also opens without internet
@@ -58,9 +66,10 @@
   find.append(icon(DRAW.search));
   find.setAttribute("aria-label", say("Search"));
   find.addEventListener("click", () => { open("library"); $("searchInput").focus(); });
-  const signIn = make("button", "gold-btn guest-only", say("Sign in"));
-  signIn.addEventListener("click", () => ask());
-  bar.append(logo, title, find, signIn);
+  const dots = make("button", "icon-btn");
+  dots.append(icon(DRAW.menu));
+  dots.setAttribute("aria-label", say("Menu"));
+  bar.append(logo, title, find, dots);
   document.body.prepend(bar);
 
   const tabs = make("nav", "tabs");
@@ -94,11 +103,7 @@
   const EVERYDAY = ["mangal-aarti-sukh-ko-nidhan", "hare-krishna-mahamantra", "gayatri-mantra", "vakratunda-mahakaya", "om-jai-jagdish-hare", "hanuman-chalisa"];
   const everyday = make("section", "section on-home guest-only everyday");
   const prayers = make("div");
-  const invite = make("div", "invite");
-  const inviteButton = make("button", "gold-btn", say("Sign in"));
-  inviteButton.addEventListener("click", () => ask());
-  invite.append(make("p", "", `🔒 ${say("All bhajans, puja, music and favourites open after signing in. It is free.")}`), inviteButton);
-  everyday.append(make("h2", "", say("Everyday prayers")), prayers, invite);
+  everyday.append(make("h2", "", say("Everyday prayers")), prayers);
   tiles.before(everyday);
   window.bhajansReady.then(() => {
     prayers.replaceChildren(...EVERYDAY.map(slug => bhajans.find(item => item.slug === slug)).filter(Boolean).map(item => {
@@ -132,8 +137,50 @@
   const whoName = make("strong");
   who.append(letter, whoName);
   const offline = make("p", "muted", say("Connect to the internet to change your account."));
-  const rows = make("div", "rows");
-  const languageRow = make("label", "", say("Language"));
+  profile.append(who, offline, $("signedIn"), $("deleteAccount")); // deleting stays far from the other buttons
+
+  // ---------- About ----------
+  const about = make("section", "section");
+  about.id = "aboutApp";
+  const [created, purpose, , mistakes, ...sources] = document.querySelectorAll("#about > p"); // the third is about the website
+  const card = (heading, ...parts) => {
+    const box = make("article", "today-card");
+    box.append(make("h2", "", say(heading)), ...parts);
+    about.append(box);
+  };
+  card("About this app", purpose, mistakes);
+  card("Account", make("p", "", say("Everyday prayers, the bhajan of the day and the festivals are open to everyone. All bhajans, puja, music and favourites open after signing in. It is free, and you can add your own bhajans.")));
+  card("Sources", ...sources);
+  created.classList.add("made-by");
+  about.append(created, make("p", "made-by", "© BhajanSangrah · Prashanna Gupta"));
+
+  // ---------- Side menu behind the three dots ----------
+  const menu = make("dialog", "drawer");
+  menu.setAttribute("aria-label", say("Menu"));
+  const menuTop = make("div", "drawer-top");
+  const menuPhoto = make("img");
+  Object.assign(menuPhoto, {src: "static/img/logo-small.jpg", alt: "", width: 54, height: 54});
+  const menuName = make("strong");
+  const shut = make("button", "icon-btn");
+  shut.append(icon(DRAW.close));
+  shut.setAttribute("aria-label", say("Close"));
+  shut.addEventListener("click", () => menu.close());
+  menuTop.append(menuPhoto, menuName, shut);
+  menu.append(menuTop);
+  const group = heading => menu.append(make("h3", "", say(heading)));
+  const row = (drawing, text, action, className = "") => {
+    const button = make("button", `row ${className}`);
+    button.append(icon(DRAW[drawing]), make("span", "words", say(text)));
+    button.addEventListener("click", () => { menu.close(); action(); });
+    menu.append(button);
+    return button;
+  };
+  group("Account");
+  row("add", "Create account", () => { $("signUpTop").click(); ask(); }, "guest-only main-row");
+  row("enter", "Sign in", () => { $("accountOpen").click(); ask(); }, "guest-only");
+  row("profile", "My account", () => open("profile"), "member-only");
+  row("add", "Add bhajan", () => known ? $("submitOpen").click() : open("profile"), "member-only");
+  group("Settings");
   const language = $("languageSelect");
   gateLanguage.setAttribute("aria-label", say("Language"));
   gateLanguage.append(...[...language.options].map(option => option.cloneNode(true)));
@@ -143,26 +190,27 @@
     language.value = gateLanguage.value;
     language.dispatchEvent(new Event("change"));
   });
-  languageRow.append(language);
-  const firstRow = make("button");
-  const showFirst = () => {
-    const others = document.querySelector("#firstSwitch").dataset.shown === "others";
-    firstRow.replaceChildren(say("Shown first"), make("strong", "gold", say(others ? "All Hindu deities" : "Pranami")));
-  };
-  firstRow.addEventListener("click", () => { $("firstSwitch").click(); showFirst(); });
-  const privacy = make("a", "", say("Privacy"));
-  privacy.href = "privacy.html";
-  privacy.append(make("span", "muted", "›"));
-  rows.append(languageRow, firstRow, privacy);
-  const about = make("details", "more");
-  about.append(make("summary", "", say("About this app")));
-  const aboutText = make("div", "about-text");
-  aboutText.append(...document.querySelectorAll("#about > p"), document.querySelector("footer .creator"), make("p", "", "© BhajanSangrah · Prashanna Gupta"));
-  about.append(aboutText);
-  const exit = make("button", "outline-btn exit", say("Log out"));
-  exit.addEventListener("click", () => $("signOut").click());
-  profile.append(who, offline, $("signedIn"), rows, about, exit, $("deleteAccount")); // deleting stays far from the other buttons
-  main.append(gate, profile);
+  const languageRow = make("label", "row");
+  languageRow.append(icon(DRAW.language), make("span", "words", say("Language")), language);
+  menu.append(languageRow);
+  const firstValue = make("strong", "gold");
+  const showFirst = () => { firstValue.textContent = say($("firstSwitch").dataset.shown === "others" ? "All Hindu deities" : "Pranami"); };
+  const firstRow = make("button", "row");
+  firstRow.append(icon(DRAW.first), make("span", "words", say("Shown first")), firstValue);
+  firstRow.addEventListener("click", () => { $("firstSwitch").click(); showFirst(); }); // the menu stays, so the change is seen
+  menu.append(firstRow);
+  group("Information");
+  row("about", "About this app", () => open("about"));
+  row("privacy", "Privacy", () => { location.href = "privacy.html"; });
+  row("leave", "Log out", () => $("signOut").click(), "member-only");
+  menu.addEventListener("click", event => { if (event.target === menu) menu.close(); }); // a tap beside the menu
+  document.body.append(menu);
+  dots.addEventListener("click", () => {
+    showFirst();
+    menuName.textContent = memory.get() || say("Pranam ji");
+    menu.showModal();
+  });
+  main.append(gate, profile, about);
   const message = $("accountMessage");
   // The website opens a window for the account; here it is a screen.
   const account = $("accountDialog");
@@ -207,21 +255,18 @@
     show("gate");
   }
   function open(name, choice) {
-    if (guest() && name !== "home") return ask(name, choice);
+    if (guest() && name !== "home" && name !== "about") return ask(name, choice);
     show(name);
     if (name === "library" || name === "favourites") window.bhajanLibrary({favorites: name === "favourites", ...choice});
-    if (name === "profile") {
-      showFirst();
-      if (!$("signedIn").hidden) $("accountOpen").click(); // loads the person's own bhajans
-    }
+    if (name === "profile" && !$("signedIn").hidden) $("accountOpen").click(); // loads the person's own bhajans
   }
   function show(name) {
     screen = name;
     document.body.dataset.screen = name;
     document.body.classList.toggle("guest", guest());
-    title.textContent = name === "home" ? `${say("Pranam ji")} ${memory.get() || ""}` : say(SCREENS[name] || "");
+    title.textContent = name === "home" ? `${say("Pranam ji")} ${memory.get() || ""}` : say(name === "about" ? "About this app" : SCREENS[name] || "");
     logo.hidden = name !== "home";
-    find.hidden = name === "library" || name === "profile";
+    find.hidden = name === "library" || name === "profile" || name === "about";
     tabs.querySelectorAll("button").forEach(button =>
       button.dataset.tab === name ? button.setAttribute("aria-current", "page") : button.removeAttribute("aria-current"));
     (name === "gate" ? gate : profile).append(message);

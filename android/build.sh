@@ -16,6 +16,17 @@ WORK=$(mktemp -d); trap 'rm -rf "$WORK"' EXIT
 mkdir -p "$WORK/res/values" "$WORK/assets/www" "$WORK/classes"
 cp -r ../docs/. "$WORK/assets/www/"
 rm -f "$WORK/assets/www/sw.js" "$WORK/assets/www/.nojekyll" "$WORK/assets/www/"*.apk
+# The app has its own look: screens with buttons at the bottom, after signing in.
+cp www/phone.css "$WORK/assets/www/static/css/"; cp www/phone.js "$WORK/assets/www/static/js/"
+python3 - "$WORK/assets/www/index.html" <<'PY'
+import sys
+page = open(sys.argv[1], encoding="utf-8").read()
+for after, extra in (('<link rel="stylesheet" href="static/css/style.css">', '<link rel="stylesheet" href="static/css/phone.css">'),
+                     ('<script src="static/js/listen.js"></script>', '<script src="static/js/phone.js"></script>')):
+    assert page.count(after) == 1, after
+    page = page.replace(after, after + extra)
+open(sys.argv[1], "w", encoding="utf-8").write(page)
+PY
 cp -r res/. "$WORK/res/"
 cat > "$WORK/res/values/build.xml" <<XML
 <resources><string name="site_url">$SITE</string><string name="build">$CODE</string></resources>

@@ -169,6 +169,7 @@ function setFirst(value) {
   }
 }
 function showFirst() {
+  $("firstSwitch").dataset.shown = first;
   $("firstSwitch").textContent = t(first === "pranami" ? "Show all Hindu deities first" : "Show Pranami first");
 }
 $("firstSwitch").addEventListener("click", () => setFirst(first === "pranami" ? "others" : "pranami"));
@@ -355,14 +356,19 @@ function setShowFavorites(value) {
   render();
 }
 $("favoritesToggle").addEventListener("click", () => setShowFavorites(!showFavorites));
-$("clearFilters").addEventListener("click", () => {
+// Shows the whole library, or only what is asked for. The Android app opens its screens with this.
+window.bhajanLibrary = (choice = {}) => {
   searchInput.value = "";
+  collection = choice.collection || "";
+  section = choice.section || "";
   Object.values(filters).forEach(select => { select.value = ""; });
-  collection = "";
-  section = "";
   fillFilters();
-  setShowFavorites(false);
-  searchInput.focus();
+  for (const [field, select] of Object.entries(filters)) select.value = choice[field] || "";
+  setShowFavorites(Boolean(choice.favorites));
+};
+$("clearFilters").addEventListener("click", () => {
+  window.bhajanLibrary();
+  if (!phoneApp) searchInput.focus(); // on phones this would open the keyboard
 });
 
 // ---------- Reader: the address (#bhajan/name) decides what is open ----------
@@ -610,9 +616,11 @@ function welcome() {
 }
 $("welcome").addEventListener("click", event => { if (event.target === $("welcome")) $("welcome").close(); });
 
+window.bhajanWelcome = welcome; // the Android app greets after signing in
+
 window.bhajansReady = (async () => {
   const sharedLink = location.hash.startsWith("#bhajan/");
-  if (!sharedLink) welcome();
+  if (!sharedLink && !phoneApp) welcome();
   if (adminDialog) await checkAdmin();
   await loadBhajans();
   syncReader();

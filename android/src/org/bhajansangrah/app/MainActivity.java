@@ -81,7 +81,13 @@ public class MainActivity extends Activity {
                 new android.webkit.ValueCallback<String>() {
                     @Override
                     public void onReceiveValue(String handled) {
-                        if (!"true".equals(handled)) {
+                        if ("true".equals(handled)) {
+                            return;
+                        }
+                        String page = web.getUrl();
+                        if (page != null && !"/".equals(Uri.parse(page).getPath()) && web.canGoBack()) {
+                            web.goBack(); // from the privacy page to the app
+                        } else {
                             finish();
                         }
                     }

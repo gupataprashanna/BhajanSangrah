@@ -39,7 +39,10 @@ const MESSAGES = {
 };
 
 if (firebaseConfig.apiKey) {
-  start().catch(error => console.error("Accounts could not be loaded", error));
+  start().catch(error => {
+    console.error("Accounts could not be loaded", error);
+    document.dispatchEvent(new Event("accountfailed"));
+  });
 }
 
 async function start() {
@@ -236,9 +239,13 @@ async function start() {
     const worksHere = !window.BhajanApp || part.dataset.provider === "email";
     part.hidden = !worksHere || !providers.includes(part.dataset.provider);
   });
+  // The Android app shows its screens only to people who are signed in.
+  const tellApp = name => document.dispatchEvent(new CustomEvent("accountchanged", {detail: {name}}));
+  let newName = ""; // the name typed for a new account, shown until the account has it
   const showName = user => {
-    $("accountName").textContent = user.displayName || user.email?.replace(USERNAME_DOMAIN, "")
+    $("accountName").textContent = user.displayName || newName || user.email?.replace(USERNAME_DOMAIN, "")
       || user.phoneNumber || "";
+    tellApp($("accountName").textContent);
   };
   A.onAuthStateChanged(auth, user => {
     $("signUpTop").hidden = Boolean(user);
@@ -251,6 +258,7 @@ async function start() {
     $("signedIn").hidden = !user;
     if (!user) {
       $("submitDialog").close();
+      tellApp(null);
       return;
     }
     showName(user);
@@ -317,6 +325,7 @@ async function start() {
   async function createAccount(password) {
     const name = typedName();
     const canReset = isEmail();
+    newName = canReset ? "" : name;
     const {user} = await A.createUserWithEmailAndPassword(auth, await address(), password);
     emailForm.reset();
     if (canReset) {
@@ -325,6 +334,7 @@ async function start() {
     }
     say("Account created. Please write down your name and password. To be able to reset it, add your email in My account.");
     await A.updateProfile(user, {displayName: name});
+    newName = "";
     showName(user);
   }
   emailForm.addEventListener("submit", event => {

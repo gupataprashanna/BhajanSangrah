@@ -23,7 +23,8 @@ ALBUMS = ["Krishna songs without YouTube", "Quiet music", "Pranami and Nepali bh
 
 CATEGORIES = ["Bhajan", "Aarti", "Chalisa", "Mantra", "Stotra", "Kirtan"]
 LANGUAGES = ["Nepali", "Hindi", "Sanskrit", "Gujarati", "Awadhi", "Braj", "Bhojpuri", "Other"]
-COLLECTIONS = ["Pranami", "Bani", "Hindi Krishna bhajans", "Bhojpuri", "Morning aarti", "Afternoon aarti", "Evening aarti", "Night aarti", "Morning prayer",
+COLLECTIONS = ["Pranami", "Bani", "Prabhati", "Parikrama", "Swaroop", "Bhog", "Gauri", "Pranami aarti", "Paudhavani",
+               "Badhai", "Nitya Path", "Hindi Krishna bhajans", "Bhojpuri", "Morning aarti", "Afternoon aarti", "Evening aarti", "Night aarti", "Morning prayer",
                "Janmashtami", "Shivaratri", "Navaratri",
                "Dashain", "Tihar", "Teej", "Ganesh Chaturthi"]
 # Field name -> maximum length

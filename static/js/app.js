@@ -23,22 +23,51 @@ const PUJA = ["jagiye-shri-prannath-prabhati", "puran-brahm-brahm-se-nyare", "ma
   "karagre-vasate-lakshmi", "gayatri-mantra", "shantakaram-bhujagashayanam", "tvameva-mata", "asato-ma-sadgamaya",
   "shubham-karoti-kalyanam-lighting-the-lamp", "om-jai-jagdish-hare", "aarti-kije-hanuman-lala-ki", "karpura-gauram"];
 const PRANAMI_DEITIES = ["Shri Raj Shyamaji", "Mahamati Prannath", "Shri Devchandraji"];
-const isPranami = item => ["Pranami", "Bani"].includes(item.collection) || PRANAMI_DEITIES.includes(item.deity);
+const PRANAMI_GROUPS = ["Pranami", "Bani", "Prabhati", "Parikrama", "Swaroop", "Bhog", "Gauri", "Pranami aarti", "Paudhavani", "Badhai", "Nitya Path"];
+const isPranami = item => PRANAMI_GROUPS.includes(item.collection) || PRANAMI_DEITIES.includes(item.deity);
 // Pranami deities come first in every list.
 const rank = name => PRANAMI_DEITIES.includes(name) ? PRANAMI_DEITIES.indexOf(name) : 99;
 const KINDS = ["Aarti", "Chalisa", "Mantra", "Stotra", "Bhajan", "Kirtan"];
 const FEW = 6; // bhajans of each kind on the first page
 const kind = item => KINDS.indexOf(item.category);
-// The folders on the first page. The verses in "bani" are Pranami too, so they are in both of those.
+// The folders on the first page. The verses in "bani" are Pranami too, so they are in both.
 const FOLDERS = {
-  krishna: item => !isPranami(item) && item.deity === "Krishna",
-  devi: item => !isPranami(item) && item.deity !== "Krishna",
   pranami: isPranami,
-  bani: item => item.collection === "Bani"
+  bani: item => item.collection === "Bani",
+  others: item => !isPranami(item)
 };
-const FOLDER_NAMES = {krishna: "Krishna bhajans", devi: "Gods and goddesses", pranami: "Pranami bhajans", bani: "Bani"};
+const FOLDER_NAMES = {pranami: "Pranami", bani: "Bani", others: "Gods, mantra and chalisa"};
+// The small groups inside a folder: sign, name, and which bhajans belong there.
+const group = (name, ...slugs) => item => item.collection === name || slugs.includes(item.slug);
+const PARTS = {
+  pranami: [
+    ["🌅", "Prabhati", group("Prabhati", "jagiye-shri-prannath-prabhati", "puran-brahm-brahm-se-nyare")],
+    ["🛕", "Parikrama", group("Parikrama")],
+    ["🪔", "Aarti", item => item.category === "Aarti" || item.collection === "Pranami aarti" || item.slug === "sandhya-sumiran"],
+    ["👑", "Swaroop", group("Swaroop")],
+    ["🍚", "Bhog", group("Bhog", "dopahar-ko-rajbhog", "pan-bida")],
+    ["🐄", "Gauri", group("Gauri")],
+    ["🌙", "Paudhavani", group("Paudhavani", "sada-anand-mangal-mein-rahiye")],
+    ["🎉", "Badhai", group("Badhai", "aaj-vadhai-vraj-ghar-ghar")],
+    ["📖", "Nitya Path", group("Nitya Path")],
+    ["📜", "Bani", group("Bani")],
+    ["🎶", "Bhajan", item => item.collection === "Pranami"]
+  ],
+  others: [
+    ["🦚", "Krishna", item => item.deity === "Krishna"],
+    ["🌺", "Gods and goddesses", item => item.deity !== "Krishna"],
+    ["🪔", "Aarti", item => item.category === "Aarti"],
+    ["📿", "Mantra", item => item.category === "Mantra"],
+    ["ॐ", "Chalisa", item => item.category === "Chalisa"],
+    ["🙏", "Stotra", item => item.category === "Stotra"],
+    ["🏔️", "Nepali", item => item.language === "Nepali"],
+    ["🎶", "Bhojpuri", item => item.language === "Bhojpuri" || item.collection === "Bhojpuri"]
+  ]
+};
+let part = ""; // a name in PARTS of the open folder, or ""
+const inPart = (item, name) => PARTS[section].find(entry => entry[1] === name)[2](item);
 let section = ""; // a name in FOLDERS, or "" for everything
-const inSection = item => !section || FOLDERS[section](item);
+const inSection = item => (!section || FOLDERS[section](item)) && (!part || inPart(item, part));
 // What this visitor wants to see first: "pranami" (the usual) or "others" (all Hindu deities).
 let first = load("bhajansangrah_first", "") === "others" ? "others" : "pranami";
 let collection = ""; // chosen time of day or festival
@@ -131,13 +160,15 @@ $("pujaNext").addEventListener("click", () => {
 
 // ---------- Bhajan of the day and coming festivals ----------
 const dayNumber = date => Math.floor(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 864e5);
+// The start of a text; some are whole books.
+const firstLines = item => item.lyrics.slice(0, 400).replace(/\n+/g, "\n");
 function showDaily() {
-  const choices = bhajans.filter(item => isPranami(item) === (first === "pranami") && !item.community);
+  const choices = bhajans.filter(item => isPranami(item) === (first === "pranami") && !item.community && item.lyrics.length < 4000);
   $("dailyCard").hidden = !choices.length;
   if (!choices.length) return;
   const item = choices[dayNumber(new Date()) % choices.length]; // the same one for everybody, all day
   $("dailyTitle").textContent = item.title;
-  $("dailyPreview").textContent = item.lyrics.replace(/\n+/g, "\n");
+  $("dailyPreview").textContent = firstLines(item);
   $("dailyOpen").href = `#bhajan/${encodeURIComponent(item.slug)}`;
 }
 const NEPALI_MONTHS = ["जनवरी", "फेब्रुअरी", "मार्च", "अप्रिल", "मे", "जुन", "जुलाई", "अगस्ट", "सेप्टेम्बर", "अक्टोबर", "नोभेम्बर", "डिसेम्बर"];
@@ -197,8 +228,9 @@ function fillFilters() {
     values.forEach(value => select.add(new Option(t(value), value)));
     select.value = values.includes(chosen) ? chosen : "";
   }
+  showParts();
   const festivals = new Set(bhajans.filter(inSection).map(item => item.collection)
-    .filter(name => name && !["Pranami", "Bani"].includes(name) && !DAILY.includes(name)));
+    .filter(name => name && !PRANAMI_GROUPS.includes(name) && !DAILY.includes(name)));
   const names = [...DAILY, ...[...festivals].sort()];
   if (!names.includes(collection)) collection = "";
   document.querySelectorAll("[data-section]").forEach(tab =>
@@ -222,8 +254,30 @@ function fillFilters() {
   $("collections").replaceChildren(...names.map(name =>
     chip(name, name === collection, value => { collection = value; }, "collection")));
 }
+function showParts() {
+  const all = section ? bhajans.filter(FOLDERS[section]) : [];
+  $("parts").replaceChildren(...(PARTS[section] || []).map(([sign, name, belongs]) => {
+    const amount = all.filter(belongs).length;
+    const node = el("button", "part");
+    node.type = "button";
+    node.hidden = !amount;
+    node.setAttribute("aria-pressed", name === part);
+    const mark = el("b", "", sign);
+    mark.setAttribute("aria-hidden", "true");
+    node.append(mark, el("span", "", t(name)), el("small", "", String(amount)));
+    node.addEventListener("click", () => { // pressing a chosen one again shows the whole folder
+      part = part === name ? "" : name;
+      collection = "";
+      fillFilters();
+      render();
+      $("parts").querySelector(`[aria-pressed="true"]`)?.focus({preventScroll: true});
+    });
+    return node;
+  }));
+}
 function setSection(name) {
   section = name;
+  part = "";
   fillFilters();
   render();
 }
@@ -273,7 +327,7 @@ function render() {
     return;
   }
   // One group for each folder; the headings appear only when more than one is listed.
-  const groups = (first === "pranami" ? ["pranami", "krishna", "devi"] : ["krishna", "devi", "pranami"])
+  const groups = (first === "pranami" ? ["pranami", "others"] : ["others", "pranami"])
     .map(name => [name, items.filter(FOLDERS[name])]).filter(([, list]) => list.length);
   const heading = text => el("h3", "group-title", t(text));
   // The first page stays short: a few of each kind, then a button for the rest.
@@ -295,12 +349,11 @@ function render() {
     groups.length > 1 ? [heading(FOLDER_NAMES[name]), ...few(list, name)] : few(list, name)));
 }
 
-// Rajshyamaji for Pranami bhajans, Krishna for Krishna bhajans, a lamp for all other deities.
+// One of the four photos of Rajshyamaji for Pranami bhajans, always the same one for a bhajan; Krishna for the others.
 function cardPicture(item) {
-  const name = isPranami(item) ? "logo" : item.deity === "Krishna" ? "krishna" : "";
-  const picture = el(name ? "img" : "b", "card-picture", name ? "" : "🪔");
-  if (name) Object.assign(picture, {src: `static/img/${name}-small.jpg`, alt: "", width: 44, height: 44, loading: "lazy"});
-  else picture.setAttribute("aria-hidden", "true");
+  const photo = isPranami(item) ? `shyama-${[...item.slug].reduce((sum, letter) => sum + letter.charCodeAt(0), 0) % 4 + 1}` : "krishna-small";
+  const picture = el("img", "card-picture");
+  Object.assign(picture, {src: `static/img/${photo}.jpg`, alt: "", width: 44, height: 44, loading: "lazy"});
   return picture;
 }
 
@@ -311,7 +364,7 @@ function card(item) {
   const link = el("a", "", item.title);
   link.href = `#bhajan/${encodeURIComponent(item.slug)}`;
   heading.append(link);
-  box.append(heading, el("p", "title-en", item.title_en), el("p", "preview", item.lyrics.replace(/\n+/g, "\n")),
+  box.append(heading, el("p", "title-en", item.title_en), el("p", "preview", firstLines(item)),
     el("p", "muted", metaText(item)));
   const actions = el("div", "card-actions");
   const button = (text, action) => {
@@ -390,6 +443,7 @@ window.bhajanLibrary = (choice = {}) => {
   searchInput.value = "";
   collection = choice.collection || "";
   section = choice.section || "";
+  part = choice.part || "";
   Object.values(filters).forEach(select => { select.value = ""; });
   fillFilters();
   for (const [field, select] of Object.entries(filters)) select.value = choice[field] || "";

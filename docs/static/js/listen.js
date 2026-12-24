@@ -40,12 +40,16 @@
     player.pause();
     message.textContent = "";
     if (open) return;
-    if (inApp) {
-      location.href = watch(button.dataset.video);
+    if (!navigator.onLine) {
+      const note = el("p", "form-message no-net", t("This one needs internet. The music without the word YouTube plays without it."));
+      note.setAttribute("role", "status");
+      button.parentNode.querySelector(".no-net")?.remove();
+      button.after(note);
+      setTimeout(() => note.remove(), 8000);
       return;
     }
-    if (!navigator.onLine) {
-      message.textContent = t("The music could not be played. Please check the internet.");
+    if (inApp) {
+      location.href = watch(button.dataset.video);
       return;
     }
     const frame = document.createElement("iframe");

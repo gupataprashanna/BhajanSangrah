@@ -62,7 +62,7 @@ The `instance/` folder holds the database and the password. Git ignores it. Back
 
 ## Folders
 
-The first page and the library sort bhajans into folders (`FOLDERS` in `static/js/app.js`). To put a text into **वाणी (Bani)**, choose the collection **Bani** when you add or edit it in the admin page, then build and publish.
+The first page has three folders (`FOLDERS` in `static/js/app.js`): Pranami, वाणी (Bani), and all other deities with mantras and chalisas. Inside a folder are small groups (`PARTS`). A text goes into a Pranami group by its collection: Prabhati, Parikrama, Swaroop, Bhog, Gauri, Pranami aarti, Paudhavani, Badhai or Nitya Path. To put a text into **वाणी (Bani)**, choose the collection **Bani** when you add or edit it in the admin page, then build and publish.
 
 ## Visitor accounts
 

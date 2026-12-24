@@ -1,9 +1,9 @@
 {
- "version": 16,
+ "version": 17,
  "native": 16,
  "news": {
-  "en": "New folders with pictures: Krishna, Gods and goddesses, Pranami and Bani. From now on the app updates by itself when you press Update.",
-  "hi": "चित्र वाले नए फ़ोल्डर: कृष्ण, देवी-देवता, प्रणामी और वाणी। अब “अपडेट करें” दबाने से ऐप अपने आप अपडेट होगा।",
-  "ne": "चित्रसहितका नयाँ फोल्डर: कृष्ण, देवी-देवता, प्रणामी र वाणी। अब “अपडेट गर्नुहोस्” थिचेपछि एप आफैं अपडेट हुन्छ।"
+  "en": "96 new Pranami bhajans from the Sewa Pooja and Nitya Path books. Three folders on the first page. The app now opens everything without internet.",
+  "hi": "सेवा पूजा और नित्य पाठ पुस्तक से 96 नए प्रणामी भजन। पहले पेज पर तीन फ़ोल्डर। अब बिना इंटरनेट भी सब कुछ खुलता है।",
+  "ne": "सेवा पूजा र नित्य पाठ पुस्तकबाट 96 नयाँ प्रणामी भजन। पहिलो पेजमा तीन फोल्डर। अब इन्टरनेट बिना पनि सबै खुल्छ।"
  }
 }

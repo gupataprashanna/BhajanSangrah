@@ -70,8 +70,8 @@
     "Show all Hindu deities first": ["सभी देवी-देवता पहले दिखाएँ", "सबै देवीदेवता पहिले देखाउनुहोस्"], "Show Pranami first": ["प्रणामी पहले दिखाएँ", "प्रणामी पहिले देखाउनुहोस्"],
     "Aarti and prayer by time and festival": ["समय और पर्व के अनुसार आरती-प्रार्थना", "समय र पर्वअनुसार आरती–प्रार्थना"],
     "🌅 Morning": ["🌅 सुबह", "🌅 बिहान"], "☀️ Afternoon": ["☀️ दोपहर", "☀️ दिउँसो"], "🪔 Evening": ["🪔 शाम", "🪔 साँझ"], "🌙 Night": ["🌙 रात", "🌙 राति"],
-    "The daily Pranami aartis and the Pranami festival days follow the Sewa Pooja book of the Shri Krishna Pranami Dharma Sabha, Mangaldham, Kalimpong (2012).":
-      ["प्रणामी नित्य आरती और पर्व की तिथियाँ श्री कृष्ण प्रणामी धर्म सभा, मंगलधाम, कालिम्पोंग की सेवा पूजा पुस्तक (2012) के अनुसार हैं।", "प्रणामी नित्य आरती र पर्वका तिथिहरू श्री कृष्ण प्रणामी धर्म सभा, मङ्गलधाम, कालिम्पोङको सेवा पूजा पुस्तक (२०१२) अनुसार छन्।"],
+    "The Pranami prayers and festival days follow the Sewa Pooja and Nitya Path books of the Shri Krishna Pranami Dharma Sabha, Mangaldham, Kalimpong (2012).":
+      ["प्रणामी प्रार्थनाएँ और पर्व की तिथियाँ श्री कृष्ण प्रणामी धर्म सभा, मंगलधाम, कालिम्पोंग की सेवा पूजा और नित्य पाठ पुस्तकों (2012) के अनुसार हैं।", "प्रणामी प्रार्थना र पर्वका तिथिहरू श्री कृष्ण प्रणामी धर्म सभा, मङ्गलधाम, कालिम्पोङका सेवा पूजा र नित्य पाठ पुस्तक (२०१२) अनुसार छन्।"],
     // Today
     "Maghe Sankranti": ["मकर संक्रांति", "माघे सङ्क्रान्ति"], "Nepali New Year": ["नेपाली नव वर्ष", "नेपाली नयाँ वर्ष"], "Hanuman Jayanti": ["हनुमान जयन्ती", "हनुमान जयन्ती"],
     "Akshaya Tritiya": ["अक्षय तृतीया", "अक्षय तृतीया"], "Buddha Jayanti": ["बुद्ध जयन्ती", "बुद्ध जयन्ती"], "Nag Panchami": ["नाग पंचमी", "नाग पञ्चमी"], "Radha Ashtami": ["राधा अष्टमी", "राधा अष्टमी"],
@@ -112,7 +112,13 @@
     "Continue with Google": ["Google से जारी रखें", "Google बाट जारी राख्नुहोस्"],
     "Choose your Gmail in the browser. Then you come back here by yourself.":
       ["ब्राउज़र में अपना Gmail चुनें। फिर आप अपने आप यहाँ वापस आ जाएँगे।", "ब्राउजरमा आफ्नो Gmail छान्नुहोस्। त्यसपछि आफैं यहाँ फर्किनुहुनेछ।"],
-    "Bhajan folders": ["भजन के फ़ोल्डर", "भजनका फोल्डर"], "Krishna bhajans": ["कृष्ण भजन", "कृष्ण भजन"], "Gods and goddesses": ["देवी-देवता", "देवी-देवता"], "Bani": ["वाणी", "वाणी"],
+    "Bhajan folders": ["भजन के फ़ोल्डर", "भजनका फोल्डर"], "Groups": ["समूह", "समूह"], "Others": ["अन्य", "अन्य"],
+    "Gods, mantra and chalisa": ["देवी-देवता, मंत्र, चालीसा", "देवी-देवता, मन्त्र, चालीसा"],
+    "Prabhati": ["प्रभाती", "प्रभाती"], "Parikrama": ["परिक्रमा", "परिक्रमा"], "Swaroop": ["स्वरूप", "स्वरूप"], "Bhog": ["भोग", "भोग"], "Gauri": ["गौरी", "गौरी"],
+    "Pranami aarti": ["प्रणामी आरती", "प्रणामी आरती"], "Paudhavani": ["पौढ़ावनी", "पौढावनी"], "Badhai": ["बधाई, उत्सव", "बधाई, उत्सव"], "Nitya Path": ["नित्य पाठ", "नित्य पाठ"],
+    "This one needs internet. The music without the word YouTube plays without it.":
+      ["इसके लिए इंटरनेट चाहिए। जिस संगीत पर YouTube नहीं लिखा है, वह बिना इंटरनेट चलता है।", "यसका लागि इन्टरनेट चाहिन्छ। YouTube नलेखेको सङ्गीत इन्टरनेट बिना बज्छ।"],
+    "Krishna bhajans": ["कृष्ण भजन", "कृष्ण भजन"], "Gods and goddesses": ["देवी-देवता", "देवी-देवता"], "Bani": ["वाणी", "वाणी"],
     "Ways to sign in": ["लॉग इन के तरीके", "लग इन गर्ने तरिका"], "Name or email": ["नाम या ईमेल", "नाम वा इमेल"],
     "Apple ID": ["Apple ID", "Apple ID"], "Coming soon": ["जल्द आएगा", "चाँडै आउँदैछ"],
     "This is coming soon. For now, please use your name or email below.":

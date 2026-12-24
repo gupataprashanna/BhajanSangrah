@@ -29,6 +29,7 @@
     "A new version of the app is ready": ["ऐप का नया वर्शन आ गया है", "एपको नयाँ संस्करण आयो"], "Download": ["डाउनलोड करें", "डाउनलोड गर्नुहोस्"],
     "Updating the app…": ["ऐप अपडेट हो रहा है…", "एप अपडेट हुँदैछ…"], "It takes a few seconds. Please keep the internet on.": ["कुछ सेकंड लगेंगे। इंटरनेट चालू रखें।", "केही सेकेन्ड लाग्छ। इन्टरनेट खुला राख्नुहोस्।"],
     "The update did not work. Check the internet and try again.": ["अपडेट नहीं हुआ। इंटरनेट देखें और फिर कोशिश करें।", "अपडेट भएन। इन्टरनेट हेरेर फेरि प्रयास गर्नुहोस्।"],
+    "No internet: all bhajans, puja and music in the app are open.": ["इंटरनेट नहीं है: ऐप के सभी भजन, पूजा और संगीत खुले हैं।", "इन्टरनेट छैन: एपका सबै भजन, पूजा र सङ्गीत खुला छन्।"],
     "The app is updated ✓": ["ऐप अपडेट हो गया ✓", "एप अपडेट भयो ✓"],
     "Press Download. Your browser opens.": ["“डाउनलोड करें” दबाएँ। ब्राउज़र खुलेगा।", "“डाउनलोड गर्नुहोस्” थिच्नुहोस्। ब्राउजर खुल्छ।"],
     "When it is finished, open the file BhajanSangrah.apk.": ["पूरा होने पर BhajanSangrah.apk फ़ाइल खोलें।", "सकिएपछि BhajanSangrah.apk फाइल खोल्नुहोस्।"],
@@ -101,22 +102,10 @@
   }
   document.body.append(tabs);
 
-  // ---------- Home: quick choices ----------
-  const tiles = make("section", "section on-home");
-  const grid = make("div", "tiles");
-  for (const [sign, text, choice] of [["🪔", "Aarti", {category: "Aarti"}],
-    ["📿", "Chalisa", {category: "Chalisa"}], ["ॐ", "Mantra", {category: "Mantra"}],
-    ["🏔️", "Nepali", {language: "Nepali"}], ["🎶", "Bhojpuri", {collection: "Bhojpuri"}], ["+", "Add bhajan", null]]) {
-    const button = make("button");
-    button.append(make("b", "", sign), say(text));
-    button.addEventListener("click", () => choice ? open("library", choice) : known && !guest() ? $("submitOpen").click() : open("profile"));
-    grid.append(button);
-  }
-  tiles.append(grid);
+  // ---------- Home: the three folders, then the prayers of today ----------
   $("today").classList.add("on-home");
-  $("today").before(tiles);
   $("folders").classList.add("on-home");
-  tiles.before($("folders"));
+  $("today").before($("folders"));
   window.bhajanFolder = name => open("library", {section: name});
 
   // What everybody can read without signing in, besides the bhajan of the day.
@@ -124,7 +113,7 @@
   const everyday = make("section", "section on-home guest-only everyday");
   const prayers = make("div");
   everyday.append(make("h2", "", say("Everyday prayers")), prayers);
-  $("folders").before(everyday);
+  $("folders").after(everyday);
   window.bhajansReady.then(() => {
     prayers.replaceChildren(...EVERYDAY.map(slug => bhajans.find(item => item.slug === slug)).filter(Boolean).map(item => {
       const row = make("a");
@@ -199,8 +188,8 @@
   group("Account");
   row("add", "Create account", () => { $("signUpTop").click(); ask(); }, "guest-only main-row");
   row("enter", "Sign in", () => { $("accountOpen").click(); ask(); }, "guest-only");
-  row("profile", "My account", () => open("profile"), "member-only");
-  row("add", "Add bhajan", () => known ? $("submitOpen").click() : open("profile"), "member-only");
+  row("profile", "My account", () => open("profile"), "member-only someone-only");
+  row("add", "Add bhajan", () => known ? $("submitOpen").click() : open("profile"), "member-only someone-only");
   group("Settings");
   const language = $("languageSelect");
   gateLanguage.setAttribute("aria-label", say("Language"));
@@ -228,7 +217,7 @@
   const versionState = make("strong", "gold");
   versionRow.append(icon(DRAW.update), make("span", "words", say("App version")), versionState);
   menu.append(versionRow);
-  row("leave", "Log out", () => $("signOut").click(), "member-only");
+  row("leave", "Log out", () => $("signOut").click(), "member-only someone-only");
   menu.addEventListener("click", event => { if (event.target === menu) menu.close(); }); // a tap beside the menu
   document.body.append(menu);
   dots.addEventListener("click", () => {
@@ -448,13 +437,17 @@
   // ---------- Moving between screens ----------
   let screen = "";
   let wanted = []; // what a guest tried to open; it opens after signing in
-  const guest = () => memory.get() === null;
+  // Without internet nobody can sign in, so everything that is in the phone opens for everybody.
+  let noService = false; // the account service could not be reached
+  const nobody = () => memory.get() === null;
+  const noNet = () => noService || !navigator.onLine;
+  const guest = () => nobody() && !noNet();
   function ask(...what) {
     wanted = what;
     show("gate");
   }
   function open(name, choice) {
-    if (guest() && name !== "home" && name !== "about") return ask(name, choice);
+    if (nobody() && name === "profile" || guest() && name !== "home" && name !== "about") return ask(name, choice);
     show(name);
     if (name === "library" || name === "favourites") window.bhajanLibrary({favorites: name === "favourites", ...choice});
     if (name === "profile" && !$("signedIn").hidden) $("accountOpen").click(); // loads the person's own bhajans
@@ -463,6 +456,7 @@
     screen = name;
     document.body.dataset.screen = name;
     document.body.classList.toggle("guest", guest());
+    document.body.classList.toggle("nobody", nobody());
     title.textContent = name === "home" ? `${say("Pranam ji")} ${memory.get() || ""}` : say(name === "about" ? "About this app" : SCREENS[name] || "");
     logo.hidden = name !== "home";
     find.hidden = name === "library" || name === "profile" || name === "about";
@@ -479,10 +473,11 @@
     return true;
   };
   function enter(name) {
+    const first = nobody();
     memory.set(name);
     whoName.textContent = name;
     letter.textContent = [...name][0]?.toUpperCase() || "🙏";
-    if (document.body.classList.contains("guest")) {
+    if (first) {
       if (wanted.length) open(...wanted); else show("home");
       wanted = [];
       window.bhajanWelcome(); // greets, and asks once what to show first
@@ -495,7 +490,7 @@
     offline.hidden = true;
     wait.hidden = true;
     if (name !== null) return enter(name);
-    const wasMember = !guest();
+    const wasMember = !nobody();
     if (!wasMember && signUpShown) return;
     signUpShown = true;
     memory.set(null);
@@ -509,10 +504,30 @@
   });
   document.addEventListener("accountfailed", () => {
     if (known) return;
+    noService = true;
+    if (nobody()) netChanged();
     waitText.textContent = say("Internet is needed to sign in the first time.");
     again.hidden = false;
   });
 
+  // The internet went or came back: only the locks change; what is being read stays open.
+  const freeNote = make("p", "muted free-note", say("No internet: all bhajans, puja and music in the app are open."));
+  $("folders").prepend(freeNote);
+  function netChanged() {
+    freeNote.hidden = !noNet();
+    document.body.classList.toggle("guest", guest());
+    if (nobody() && noNet() && screen === "gate" && wanted[0] && wanted[0] !== "profile") {
+      open(...wanted);
+      wanted = [];
+    }
+  }
+  window.addEventListener("offline", netChanged);
+  window.addEventListener("online", () => {
+    if (noService && nobody() && screen === "home" && !document.querySelector("dialog[open]")) return location.reload(); // so people can sign in now
+    netChanged();
+  });
+
   if (memory.get() !== null) enter(memory.get()); else show("home");
+  netChanged();
   window.bhajansReady.then(() => window.BhajanApp?.started?.()); // everything above works: keep these pages
 })();

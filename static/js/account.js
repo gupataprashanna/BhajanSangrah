@@ -234,11 +234,28 @@ async function start() {
   loadCommunity().catch(error => console.error("Visitors' bhajans could not be loaded", error));
 
   // ---------- Screens ----------
-  document.querySelectorAll("[data-provider]").forEach(part => {
-    // Google and Apple refuse sign-in windows inside apps like ours; phone needs a browser check.
-    const worksHere = !window.BhajanApp || part.dataset.provider === "email";
-    part.hidden = !worksHere || !providers.includes(part.dataset.provider);
-  });
+  // All four ways to sign in are shown; the ones that do not work yet say "Coming soon".
+  // Google and Apple refuse sign-in windows inside apps like ours; phone needs a browser check.
+  const works = way => providers.includes(way) && (!window.BhajanApp || way === "email");
+  const sayWay = text => { $("wayMessage").textContent = t(text); };
+  function showWay(way) {
+    $("emailPart").hidden = way !== "email";
+    $("phonePart").hidden = way !== "phone";
+    $("emailWay").setAttribute("aria-pressed", way === "email");
+    $("phoneWay").setAttribute("aria-pressed", way === "phone");
+    sayWay("");
+  }
+  function onWay(id, action) {
+    const button = $(id);
+    const ready = works(button.dataset.provider);
+    button.querySelector("small").hidden = ready;
+    button.classList.toggle("later-way", !ready);
+    button.addEventListener("click", () => {
+      if (ready) return action(button);
+      showWay("email");
+      sayWay("This is coming soon. For now, please use your name or email below.");
+    });
+  }
   // The Android app shows its screens only to people who are signed in.
   const tellApp = name => document.dispatchEvent(new CustomEvent("accountchanged", {detail: {name}}));
   let newName = ""; // the name typed for a new account, shown until the account has it
@@ -286,15 +303,17 @@ async function start() {
     }
   });
 
-  // ---------- Google and Apple ----------
-  $("googleSignIn").addEventListener("click", event => run(event.currentTarget,
-    () => A.signInWithPopup(auth, new A.GoogleAuthProvider())));
-  $("appleSignIn").addEventListener("click", event => run(event.currentTarget, () => {
+  // ---------- The four ways to sign in ----------
+  onWay("emailWay", () => showWay("email"));
+  onWay("phoneWay", () => showWay("phone"));
+  onWay("googleSignIn", button => run(button,
+    () => A.signInWithPopup(auth, new A.GoogleAuthProvider()), sayWay));
+  onWay("appleSignIn", button => run(button, () => {
     const apple = new A.OAuthProvider("apple.com");
     apple.addScope("email");
     apple.addScope("name");
     return A.signInWithPopup(auth, apple);
-  }));
+  }, sayWay));
 
   // ---------- Name or email, with a password ----------
   const emailForm = $("emailForm");
@@ -304,6 +323,7 @@ async function start() {
   let creating = false;
   function setMode(create) {
     creating = create;
+    showWay("email");
     $("authHeading").textContent = t(create ? "Create your account" : "Sign in");
     $("emailSubmit").textContent = t(create ? "Create account" : "Sign in");
     $("authSwitch").textContent = t(create ? "I already have an account" : "I am new here: create account");

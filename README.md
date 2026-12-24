@@ -93,6 +93,8 @@ The app contains the whole library, so it works without internet. When the phone
 
 The app has its own look: a photo of Shri Raj Shyamaji (`android/res/drawable-nodpi/welcome.jpg`) for a few seconds, then Home, Bhajans, Music, Favourites and Profile. Without signing in, Home shows six everyday prayers (`EVERYDAY` in `phone.js`), the bhajan of the day and the festivals; the rest asks people to sign in. The ⋮ button opens a side menu with the account, language, About, Privacy and Log out; the website has no such menu. `android/www/phone.css` and `android/www/phone.js` make it from the same pages; `android/build.sh` adds them to the app only. The sign-in screen is for order, not secrecy: the same texts are free on the website.
 
+Under ⋮ → **Reminders** people can switch on a morning prayer, an evening prayer and festivals one day before. `Reminder.java` keeps the times on the phone, so they work without internet. From Android 14, people must allow "Alarms & reminders" in the phone settings to get them at the exact minute; otherwise they can come up to an hour late. The app says so and opens the right settings page.
+
 To install it, download `BhajanSangrah.apk` from the repository's **Releases** page on an Android 7 or newer phone, open it, and allow installs from your browser when asked.
 
 To build it, run `build_static.py`, then `android/build.sh VERSION_NUMBER https://YOUR-USERNAME.github.io/BhajanSangrah/`. The top of `android/build.sh` lists the tools it needs. Use a higher version number each time.

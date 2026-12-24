@@ -73,6 +73,18 @@
         <button class="gold-btn" id="pujaStart" type="button">🪔 Begin the puja</button>
         <p class="muted">The aartis and prayers open one after another, in order.</p>
       </article>
+      <article class="today-card" id="myPujaCard">
+        <h2>My daily puja</h2>
+        <ol class="my-puja" id="myPujaList"></ol>
+        <p id="myPujaEmpty">Choose your own bhajans for every day. Open a bhajan and press “+ My puja”.</p>
+        <button class="gold-btn" id="myPujaStart" type="button" hidden>🪔 Begin my puja</button>
+      </article>
+      <article class="today-card" id="japCard">
+        <h2>Jap counter</h2>
+        <p>Count your jap by tapping. 108 taps make one mala.</p>
+        <p class="gold" id="japToday"></p>
+        <button class="gold-btn" id="japOpen" type="button">📿 Begin jap</button>
+      </article>
       <article class="today-card" id="dailyCard">
         <h2>Bhajan of the day</h2>
         <p class="daily-title" id="dailyTitle">…</p>
@@ -186,6 +198,19 @@
     <button class="gold-btn" id="welcomeClose" data-close type="button">Pranam 🙏</button>
   </dialog>
 
+  <dialog class="jap" id="japDialog" aria-labelledby="japTitle">
+    <button class="close" data-close type="button" aria-label="Close">×</button>
+    <h2 id="japTitle">Jap counter</h2>
+    <p class="muted">Say your mantra or the name of God once, then tap the circle.</p>
+    <button class="jap-tap" id="japTap" type="button"><b id="japNumber">0</b><span>108</span></button>
+    <p class="gold" id="japMalas"></p>
+    <p class="form-message" id="japMessage" role="status"></p>
+    <div class="card-actions">
+      <button class="small-btn" id="japBack" type="button">One less</button>
+      <button class="small-btn" id="japReset" type="button">Start again</button>
+    </div>
+  </dialog>
+
   <dialog class="reader" id="reader" aria-labelledby="readerTitle">
     <div class="reader-bar">
       <button class="small-btn back" data-close type="button">← Back</button>
@@ -197,6 +222,7 @@
     <h2 id="readerTitle"></h2>
     <p class="muted" id="readerMeta"></p>
     <div class="card-actions">
+      <button class="small-btn" id="readerPuja" type="button"></button>
       <button class="small-btn" id="copyLyrics" type="button">Copy lyrics</button>
       <button class="small-btn" id="printLyrics" type="button">Print</button>
       <button class="small-btn" id="romanToggle" type="button">In English letters</button>
@@ -374,7 +400,8 @@
   <script src="static/js/roman.js"></script>
   <script src="static/js/festivals.js"></script>
   <script src="static/js/app.js"></script>
-  {% if songs %}<script src="static/js/listen.js"></script>{% endif %}
+  {% if songs %}<script src="static/js/worship.js"></script>
+  <script src="static/js/listen.js"></script>{% endif %}
   <script type="module" src="static/js/account.js"></script>
 </body>
 </html>

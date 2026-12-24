@@ -17,6 +17,14 @@
     "Pranami": ["प्रणामी", "प्रणामी"], "Aarti": ["आरती", "आरती"], "Chalisa": ["चालीसा", "चालीसा"], "Mantra": ["मंत्र", "मन्त्र"], "Hindi Krishna": ["हिन्दी कृष्ण", "हिन्दी कृष्ण"], "Bhojpuri": ["भोजपुरी", "भोजपुरी"],
     "Nepali": ["नेपाली", "नेपाली"], "Add bhajan": ["भजन जोड़ें", "भजन थप्नुहोस्"], "Language": ["भाषा", "भाषा"], "Shown first": ["पहले दिखे", "पहिले देखाउने"], "All Hindu deities": ["सभी देवी-देवता", "सबै देवीदेवता"],
     "Privacy": ["गोपनीयता", "गोपनीयता"], "Log out": ["लॉग आउट", "लग आउट"], "About this app": ["इस ऐप के बारे में", "यो एपबारे"], "Play or pause": ["चलाएँ या रोकें", "बजाउनुहोस् वा रोक्नुहोस्"],
+    "Reminders": ["याद दिलाना", "सम्झाउने घण्टी"], "Morning prayer": ["सुबह की प्रार्थना", "बिहानको प्रार्थना"], "Evening prayer": ["शाम की प्रार्थना", "साँझको प्रार्थना"],
+    "Festivals, one day before": ["पर्व, एक दिन पहले", "पर्व, एक दिन अघि"], "Time": ["समय", "समय"],
+    "The phone reminds you every day. It works without internet.": ["फ़ोन रोज़ याद दिलाएगा। इंटरनेट की ज़रूरत नहीं है।", "फोनले हरेक दिन सम्झाउँछ। इन्टरनेट चाहिँदैन।"],
+    "Now a reminder can come up to 1 hour late. To get it at the right minute, allow it in the phone settings.":
+      ["अभी याद 1 घंटे तक देर से आ सकती है। ठीक समय पर पाने के लिए फ़ोन की सेटिंग में अनुमति दें।", "अहिले सूचना 1 घण्टासम्म ढिलो आउन सक्छ। ठीक समयमा पाउन फोनको सेटिङमा अनुमति दिनुहोस्।"],
+    "Notifications are off for this app, so reminders cannot come.": ["इस ऐप की सूचनाएँ बंद हैं, इसलिए याद नहीं दिला सकते।", "यो एपको सूचना बन्द छ, त्यसैले सम्झाउन सकिँदैन।"],
+    "Open phone settings": ["फ़ोन की सेटिंग खोलें", "फोनको सेटिङ खोल्नुहोस्"], "Done": ["ठीक है", "भयो"],
+    "It is time for prayer": ["प्रार्थना का समय हो गया", "प्रार्थनाको समय भयो"], "Tomorrow": ["कल", "भोलि"],
     "Update app": ["ऐप अपडेट करें", "एप अपडेट गर्नुहोस्"], "App version": ["ऐप का वर्शन", "एपको संस्करण"], "Newest": ["सबसे नया", "सबैभन्दा नयाँ"], "Update": ["अपडेट करें", "अपडेट गर्नुहोस्"],
     "A new version of the app is ready": ["ऐप का नया वर्शन आ गया है", "एपको नयाँ संस्करण आयो"], "Download": ["डाउनलोड करें", "डाउनलोड गर्नुहोस्"],
     "Press Download. Your browser opens.": ["“डाउनलोड करें” दबाएँ। ब्राउज़र खुलेगा।", "“डाउनलोड गर्नुहोस्” थिच्नुहोस्। ब्राउजर खुल्छ।"],
@@ -53,7 +61,7 @@
     add: '<path d="M12 5v14M5 12h14"/>', enter: '<path d="M11 4h8v16h-8M4 12h10M10 8l4 4-4 4"/>', leave: '<path d="M13 4H5v16h8M10 12h10M16 8l4 4-4 4"/>',
     language: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>', first: '<path d="M7 4v16M3 8l4-4 4 4M14 7h7M14 12h5M14 17h3"/>',
     about: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v.500"/>', privacy: '<path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/>',
-    update: '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>', pause: '<path d="M8 5v14M16 5v14"/>', play: '<path d="M7 4l13 8-13 8z"/>'
+    bell: '<path d="M12 3a6 6 0 0 0-6 6v5l-2 3h16l-2-3V9a6 6 0 0 0-6-6zM10 20h4"/>', update: '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>', pause: '<path d="M8 5v14M16 5v14"/>', play: '<path d="M7 4l13 8-13 8z"/>'
   };
   const MEMBER = "bhajansangrah_member"; // the name of the person signed in, so the app also opens without internet
   const memory = {
@@ -205,6 +213,7 @@
   firstRow.append(icon(DRAW.first), make("span", "words", say("Shown first")), firstValue);
   firstRow.addEventListener("click", () => { $("firstSwitch").click(); showFirst(); }); // the menu stays, so the change is seen
   menu.append(firstRow);
+  if (window.BhajanApp?.remind) row("bell", "Reminders", () => openReminders());
   group("Information");
   row("about", "About this app", () => open("about"));
   row("privacy", "Privacy", () => { location.href = "privacy.html"; });
@@ -221,6 +230,85 @@
     menu.showModal();
   });
   main.append(gate, profile, about);
+
+  // ---------- Reminders for prayer and festivals; Reminder.java keeps the times ----------
+  const REMIND = "bhajansangrah_reminders";
+  const chosen = {morning: {on: false, time: "05:30"}, evening: {on: false, time: "18:30"}, festival: {on: false}, ...load(REMIND, {})};
+  const reminders = make("dialog", "steps reminders");
+  const blocked = make("div", "blocked");
+  const allow = make("button", "outline-btn", say("Open phone settings"));
+  allow.addEventListener("click", () => window.BhajanApp.notifySettings());
+  blocked.append(make("p", "", say("Notifications are off for this app, so reminders cannot come.")), allow);
+  const late = make("div", "blocked late");
+  const exact = make("button", "outline-btn", say("Open phone settings"));
+  exact.addEventListener("click", () => window.BhajanApp.onTimeSettings());
+  late.append(make("p", "", say("Now a reminder can come up to 1 hour late. To get it at the right minute, allow it in the phone settings.")), exact);
+  window.bhajanNotify = () => {
+    const none = !Object.values(chosen).some(item => item.on);
+    blocked.hidden = none || window.BhajanApp.mayNotify();
+    late.hidden = none || !blocked.hidden || window.BhajanApp.onTime(); // one thing at a time
+  };
+  function remind(ask) {
+    const others = $("firstSwitch").dataset.shown === "others";
+    const prayer = (id, item, slug) => {
+      const [hours, minutes] = item.time.split(":").map(Number);
+      const name = bhajans.find(bhajan => bhajan.slug === slug)?.title || "";
+      return {id, minute: hours * 60 + minutes, title: `🙏 ${say("It is time for prayer")}`, text: name, open: slug};
+    };
+    const list = [];
+    if (chosen.morning.on) list.push(prayer(1, chosen.morning, others ? "gayatri-mantra" : "mangal-aarti-sukh-ko-nidhan"));
+    if (chosen.evening.on) list.push(prayer(2, chosen.evening, others ? "om-jai-jagdish-hare" : guest() ? "hare-krishna-mahamantra" : "sandhya-sumiran"));
+    if (chosen.festival.on) {
+      const dates = {};
+      for (const day of window.FESTIVALS) {
+        if (others && day.pranami) continue;
+        dates[day.date] = dates[day.date] ? `${dates[day.date]}, ${t(day.name)}` : t(day.name);
+      }
+      list.push({id: 3, minute: 18 * 60, text: say("Tomorrow"), dates});
+    }
+    window.BhajanApp.remind(JSON.stringify(list), ask);
+    window.bhajanNotify();
+  }
+  function reminderRow(name, text) {
+    const line = make("div", "reminder");
+    const label = make("label");
+    const box = make("input");
+    box.type = "checkbox";
+    box.checked = chosen[name].on;
+    label.append(box, make("span", "", say(text)));
+    line.append(label);
+    const save = ask => { store(REMIND, chosen); remind(ask); };
+    box.addEventListener("change", () => { chosen[name].on = box.checked; save(box.checked); });
+    if (chosen[name].time) {
+      const time = make("input");
+      time.type = "time";
+      time.required = true; // no "clear" button
+      time.value = chosen[name].time;
+      time.setAttribute("aria-label", `${say(text)}: ${say("Time")}`);
+      time.addEventListener("change", () => {
+        if (!time.value) { time.value = chosen[name].time; return; }
+        chosen[name].time = time.value;
+        save(false);
+      });
+      line.append(time);
+    }
+    return line;
+  }
+  const doneButton = make("button", "gold-btn", say("Done"));
+  doneButton.addEventListener("click", () => reminders.close());
+  reminders.append(make("h2", "", say("Reminders")), reminderRow("morning", "Morning prayer"), reminderRow("evening", "Evening prayer"),
+    reminderRow("festival", "Festivals, one day before"),
+    make("p", "muted", say("The phone reminds you every day. It works without internet.")), blocked, late, doneButton);
+  document.body.append(reminders);
+  function openReminders() {
+    window.bhajanNotify();
+    reminders.showModal();
+  }
+  if (window.BhajanApp?.remind) {
+    // Each opening renews the words, the language and the festival dates.
+    window.bhajansReady.then(() => { if (Object.values(chosen).some(item => item.on)) remind(false); });
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) window.bhajanNotify(); });
+  }
 
   // ---------- Telling people about a new version ----------
   // static/app.json on the website holds the number of the newest version and what is new in it.

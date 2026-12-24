@@ -237,3 +237,20 @@ button:disabled { opacity: .6; cursor: wait; }
 .signature { display: inline-block; font: 400 34px/1.3 "Great Vibes", "Brush Script MT", cursive; color: var(--gold-light); padding: 0 10px 2px; border-bottom: 1px solid var(--gold); border-radius: 0 0 60% 40% / 0 0 14px 8px; transform: rotate(-3deg); }
 .signed { margin: 26px 0 0; }
 .reader-play .small-btn { display: inline-block; margin: 8px 0 0 8px; padding: 10px 14px; vertical-align: top; }
+
+/* My daily puja and the jap counter */
+.my-puja { padding-left: 22px; margin: 0 0 14px; }
+.my-puja:empty { display: none; }
+.my-puja li { padding: 4px 0; }
+.my-puja li::marker { color: var(--gold); }
+.my-puja li > span { display: inline-block; width: calc(100% - 100px); vertical-align: middle; font: 18px/1.4 var(--verse); }
+.my-puja .small-btn { width: 44px; min-height: 44px; padding: 0; margin-left: 6px; }
+.my-puja .small-btn:disabled { opacity: .3; }
+#readerPuja[aria-pressed="true"] { background: rgba(216, 182, 106, .2); }
+dialog.jap { width: min(420px, calc(100% - 24px)); text-align: center; }
+.jap .close { float: none; display: block; margin-left: auto; }
+.jap-tap { --done: 0deg; display: grid; place-content: center; width: min(250px, 66vw); height: min(250px, 66vw); margin: 18px auto; border: 0; border-radius: 50%; color: var(--text); background: radial-gradient(closest-side, #2b2215 88%, transparent 89%), conic-gradient(var(--gold) var(--done), rgba(216, 182, 106, .18) 0); touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+.jap-tap:active { filter: brightness(1.25); }
+.jap-tap b { font: 700 64px/1.1 system-ui, sans-serif; color: var(--gold-light); }
+.jap-tap span { color: var(--muted); }
+.jap .card-actions { justify-content: center; }

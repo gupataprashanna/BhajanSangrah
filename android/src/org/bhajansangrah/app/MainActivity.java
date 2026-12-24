@@ -35,6 +35,8 @@ public class MainActivity extends Activity {
     private static final int MAX_LIBRARY = 20 * 1024 * 1024;
 
     private WebView web;
+    private String pending = ""; // the bhajan a reminder asks for, until the page is ready
+    private boolean ready;
 
     @Override
     protected void onCreate(Bundle state) {
@@ -67,8 +69,44 @@ public class MainActivity extends Activity {
             web.loadUrl(HOME);
         }
         if (state == null) {
+            pending = wanted(getIntent());
             greet();
         }
+    }
+
+    /** The bhajan a reminder asks for, as the end of the address, or nothing. */
+    private static String wanted(Intent intent) {
+        String name = intent.getStringExtra("open");
+        return name != null && name.matches("[a-z0-9-]{1,100}") ? "bhajan/" + name : "";
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) { // a reminder was pressed while the app is open
+        super.onNewIntent(intent);
+        pending = wanted(intent);
+        openWanted();
+    }
+
+    private void openWanted() {
+        if (!ready || pending.isEmpty()) {
+            return;
+        }
+        String page = web.getUrl();
+        if (page != null && "/".equals(Uri.parse(page).getPath())) {
+            web.evaluateJavascript("location.hash = '" + pending + "'", null);
+        } else {
+            web.loadUrl(HOME + "#" + pending); // from the privacy page
+        }
+        pending = "";
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int code, String[] names, int[] answers) {
+        web.evaluateJavascript("window.bhajanNotify && window.bhajanNotify()", null);
+    }
+
+    private boolean mayNotify() {
+        return ((android.app.NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE)).areNotificationsEnabled();
     }
 
     /** A photo of Shri Raj Shyamaji for a few seconds while the app gets ready. A tap closes it sooner. */
@@ -179,6 +217,49 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
+        public boolean mayNotify() {
+            return MainActivity.this.mayNotify();
+        }
+
+        /** Saves the reminders. With ask, the phone asks for permission to show them. */
+        @JavascriptInterface
+        public void remind(String list, final boolean ask) {
+            try {
+                Reminder.save(MainActivity.this, list);
+            } catch (org.json.JSONException wrong) {
+                return;
+            }
+            if (ask && !MainActivity.this.mayNotify() && android.os.Build.VERSION.SDK_INT >= 33) {
+                runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        requestPermissions(new String[] {android.Manifest.permission.POST_NOTIFICATIONS}, 1);
+                    }
+                });
+            }
+        }
+
+        @JavascriptInterface
+        public boolean onTime() {
+            return Reminder.onTime(MainActivity.this);
+        }
+
+        /** The page of the phone settings where people allow reminders at the exact minute. */
+        @JavascriptInterface
+        public void onTimeSettings() {
+            if (android.os.Build.VERSION.SDK_INT >= 31) {
+                startActivity(new Intent(android.provider.Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM,
+                        Uri.parse("package:" + getPackageName())));
+            }
+        }
+
+        @JavascriptInterface
+        public void notifySettings() {
+            startActivity(new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                    Uri.parse("package:" + getPackageName())));
+        }
+
+        @JavascriptInterface
         public void share(String text) {
             Intent send = new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text);
             startActivity(Intent.createChooser(send, null));
@@ -209,6 +290,12 @@ public class MainActivity extends Activity {
     }
 
     private class Client extends WebViewClient {
+        @Override
+        public void onPageFinished(WebView view, String url) {
+            ready = true;
+            openWanted();
+        }
+
         @Override
         public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
             Uri url = request.getUrl();

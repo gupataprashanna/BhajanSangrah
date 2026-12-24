@@ -1,8 +1,8 @@
 {
- "version": 14,
+ "version": 15,
  "news": {
-  "en": "The app now tells you when a new version is ready.",
-  "hi": "अब नया वर्शन आने पर ऐप आपको बताएगा।",
-  "ne": "अब नयाँ संस्करण आएपछि एपले तपाईंलाई भन्नेछ।"
+  "en": "New: prayer reminders, a jap counter, your own daily puja and more Nepali bhajans.",
+  "hi": "नया: प्रार्थना की याद, जप गिनती, आपकी अपनी रोज़ की पूजा और अधिक नेपाली भजन।",
+  "ne": "नयाँ: प्रार्थना सम्झाउने घण्टी, जप गन्ती, आफ्नै दैनिक पूजा र थप नेपाली भजन।"
  }
 }

@@ -156,3 +156,14 @@ p.row { margin: 0; }
 .has-update::after { content: ""; position: absolute; top: 7px; right: 4px; width: 11px; height: 11px; border-radius: 50%; background: #ff5a4d; border: 2px solid #0c0a08; }
 .steps ol { padding-left: 24px; font-size: 17px; line-height: 1.6; }
 .steps li { margin: 8px 0; }
+
+/* Reminders */
+.reminder { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 60px; border-bottom: 1px solid var(--line); }
+.reminder label { display: flex; align-items: center; gap: 12px; flex: 1; min-height: 48px; font-size: 17px; line-height: 1.35; }
+.reminder input[type="checkbox"] { flex: none; width: 26px; height: 26px; min-height: 0; accent-color: var(--gold); }
+.reminder input[type="time"] { width: auto; min-height: 48px; font-size: 17px; }
+.reminders .muted { margin: 14px 0; }
+.blocked { margin: 0 0 14px; padding: 12px; border: 1px solid #ff5a4d; border-radius: 12px; }
+.blocked.late { border-color: var(--gold); }
+.blocked p { margin: 0 0 10px; }
+.guest #myPujaCard, .guest #readerPuja { display: none !important; }

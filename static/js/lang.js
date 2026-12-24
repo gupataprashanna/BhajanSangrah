@@ -109,6 +109,10 @@
     "Say your mantra or the name of God once, then tap the circle.": ["अपना मंत्र या भगवान का नाम एक बार बोलें, फिर गोले को दबाएँ।", "आफ्नो मन्त्र वा भगवान्को नाम एक पटक भन्नुहोस्, अनि गोलो थिच्नुहोस्।"],
     "One mala is complete 🙏": ["एक माला पूरी हुई 🙏", "एक माला पूरा भयो 🙏"], "One less": ["एक कम करें", "एक घटाउनुहोस्"],
     "Start again from 0? Today's malas are removed too.": ["0 से फिर शुरू करें? आज की माला भी हट जाएगी।", "0 बाट फेरि सुरु गर्ने? आजको माला पनि हट्छ।"],
+    "Continue with Google": ["Google से जारी रखें", "Google बाट जारी राख्नुहोस्"],
+    "Choose your Gmail in the browser. Then you come back here by yourself.":
+      ["ब्राउज़र में अपना Gmail चुनें। फिर आप अपने आप यहाँ वापस आ जाएँगे।", "ब्राउजरमा आफ्नो Gmail छान्नुहोस्। त्यसपछि आफैं यहाँ फर्किनुहुनेछ।"],
+    "Bhajan folders": ["भजन के फ़ोल्डर", "भजनका फोल्डर"], "Krishna bhajans": ["कृष्ण भजन", "कृष्ण भजन"], "Gods and goddesses": ["देवी-देवता", "देवी-देवता"], "Bani": ["वाणी", "वाणी"],
     "Ways to sign in": ["लॉग इन के तरीके", "लग इन गर्ने तरिका"], "Name or email": ["नाम या ईमेल", "नाम वा इमेल"],
     "Apple ID": ["Apple ID", "Apple ID"], "Coming soon": ["जल्द आएगा", "चाँडै आउँदैछ"],
     "This is coming soon. For now, please use your name or email below.":

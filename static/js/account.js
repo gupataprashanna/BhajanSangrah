@@ -236,7 +236,8 @@ async function start() {
   // ---------- Screens ----------
   // All four ways to sign in are shown; the ones that do not work yet say "Coming soon".
   // Google and Apple refuse sign-in windows inside apps like ours; phone needs a browser check.
-  const works = way => providers.includes(way) && (!window.BhajanApp || way === "email");
+  const inApp = window.BhajanApp;
+  const ready = new Set(providers.filter(way => !inApp || way === "email" || (way === "google" && inApp.googleSignIn)));
   const sayWay = text => { $("wayMessage").textContent = t(text); };
   function showWay(way) {
     $("emailPart").hidden = way !== "email";
@@ -247,11 +248,9 @@ async function start() {
   }
   function onWay(id, action) {
     const button = $(id);
-    const ready = works(button.dataset.provider);
-    button.querySelector("small").hidden = ready;
-    button.classList.toggle("later-way", !ready);
+    button.querySelector("small").hidden = ready.has(button.dataset.provider);
     button.addEventListener("click", () => {
-      if (ready) return action(button);
+      if (ready.has(button.dataset.provider)) return action(button);
       showWay("email");
       sayWay("This is coming soon. For now, please use your name or email below.");
     });
@@ -306,8 +305,45 @@ async function start() {
   // ---------- The four ways to sign in ----------
   onWay("emailWay", () => showWay("email"));
   onWay("phoneWay", () => showWay("phone"));
-  onWay("googleSignIn", button => run(button,
-    () => A.signInWithPopup(auth, new A.GoogleAuthProvider()), sayWay));
+  onWay("googleSignIn", button => run(button, async () => {
+    if (inApp) { // Google refuses sign-in windows inside apps, so the phone's browser opens and then comes back here
+      inApp.googleSignIn(document.documentElement.lang);
+      return sayWay("Choose your Gmail in the browser. Then you come back here by yourself.");
+    }
+    const google = new A.GoogleAuthProvider();
+    google.setCustomParameters({prompt: "select_account"}); // always offer the list, with "Use another account"
+    await A.signInWithPopup(auth, google);
+  }, sayWay));
+  function showGoogle() {
+    const on = ready.has("google");
+    $("googleSignIn").classList.toggle("google-on", on);
+    $("googleSignIn").parentElement.classList.toggle("with-google", on);
+    $("googleSignIn").querySelector("small").hidden = on;
+    if (on) $("googleSignIn").querySelector("span").firstChild.textContent = t("Continue with Google");
+  }
+  showGoogle();
+  // Google starts working by itself as soon as it is switched on in Firebase: no new version is needed.
+  async function lookForGoogle() {
+    if (ready.has("google") || (inApp && !inApp.googleSignIn)) return;
+    const ask = (path, options) => fetch(`https://identitytoolkit.googleapis.com/v1/${path}?key=${firebaseConfig.apiKey}`, options);
+    const site = inApp ? inApp.site() : location.href;
+    try {
+      const [project, google] = await Promise.all([ask("projects"), ask("accounts:createAuthUri", {method: "POST",
+        headers: {"Content-Type": "application/json"}, body: JSON.stringify({providerId: "google.com", continueUri: site})})]);
+      if (!google.ok || !(await project.json()).authorizedDomains?.includes(new URL(site).hostname)) return;
+      ready.add("google");
+      showGoogle();
+    } catch { /* no internet */ }
+  }
+  lookForGoogle();
+  // Back in the app from the browser, with a one-time pass from Google.
+  async function googleBack() {
+    const pass = inApp?.googlePass?.();
+    if (!pass) return;
+    await run($("googleSignIn"), () => A.signInWithCredential(auth, A.GoogleAuthProvider.credential(pass)), sayWay);
+  }
+  document.addEventListener("googleback", googleBack);
+  googleBack();
   onWay("appleSignIn", button => run(button, () => {
     const apple = new A.OAuthProvider("apple.com");
     apple.addScope("email");

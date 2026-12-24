@@ -1,8 +1,9 @@
 {
- "version": 15,
+ "version": 16,
+ "native": 16,
  "news": {
-  "en": "New: prayer reminders, a jap counter, your own daily puja and more Nepali bhajans.",
-  "hi": "नया: प्रार्थना की याद, जप गिनती, आपकी अपनी रोज़ की पूजा और अधिक नेपाली भजन।",
-  "ne": "नयाँ: प्रार्थना सम्झाउने घण्टी, जप गन्ती, आफ्नै दैनिक पूजा र थप नेपाली भजन।"
+  "en": "New folders with pictures: Krishna, Gods and goddesses, Pranami and Bani. From now on the app updates by itself when you press Update.",
+  "hi": "चित्र वाले नए फ़ोल्डर: कृष्ण, देवी-देवता, प्रणामी और वाणी। अब “अपडेट करें” दबाने से ऐप अपने आप अपडेट होगा।",
+  "ne": "चित्रसहितका नयाँ फोल्डर: कृष्ण, देवी-देवता, प्रणामी र वाणी। अब “अपडेट गर्नुहोस्” थिचेपछि एप आफैं अपडेट हुन्छ।"
  }
 }

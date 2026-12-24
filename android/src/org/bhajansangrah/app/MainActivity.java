@@ -32,15 +32,19 @@ public class MainActivity extends Activity {
     /** Pages are served from this made-up secure address; requests to it never leave the phone. */
     private static final String HOST = "app.bhajansangrah.invalid";
     private static final String HOME = "https://" + HOST + "/";
+    private static final Object LIBRARY = new Object(); // one writer at a time
     private static final int MAX_LIBRARY = 20 * 1024 * 1024;
 
     private WebView web;
+    private Pages pages;
     private String pending = ""; // the bhajan a reminder asks for, until the page is ready
     private boolean ready;
+    private String googlePass = ""; // from the browser, until the page takes it
 
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
+        pages = new Pages(this);
         web = new WebView(this);
         web.setBackgroundColor(0xFF100E0B);
         WebSettings settings = web.getSettings();
@@ -68,7 +72,8 @@ public class MainActivity extends Activity {
         if (state == null || web.restoreState(state) == null) {
             web.loadUrl(HOME);
         }
-        if (state == null) {
+        boolean fromGoogle = takeGooglePass(getIntent());
+        if (state == null && !fromGoogle) {
             pending = wanted(getIntent());
             greet();
         }
@@ -83,8 +88,34 @@ public class MainActivity extends Activity {
     @Override
     protected void onNewIntent(Intent intent) { // a reminder was pressed while the app is open
         super.onNewIntent(intent);
+        if (takeGooglePass(intent)) {
+            web.evaluateJavascript("document.dispatchEvent(new Event('googleback'))", null);
+            return;
+        }
         pending = wanted(intent);
         openWanted();
+    }
+
+    /**
+     * Keeps the pass that app-login.html sends after somebody chose a Google account. It counts only once, only
+     * soon after this app asked, and only with the secret number of that request, so no other page can sign people in.
+     */
+    private boolean takeGooglePass(Intent intent) {
+        Uri from = intent.getData();
+        if (from == null || !"bhajansangrah".equals(from.getScheme())) {
+            return false;
+        }
+        android.content.SharedPreferences asked = getSharedPreferences("google", MODE_PRIVATE);
+        String secret = asked.getString("secret", "");
+        long age = System.currentTimeMillis() - asked.getLong("time", 0);
+        String pass = intent.getStringExtra("pass");
+        if (secret.isEmpty() || !secret.equals(intent.getStringExtra("secret")) || pass == null
+                || age < 0 || age > 20 * 60 * 1000) {
+            return false;
+        }
+        asked.edit().clear().apply();
+        googlePass = pass;
+        return true;
     }
 
     private void openWanted() {
@@ -213,7 +244,74 @@ public class MainActivity extends Activity {
     private class Bridge {
         @JavascriptInterface
         public int version() {
+            return pages.number();
+        }
+
+        /** The number of the installed APK. Its pages can be newer. */
+        @JavascriptInterface
+        public int build() {
             return Integer.parseInt(getString(R.string.build));
+        }
+
+        /** The page says that it started well, so its files are kept. */
+        @JavascriptInterface
+        public void started() {
+            pages.keep();
+        }
+
+        /** Fetches new pages from the website and shows them; nothing has to be installed. */
+        @JavascriptInterface
+        public void update(final int number) {
+            new Thread(new Runnable() {
+                @Override
+                public void run() {
+                    final boolean done = pages.fetch(getString(R.string.site_url), number);
+                    runOnUiThread(new Runnable() {
+                        @Override
+                        public void run() {
+                            if (isDestroyed()) {
+                                return;
+                            }
+                            if (done) {
+                                ready = false;
+                                web.clearCache(true);
+                                web.loadUrl(HOME);
+                            } else {
+                                web.evaluateJavascript("window.bhajanUpdateFailed && window.bhajanUpdateFailed()", null);
+                            }
+                        }
+                    });
+                }
+            }).start();
+        }
+
+        @JavascriptInterface
+        public String site() {
+            return getString(R.string.site_url);
+        }
+
+        /** Opens the page where people choose their Google account, in the phone's own browser. */
+        @JavascriptInterface
+        public void googleSignIn(String language) {
+            byte[] number = new byte[24];
+            new java.security.SecureRandom().nextBytes(number);
+            String secret = android.util.Base64.encodeToString(number,
+                    android.util.Base64.URL_SAFE | android.util.Base64.NO_PADDING | android.util.Base64.NO_WRAP);
+            getSharedPreferences("google", MODE_PRIVATE).edit()
+                    .putString("secret", secret).putLong("time", System.currentTimeMillis()).commit();
+            try {
+                startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(site() + "app-login.html#" + secret + "/"
+                        + ("ne".equals(language) || "hi".equals(language) ? language : "en"))));
+            } catch (android.content.ActivityNotFoundException noBrowser) {
+                // The name and password form still works.
+            }
+        }
+
+        @JavascriptInterface
+        public String googlePass() {
+            String pass = googlePass;
+            googlePass = "";
+            return pass;
         }
 
         @JavascriptInterface
@@ -328,7 +426,7 @@ public class MainActivity extends Activity {
                     return new WebResourceResponse("application/json", "utf-8",
                             new ByteArrayInputStream(download(getString(R.string.site_url) + "static/app.json")));
                 }
-                InputStream body = path.equals("bhajans.json") ? library() : getAssets().open("www/" + path);
+                InputStream body = path.equals("bhajans.json") ? library() : pages.open(path);
                 return new WebResourceResponse(mimeType(path), "utf-8", body);
             } catch (IOException missing) {
                 return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", null,
@@ -372,26 +470,35 @@ public class MainActivity extends Activity {
 
     /** The newest library: from the website, else the last download, else the copy inside the app. */
     private InputStream library() throws IOException {
-        File saved = new File(getFilesDir(), "bhajans-" + getString(R.string.build) + ".json");
-        String site = getString(R.string.site_url);
-        if (!site.isEmpty()) {
-            try {
-                byte[] fresh = download(site + "bhajans.json");
-                new org.json.JSONArray(new String(fresh, StandardCharsets.UTF_8)); // refuse error pages
-                File part = new File(getFilesDir(), "bhajans.part");
-                try (FileOutputStream out = new FileOutputStream(part)) {
-                    out.write(fresh);
+        final File saved = new File(getFilesDir(), "bhajans-" + pages.number() + ".json");
+        Thread fetching = new Thread(new Runnable() {
+            @Override
+            public void run() {
+                try {
+                    byte[] fresh = download(getString(R.string.site_url) + "bhajans.json");
+                    new org.json.JSONArray(new String(fresh, StandardCharsets.UTF_8)); // refuse error pages
+                    synchronized (LIBRARY) {
+                        File part = new File(getFilesDir(), "bhajans.part");
+                        try (FileOutputStream out = new FileOutputStream(part)) {
+                            out.write(fresh);
+                        }
+                        part.renameTo(saved);
+                    }
+                } catch (IOException | org.json.JSONException offline) {
+                    // The stored copy is used.
                 }
-                part.renameTo(saved);
-                return new ByteArrayInputStream(fresh);
-            } catch (IOException | org.json.JSONException offline) {
-                // Fall back to a stored copy.
             }
+        });
+        fetching.start();
+        try {
+            fetching.join(2500); // on a slow network people read the stored copy; the new one is there next time
+        } catch (InterruptedException stop) {
+            Thread.currentThread().interrupt();
         }
-        return saved.exists() ? new FileInputStream(saved) : getAssets().open("www/bhajans.json");
+        return saved.exists() ? new FileInputStream(saved) : pages.open("bhajans.json");
     }
 
-    private static byte[] download(String address) throws IOException {
+    static byte[] download(String address) throws IOException {
         HttpURLConnection connection = (HttpURLConnection) new URL(address).openConnection();
         connection.setConnectTimeout(3000);
         connection.setReadTimeout(5000);
@@ -407,7 +514,7 @@ public class MainActivity extends Activity {
         }
     }
 
-    private static byte[] readAll(InputStream in) throws IOException {
+    static byte[] readAll(InputStream in) throws IOException {
         ByteArrayOutputStream out = new ByteArrayOutputStream();
         byte[] buffer = new byte[16384];
         for (int n; (n = in.read(buffer)) > 0; ) {

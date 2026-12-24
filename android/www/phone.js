@@ -27,6 +27,9 @@
     "It is time for prayer": ["प्रार्थना का समय हो गया", "प्रार्थनाको समय भयो"], "Tomorrow": ["कल", "भोलि"],
     "Update app": ["ऐप अपडेट करें", "एप अपडेट गर्नुहोस्"], "App version": ["ऐप का वर्शन", "एपको संस्करण"], "Newest": ["सबसे नया", "सबैभन्दा नयाँ"], "Update": ["अपडेट करें", "अपडेट गर्नुहोस्"],
     "A new version of the app is ready": ["ऐप का नया वर्शन आ गया है", "एपको नयाँ संस्करण आयो"], "Download": ["डाउनलोड करें", "डाउनलोड गर्नुहोस्"],
+    "Updating the app…": ["ऐप अपडेट हो रहा है…", "एप अपडेट हुँदैछ…"], "It takes a few seconds. Please keep the internet on.": ["कुछ सेकंड लगेंगे। इंटरनेट चालू रखें।", "केही सेकेन्ड लाग्छ। इन्टरनेट खुला राख्नुहोस्।"],
+    "The update did not work. Check the internet and try again.": ["अपडेट नहीं हुआ। इंटरनेट देखें और फिर कोशिश करें।", "अपडेट भएन। इन्टरनेट हेरेर फेरि प्रयास गर्नुहोस्।"],
+    "The app is updated ✓": ["ऐप अपडेट हो गया ✓", "एप अपडेट भयो ✓"],
     "Press Download. Your browser opens.": ["“डाउनलोड करें” दबाएँ। ब्राउज़र खुलेगा।", "“डाउनलोड गर्नुहोस्” थिच्नुहोस्। ब्राउजर खुल्छ।"],
     "When it is finished, open the file BhajanSangrah.apk.": ["पूरा होने पर BhajanSangrah.apk फ़ाइल खोलें।", "सकिएपछि BhajanSangrah.apk फाइल खोल्नुहोस्।"],
     "Press Update or Install.": ["Update या Install दबाएँ।", "Update वा Install थिच्नुहोस्।"],
@@ -101,8 +104,8 @@
   // ---------- Home: quick choices ----------
   const tiles = make("section", "section on-home");
   const grid = make("div", "tiles");
-  for (const [sign, text, choice] of [["🙏", "Pranami", {section: "pranami"}], ["🪔", "Aarti", {category: "Aarti"}],
-    ["📿", "Chalisa", {category: "Chalisa"}], ["ॐ", "Mantra", {category: "Mantra"}], ["🦚", "Hindi Krishna", {collection: "Hindi Krishna bhajans"}],
+  for (const [sign, text, choice] of [["🪔", "Aarti", {category: "Aarti"}],
+    ["📿", "Chalisa", {category: "Chalisa"}], ["ॐ", "Mantra", {category: "Mantra"}],
     ["🏔️", "Nepali", {language: "Nepali"}], ["🎶", "Bhojpuri", {collection: "Bhojpuri"}], ["+", "Add bhajan", null]]) {
     const button = make("button");
     button.append(make("b", "", sign), say(text));
@@ -112,16 +115,20 @@
   tiles.append(grid);
   $("today").classList.add("on-home");
   $("today").before(tiles);
+  $("folders").classList.add("on-home");
+  tiles.before($("folders"));
+  window.bhajanFolder = name => open("library", {section: name});
 
   // What everybody can read without signing in, besides the bhajan of the day.
   const EVERYDAY = ["mangal-aarti-sukh-ko-nidhan", "hare-krishna-mahamantra", "gayatri-mantra", "vakratunda-mahakaya", "om-jai-jagdish-hare", "hanuman-chalisa"];
   const everyday = make("section", "section on-home guest-only everyday");
   const prayers = make("div");
   everyday.append(make("h2", "", say("Everyday prayers")), prayers);
-  tiles.before(everyday);
+  $("folders").before(everyday);
   window.bhajansReady.then(() => {
     prayers.replaceChildren(...EVERYDAY.map(slug => bhajans.find(item => item.slug === slug)).filter(Boolean).map(item => {
-      const row = make("a", "", item.title);
+      const row = make("a");
+      row.append(cardPicture(item), item.title);
       row.href = `#bhajan/${item.slug}`;
       return row;
     }));
@@ -333,13 +340,50 @@
     const box = make("article", "today-card update");
     const buttons = make("div", "card-actions");
     const now = make("button", "gold-btn", say("Update"));
-    now.addEventListener("click", () => steps.showModal());
+    now.addEventListener("click", update);
     const hide = make("button", "outline-btn", say("Later")); // comes back the next time the app opens
     hide.addEventListener("click", () => updateBox.remove());
     buttons.append(now, hide);
     box.append(make("h2", "", say("A new version of the app is ready")), news, buttons);
     updateBox.append(box);
   }
+  // Most updates are only new pages: the app fetches them itself and nothing has to be installed.
+  const UPDATED = "bhajansangrah_updated";
+  let newest = null;
+  const working = make("dialog", "steps working");
+  const workingTitle = make("h2");
+  const workingText = make("p");
+  const workingClose = make("button", "gold-btn", say("Close"));
+  workingClose.addEventListener("click", () => working.close());
+  working.addEventListener("cancel", event => { if (workingClose.hidden) event.preventDefault(); });
+  working.append(workingTitle, workingText, workingClose);
+  document.body.append(working);
+  function update() {
+    if (!window.BhajanApp.update || newest.native > window.BhajanApp.build()) return steps.showModal(); // needs a new APK
+    workingTitle.textContent = say("Updating the app…");
+    workingText.textContent = say("It takes a few seconds. Please keep the internet on.");
+    workingClose.hidden = true;
+    working.showModal();
+    store(UPDATED, {version: newest.version, news: news.textContent});
+    window.BhajanApp.update(newest.version); // opens the new pages, or calls the next line
+  }
+  window.bhajanUpdateFailed = () => {
+    workingTitle.textContent = say("Update app");
+    workingText.textContent = say("The update did not work. Check the internet and try again.");
+    workingClose.hidden = false;
+  };
+  const updated = load(UPDATED, null);
+  if (version && updated?.version === version) {
+    store(UPDATED, null);
+    const box = make("article", "today-card update");
+    const fine = make("button", "gold-btn", say("Done"));
+    const place = make("section", "section on-home");
+    fine.addEventListener("click", () => place.remove());
+    box.append(make("h2", "", say("The app is updated ✓")), make("p", "", updated.news), fine);
+    place.append(box);
+    $("today").parentElement.prepend(place);
+  }
+
   let checked = 0;
   let found = false;
   async function lookForUpdate() {
@@ -350,6 +394,7 @@
       const latest = await response.json();
       checked = Date.now();
       if (!Number.isInteger(latest.version)) return;
+      newest = latest;
       found = latest.version > version;
       if (!found) {
         versionState.textContent = `1.${version} · ${say("Newest")}`;
@@ -357,7 +402,7 @@
       }
       news.textContent = latest.news?.[document.documentElement.lang] || latest.news?.en || "";
       $("today").parentElement.prepend(updateBox);
-      row("update", "Update app", () => steps.showModal(), "main-row");
+      row("update", "Update app", update, "main-row");
       menuTop.after(menu.lastElementChild);
       dots.classList.add("has-update");
     } catch { /* no internet */ }
@@ -469,4 +514,5 @@
   });
 
   if (memory.get() !== null) enter(memory.get()); else show("home");
+  window.bhajansReady.then(() => window.BhajanApp?.started?.()); // everything above works: keep these pages
 })();

@@ -23,14 +23,22 @@ const PUJA = ["jagiye-shri-prannath-prabhati", "puran-brahm-brahm-se-nyare", "ma
   "karagre-vasate-lakshmi", "gayatri-mantra", "shantakaram-bhujagashayanam", "tvameva-mata", "asato-ma-sadgamaya",
   "shubham-karoti-kalyanam-lighting-the-lamp", "om-jai-jagdish-hare", "aarti-kije-hanuman-lala-ki", "karpura-gauram"];
 const PRANAMI_DEITIES = ["Shri Raj Shyamaji", "Mahamati Prannath", "Shri Devchandraji"];
-const isPranami = item => item.collection === "Pranami" || PRANAMI_DEITIES.includes(item.deity);
+const isPranami = item => ["Pranami", "Bani"].includes(item.collection) || PRANAMI_DEITIES.includes(item.deity);
 // Pranami deities come first in every list.
 const rank = name => PRANAMI_DEITIES.includes(name) ? PRANAMI_DEITIES.indexOf(name) : 99;
 const KINDS = ["Aarti", "Chalisa", "Mantra", "Stotra", "Bhajan", "Kirtan"];
 const FEW = 6; // bhajans of each kind on the first page
 const kind = item => KINDS.indexOf(item.category);
-let section = ""; // "pranami", "others", or "" for both
-const inSection = item => !section || isPranami(item) === (section === "pranami");
+// The folders on the first page. The verses in "bani" are Pranami too, so they are in both of those.
+const FOLDERS = {
+  krishna: item => !isPranami(item) && item.deity === "Krishna",
+  devi: item => !isPranami(item) && item.deity !== "Krishna",
+  pranami: isPranami,
+  bani: item => item.collection === "Bani"
+};
+const FOLDER_NAMES = {krishna: "Krishna bhajans", devi: "Gods and goddesses", pranami: "Pranami bhajans", bani: "Bani"};
+let section = ""; // a name in FOLDERS, or "" for everything
+const inSection = item => !section || FOLDERS[section](item);
 // What this visitor wants to see first: "pranami" (the usual) or "others" (all Hindu deities).
 let first = load("bhajansangrah_first", "") === "others" ? "others" : "pranami";
 let collection = ""; // chosen time of day or festival
@@ -82,6 +90,7 @@ async function loadBhajans() {
   render();
   showPuja();
   showDaily();
+  showFolders();
 }
 // ---------- Puja for this time of day ----------
 let queue = []; // the bhajans of the puja that is open in the reader, in order
@@ -189,7 +198,7 @@ function fillFilters() {
     select.value = values.includes(chosen) ? chosen : "";
   }
   const festivals = new Set(bhajans.filter(inSection).map(item => item.collection)
-    .filter(name => name && name !== "Pranami" && !DAILY.includes(name)));
+    .filter(name => name && !["Pranami", "Bani"].includes(name) && !DAILY.includes(name)));
   const names = [...DAILY, ...[...festivals].sort()];
   if (!names.includes(collection)) collection = "";
   document.querySelectorAll("[data-section]").forEach(tab =>
@@ -221,6 +230,19 @@ function setSection(name) {
 document.querySelectorAll("[data-section]").forEach(tab =>
   tab.addEventListener("click", () => setSection(tab.dataset.section)));
 $("heroPranami").addEventListener("click", () => setSection("pranami"));
+document.querySelectorAll("[data-folder]").forEach(folder =>
+  folder.addEventListener("click", () => {
+    const name = folder.dataset.folder;
+    if (window.bhajanFolder) return window.bhajanFolder(name); // the Android app has its own screens
+    window.bhajanLibrary({section: name});
+    $("library").scrollIntoView();
+    $("library").focus({preventScroll: true});
+  }));
+function showFolders() {
+  document.querySelectorAll("[data-folder]").forEach(folder => {
+    folder.querySelector("small").textContent = t("{n} bhajans", {n: bhajans.filter(FOLDERS[folder.dataset.folder]).length});
+  });
+}
 
 function render() {
   const typed = searchInput.value.toLowerCase().split(/\s+/).filter(Boolean);
@@ -250,17 +272,16 @@ function render() {
       : "No bhajan matches. Try another spelling or clear the filters.")));
     return;
   }
-  // The headings appear only when both kinds are listed.
-  const pranami = items.filter(isPranami);
-  const others = items.filter(item => !isPranami(item));
+  // One group for each folder; the headings appear only when more than one is listed.
+  const groups = (first === "pranami" ? ["pranami", "krishna", "devi"] : ["krishna", "devi", "pranami"])
+    .map(name => [name, items.filter(FOLDERS[name])]).filter(([, list]) => list.length);
   const heading = text => el("h3", "group-title", t(text));
   // The first page stays short: a few of each kind, then a button for the rest.
-  const few = list => {
+  const few = (list, name) => {
     if (filtered || list.length <= FEW) return list.map(card);
     const more = el("button", "outline-btn see-all", t("See all {n}", {n: list.length}));
     more.type = "button";
     more.addEventListener("click", () => {
-      const name = isPranami(list[0]) ? "pranami" : "others";
       setSection(name);
       document.querySelector(`[data-section="${name}"]`).focus({preventScroll: true});
       $("library").scrollIntoView();
@@ -270,15 +291,22 @@ function render() {
     const rest = list.filter(item => !added.includes(item));
     return [...[...added, ...rest].slice(0, FEW).map(card), more];
   };
-  grid.replaceChildren(...(pranami.length && others.length
-    ? (first === "pranami" ? [["Pranami bhajans", pranami], ["All Hindu deities", others]]
-      : [["All Hindu deities", others], ["Pranami bhajans", pranami]])
-      .flatMap(([title, list]) => [heading(title), ...few(list)])
-    : few(items)));
+  grid.replaceChildren(...groups.flatMap(([name, list]) =>
+    groups.length > 1 ? [heading(FOLDER_NAMES[name]), ...few(list, name)] : few(list, name)));
+}
+
+// Rajshyamaji for Pranami bhajans, Krishna for Krishna bhajans, a lamp for all other deities.
+function cardPicture(item) {
+  const name = isPranami(item) ? "logo" : item.deity === "Krishna" ? "krishna" : "";
+  const picture = el(name ? "img" : "b", "card-picture", name ? "" : "🪔");
+  if (name) Object.assign(picture, {src: `static/img/${name}-small.jpg`, alt: "", width: 44, height: 44, loading: "lazy"});
+  else picture.setAttribute("aria-hidden", "true");
+  return picture;
 }
 
 function card(item) {
   const box = el("article", "bhajan-card");
+  box.append(cardPicture(item));
   const heading = el("h3");
   const link = el("a", "", item.title);
   link.href = `#bhajan/${encodeURIComponent(item.slug)}`;
@@ -325,6 +353,7 @@ window.bhajanCommunity = {
     items.forEach(item => { if (item.language === "Bhojpuri" && !item.collection) item.collection = "Bhojpuri"; });
     community = items;
     fillFilters();
+    showFolders();
     render();
     syncReader();
   }

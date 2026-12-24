@@ -68,9 +68,8 @@ input, select, textarea { background: var(--panel); border: 1px solid var(--line
 .toolbar input { flex: 1 1 260px; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .hero-actions .outline-btn { padding: 11px 20px; }
-.sections { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--gold); border-radius: 6px; overflow: hidden; margin-bottom: 14px; }
-.sections button { background: var(--panel); color: var(--gold-light); border: 0; padding: 12px 6px; font-weight: 600; min-height: 48px; }
-.sections button + button { border-left: 1px solid var(--line); }
+.sections { display: flex; flex-wrap: wrap; gap: 1px; border: 1px solid var(--gold); border-radius: 6px; overflow: hidden; margin-bottom: 14px; }
+.sections button { flex: 1 1 auto; background: var(--panel); color: var(--gold-light); border: 0; padding: 12px 14px; font-weight: 600; min-height: 48px; box-shadow: 0 0 0 1px var(--line); }
 .sections button[aria-pressed="true"] { background: var(--gold); color: #211707; }
 .sections button:focus-visible { outline-offset: -4px; }
 .collections:empty { display: none; }
@@ -254,3 +253,20 @@ dialog.jap { width: min(420px, calc(100% - 24px)); text-align: center; }
 .jap-tap b { font: 700 64px/1.1 system-ui, sans-serif; color: var(--gold-light); }
 .jap-tap span { color: var(--muted); }
 .jap .card-actions { justify-content: center; }
+
+/* Google, once it is switched on: the easiest way comes first */
+.way.google-on { grid-column: 1 / -1; order: -1; justify-content: center; background: #fff; color: #1f1f1f; border-color: #fff; font-weight: 600; font-size: 17px; }
+.ways.with-google #emailWay { grid-column: 1 / -1; }
+.way.google-on:hover { background: #f1f1f1; }
+
+/* The four folders on the first page */
+.folders { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; padding-bottom: 18px; }
+.folder { display: grid; justify-items: center; align-content: start; gap: 6px; padding: 18px 8px 14px; background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 14px; }
+.folder:hover { border-color: var(--gold); }
+.folder img, .folder b { width: 84px; height: 84px; border-radius: 50%; border: 2px solid var(--gold); }
+.folder b { display: grid; place-items: center; font-size: 42px; line-height: 1; background: rgba(216, 182, 106, .14); }
+.folder strong { font-size: 17px; line-height: 1.3; color: var(--gold-light); }
+.folder small { color: var(--muted); }
+@media (max-width: 700px) { .folders { grid-template-columns: 1fr 1fr; gap: 10px; } }
+b.card-picture { display: grid; place-items: center; font-size: 22px; line-height: 1; background: rgba(216, 182, 106, .14); }
+.card-picture { flex: none; width: 44px; height: 44px; align-self: flex-start; border-radius: 50%; border: 1px solid var(--gold); margin-bottom: 8px; }

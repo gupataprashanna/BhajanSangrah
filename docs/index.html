@@ -53,6 +53,13 @@
       <img class="hero-photo" src="static/img/logo.jpg" alt="Shri Raj Shyamaji" width="330" height="330">
     </section>
 
+    <section class="section folders" id="folders" aria-label="Bhajan folders">
+      <button class="folder" type="button" data-folder="krishna"><img src="static/img/krishna-small.jpg" alt="" width="84" height="84"><strong>Krishna bhajans</strong><small></small></button>
+      <button class="folder" type="button" data-folder="devi"><b aria-hidden="true">🪔</b><strong>Gods and goddesses</strong><small></small></button>
+      <button class="folder" type="button" data-folder="pranami"><img src="static/img/logo-small.jpg" alt="" width="84" height="84"><strong>Pranami bhajans</strong><small></small></button>
+      <button class="folder" type="button" data-folder="bani"><b aria-hidden="true">📖</b><strong>Bani</strong><small></small></button>
+    </section>
+
     <section class="section today" id="today" aria-label="Today">
       <article class="today-card puja" id="pujaCard" hidden>
         <h2>Puja for this time</h2>
@@ -340,8 +347,10 @@
       <button class="small-btn first-switch" id="firstSwitch" type="button"></button>
       <div class="sections" role="group" aria-label="Collection">
         <button type="button" data-section="" aria-pressed="true">Everything</button>
+        <button type="button" data-section="krishna" aria-pressed="false">Krishna</button>
+        <button type="button" data-section="devi" aria-pressed="false">Gods and goddesses</button>
         <button type="button" data-section="pranami" aria-pressed="false">Pranami</button>
-        <button type="button" data-section="others" aria-pressed="false">All Hindu deities</button>
+        <button type="button" data-section="bani" aria-pressed="false">Bani</button>
       </div>
       <div class="toolbar">
         <input id="searchInput" type="search" aria-label="Search" placeholder="Search: हनुमान or hanuman">
@@ -552,7 +561,7 @@
           <label>Author<input name="author" maxlength="200" placeholder="Tulsidas"></label>
           <label>Category<select name="category"><option value="Bhajan">Bhajan</option><option value="Aarti">Aarti</option><option value="Chalisa">Chalisa</option><option value="Mantra">Mantra</option><option value="Stotra">Stotra</option><option value="Kirtan">Kirtan</option></select></label>
           <label>Language<select name="language"><option value="Nepali">Nepali</option><option value="Hindi">Hindi</option><option value="Sanskrit">Sanskrit</option><option value="Gujarati">Gujarati</option><option value="Awadhi">Awadhi</option><option value="Braj">Braj</option><option value="Bhojpuri">Bhojpuri</option><option value="Other">Other</option></select></label>
-          <label>Collection<select name="collection"><option value="">None</option><option value="Pranami">Pranami</option><option value="Hindi Krishna bhajans">Hindi Krishna bhajans</option><option value="Bhojpuri">Bhojpuri</option><option value="Morning aarti">Morning aarti</option><option value="Afternoon aarti">Afternoon aarti</option><option value="Evening aarti">Evening aarti</option><option value="Night aarti">Night aarti</option><option value="Morning prayer">Morning prayer</option><option value="Janmashtami">Janmashtami</option><option value="Shivaratri">Shivaratri</option><option value="Navaratri">Navaratri</option><option value="Dashain">Dashain</option><option value="Tihar">Tihar</option><option value="Teej">Teej</option><option value="Ganesh Chaturthi">Ganesh Chaturthi</option></select></label>
+          <label>Collection<select name="collection"><option value="">None</option><option value="Pranami">Pranami</option><option value="Bani">Bani</option><option value="Hindi Krishna bhajans">Hindi Krishna bhajans</option><option value="Bhojpuri">Bhojpuri</option><option value="Morning aarti">Morning aarti</option><option value="Afternoon aarti">Afternoon aarti</option><option value="Evening aarti">Evening aarti</option><option value="Night aarti">Night aarti</option><option value="Morning prayer">Morning prayer</option><option value="Janmashtami">Janmashtami</option><option value="Shivaratri">Shivaratri</option><option value="Navaratri">Navaratri</option><option value="Dashain">Dashain</option><option value="Tihar">Tihar</option><option value="Teej">Teej</option><option value="Ganesh Chaturthi">Ganesh Chaturthi</option></select></label>
         </div>
         <label>Lyrics<textarea name="lyrics" rows="7" required maxlength="50000" placeholder="One line per row, with an empty row between verses"></textarea></label>
 

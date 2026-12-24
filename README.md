@@ -60,9 +60,13 @@ The first start creates a random password and saves it in `instance/admin_login.
 
 The `instance/` folder holds the database and the password. Git ignores it. Back it up, and never publish it.
 
+## Folders
+
+The first page and the library sort bhajans into folders (`FOLDERS` in `static/js/app.js`). To put a text into **वाणी (Bani)**, choose the collection **Bani** when you add or edit it in the admin page, then build and publish.
+
 ## Visitor accounts
 
-Sign-in with Google, email, phone number or Apple ID is built in and stays hidden until you connect a Firebase project. See [ACCOUNTS.md](ACCOUNTS.md) for the steps and costs.
+Sign-in with a name, email or Google is built in and starts when you connect a Firebase project; phone number and Apple ID can be added later. See [ACCOUNTS.md](ACCOUNTS.md) for the steps and costs.
 
 ## Publish it free on GitHub Pages
 
@@ -99,7 +103,13 @@ To install it, download `BhajanSangrah.apk` from the repository's **Releases** p
 
 To build it, run `build_static.py`, then `android/build.sh VERSION_NUMBER https://YOUR-USERNAME.github.io/BhajanSangrah/`. The top of `android/build.sh` lists the tools it needs. Use a higher version number each time.
 
-Installed apps show an **Update** message when `static/app.json` on the published site has a higher number than their own. For each new version, write its number and a short note in English, Hindi and Nepali there, publish the site, and add the APK to a new release. Versions before 1.14 do not have this message.
+Installed apps show an **Update** message when `static/app.json` on the published site has a higher `version` than their own. From 1.16 on, pressing **Update** fetches the new pages from the site and shows them; nothing has to be installed. For each new version:
+
+1. In `static/app.json`, raise `version` and write what is new in English, Hindi and Nepali. Set `native` to this version only if Java code, the manifest, icons or song files changed; then people install the new APK.
+2. Run `build_static.py`, then `android/pack_update.sh VERSION_NUMBER` (makes and signs `docs/app/pages-N.zip`) and `android/build.sh`.
+3. Publish the site and add the APK to a new release, for new people.
+
+The app accepts new pages only when they are signed with its own key, and goes back to the pages it was installed with if new ones do not start twice.
 
 The signing key is created in `instance/`. Keep a backup: phones accept updates only if they are signed with the same key.
 

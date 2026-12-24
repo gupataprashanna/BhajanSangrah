@@ -9,7 +9,7 @@ Visitors can read everything without an account. An account keeps their favourit
 | Phone number | Paid per SMS | Firebase Blaze plan with a billing account |
 | Apple ID | Apple's yearly membership fee | Apple Developer Program membership |
 
-The sign-in window shows all four. A method that is missing from `providers` says "Coming soon" and sends people to the name or email form. In the Android app only name/email works for now: Google and Apple refuse sign-in windows inside apps, and the phone number needs a browser check.
+The sign-in window shows all four. A method that is missing from `providers` says "Coming soon" and sends people to the name or email form. Google starts by itself: the site asks Firebase whether Google is switched on and the site address is authorised, so nothing has to be published again after step 2. In the Android app (1.16 or newer) the Google button opens `app-login.html` in the phone's browser, where people choose an account, and then returns to the app. Phone and Apple are not available in the app.
 
 Start with Google and username/email. Add the others later. An account made with only a username has no email, so its password cannot be reset until the visitor adds an email under **Account → Password**. After opening the link in that email, they sign in with the email in place of the name.
 

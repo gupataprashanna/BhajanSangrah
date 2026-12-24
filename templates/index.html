@@ -65,6 +65,13 @@
       <img class="hero-photo" src="static/img/logo.jpg" alt="Shri Raj Shyamaji" width="330" height="330">
     </section>
 
+    <section class="section folders" id="folders" aria-label="Bhajan folders">
+      <button class="folder" type="button" data-folder="krishna"><img src="static/img/krishna-small.jpg" alt="" width="84" height="84"><strong>Krishna bhajans</strong><small></small></button>
+      <button class="folder" type="button" data-folder="devi"><b aria-hidden="true">🪔</b><strong>Gods and goddesses</strong><small></small></button>
+      <button class="folder" type="button" data-folder="pranami"><img src="static/img/logo-small.jpg" alt="" width="84" height="84"><strong>Pranami bhajans</strong><small></small></button>
+      <button class="folder" type="button" data-folder="bani"><b aria-hidden="true">📖</b><strong>Bani</strong><small></small></button>
+    </section>
+
     <section class="section today" id="today" aria-label="Today">
       <article class="today-card puja" id="pujaCard" hidden>
         <h2>Puja for this time</h2>
@@ -145,8 +152,10 @@
       <button class="small-btn first-switch" id="firstSwitch" type="button"></button>
       <div class="sections" role="group" aria-label="Collection">
         <button type="button" data-section="" aria-pressed="true">Everything</button>
+        <button type="button" data-section="krishna" aria-pressed="false">Krishna</button>
+        <button type="button" data-section="devi" aria-pressed="false">Gods and goddesses</button>
         <button type="button" data-section="pranami" aria-pressed="false">Pranami</button>
-        <button type="button" data-section="others" aria-pressed="false">All Hindu deities</button>
+        <button type="button" data-section="bani" aria-pressed="false">Bani</button>
       </div>
       <div class="toolbar">
         <input id="searchInput" type="search" aria-label="Search" placeholder="Search: हनुमान or hanuman">

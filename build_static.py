@@ -38,6 +38,7 @@ with app.app_context():
     privacy = render_template("privacy.html", site_url=site_url, contact_url=contact_url)
 (docs / "index.html").write_text(page, encoding="utf-8")
 (docs / "privacy.html").write_text(privacy, encoding="utf-8")
+shutil.copy(str(BASE_DIR / "templates" / "app-login.html"), str(docs / "app-login.html"))  # Google sign-in for the Android app
 if (docs / "bhajan").exists():
     shutil.rmtree(str(docs / "bhajan"))
 (docs / "bhajan").mkdir()

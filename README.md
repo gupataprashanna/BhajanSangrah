@@ -89,7 +89,7 @@ To host the admin area online as well, run `gunicorn app:app` on a Python host w
 
 ## Android app
 
-The app contains the whole library, so it works without internet. When the phone is online, it also picks up new bhajans from the published site.
+The app contains the whole library, so it works without internet. When the phone is online, it also picks up new bhajans from the published site. Songs kept on the site play inside the app; YouTube songs open in the phone's YouTube app.
 
 To install it, download `BhajanSangrah.apk` from the repository's **Releases** page on an Android 7 or newer phone, open it, and allow installs from your browser when asked.
 

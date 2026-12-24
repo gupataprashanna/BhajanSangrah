@@ -152,6 +152,9 @@ public class MainActivity extends Activity {
                 path = "index.html";
             }
             try {
+                if (path.endsWith(".mp3")) {
+                    return music(path, request.getRequestHeaders());
+                }
                 InputStream body = path.equals("bhajans.json") ? library() : getAssets().open("www/" + path);
                 return new WebResourceResponse(mimeType(path), "utf-8", body);
             } catch (IOException missing) {
@@ -159,6 +162,39 @@ public class MainActivity extends Activity {
                         new ByteArrayInputStream(new byte[0]));
             }
         }
+    }
+
+    /** Songs are sent in the parts the player asks for; without this they cannot repeat. */
+    private WebResourceResponse music(String path, java.util.Map<String, String> asked) throws IOException {
+        byte[] song;
+        try (InputStream in = getAssets().open("www/" + path)) {
+            song = readAll(in);
+        }
+        int from = 0;
+        int to = song.length - 1;
+        String range = null;
+        for (java.util.Map.Entry<String, String> header : asked.entrySet()) {
+            if ("range".equalsIgnoreCase(header.getKey())) {
+                range = header.getValue();
+            }
+        }
+        java.util.regex.Matcher part = java.util.regex.Pattern.compile("bytes=(\\d{1,9})-(\\d{0,9})")
+                .matcher(range == null ? "" : range);
+        boolean partial = part.matches() && Integer.parseInt(part.group(1)) < song.length;
+        if (partial) {
+            from = Integer.parseInt(part.group(1));
+            if (!part.group(2).isEmpty()) {
+                to = Math.max(from, Math.min(to, Integer.parseInt(part.group(2))));
+            }
+        }
+        java.util.Map<String, String> headers = new java.util.HashMap<>();
+        headers.put("Accept-Ranges", "bytes");
+        headers.put("Content-Length", String.valueOf(to - from + 1));
+        if (partial) {
+            headers.put("Content-Range", "bytes " + from + "-" + to + "/" + song.length);
+        }
+        return new WebResourceResponse("audio/mpeg", null, partial ? 206 : 200, partial ? "Partial Content" : "OK",
+                headers, new ByteArrayInputStream(song, from, to - from + 1));
     }
 
     /** The newest library: from the website, else the last download, else the copy inside the app. */
@@ -191,19 +227,23 @@ public class MainActivity extends Activity {
                 throw new IOException("HTTP " + connection.getResponseCode());
             }
             try (InputStream in = connection.getInputStream()) {
-                ByteArrayOutputStream out = new ByteArrayOutputStream();
-                byte[] buffer = new byte[16384];
-                for (int n; (n = in.read(buffer)) > 0; ) {
-                    out.write(buffer, 0, n);
-                    if (out.size() > MAX_LIBRARY) {
-                        throw new IOException("Library is too large");
-                    }
-                }
-                return out.toByteArray();
+                return readAll(in);
             }
         } finally {
             connection.disconnect();
         }
+    }
+
+    private static byte[] readAll(InputStream in) throws IOException {
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        byte[] buffer = new byte[16384];
+        for (int n; (n = in.read(buffer)) > 0; ) {
+            out.write(buffer, 0, n);
+            if (out.size() > MAX_LIBRARY) {
+                throw new IOException("File is too large");
+            }
+        }
+        return out.toByteArray();
     }
 
     private static String mimeType(String path) {

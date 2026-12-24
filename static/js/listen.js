@@ -11,6 +11,8 @@
   let endAt = 0;
   let video = null; // the button whose YouTube video is open
   let videoTimer = 0;
+  const inApp = Boolean(window.BhajanApp); // YouTube does not play inside the Android app, so its own app opens
+  const watch = id => `https://www.youtube.com/watch?v=${id}`;
 
   function show() {
     const playing = !player.paused;
@@ -38,6 +40,10 @@
     player.pause();
     message.textContent = "";
     if (open) return;
+    if (inApp) {
+      location.href = watch(button.dataset.video);
+      return;
+    }
     if (!navigator.onLine) {
       message.textContent = t("The music could not be played. Please check the internet.");
       return;
@@ -88,16 +94,18 @@
       readerPlay.textContent = t(video === readerPlay ? "■ Stop" : readerPlay.dataset.label);
       readerPlay.hidden = !id;
       // A way to listen when YouTube will not play inside this page.
+      readerFind.hidden = inApp && Boolean(id);
       readerFind.textContent = t(id ? "Open in YouTube" : "Find it on YouTube");
-      readerFind.href = id ? `https://www.youtube.com/watch?v=${id}`
+      readerFind.href = id ? watch(id)
         : `https://www.youtube.com/results?search_query=${encodeURIComponent(item.title)}`;
     }
   };
   // Music from inside the reader: this bhajan, or else the last piece chosen, or the one that suits the hour.
   readerMusic.addEventListener("click", () => {
-    if (readerPlay.dataset.video && player.paused) return readerPlay.click();
+    if (!inApp && readerPlay.dataset.video && player.paused) return readerPlay.click();
     const hour = new Date().getHours();
-    (chosen || songs[hour >= 3 && hour < 11 ? 0 : hour >= 16 && hour < 20 ? 1 : hour >= 11 && hour < 16 ? 3 : 2] || songs[0]).click();
+    const suits = hour >= 3 && hour < 11 ? "bihan-bansuri" : hour >= 16 && hour < 20 ? "sanjh-mandir" : hour >= 11 && hour < 16 ? "santoor" : "rati-nadi";
+    (chosen || songs.find(button => button.dataset.song.includes(suits)) || songs[0]).click();
   });
   times.forEach(button => button.addEventListener("click", () => {
     minutes = Number(button.dataset.minutes);

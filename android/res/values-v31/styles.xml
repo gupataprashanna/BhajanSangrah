@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="AppTheme" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/opening</item>
+        <item name="android:statusBarColor">#0c0a08</item>
+        <item name="android:navigationBarColor">#0c0a08</item>
+        <!-- Android 12 and newer show the app icon first; an empty one lets the photo come first. -->
+        <item name="android:windowSplashScreenBackground">@color/opening</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/nothing</item>
+    </style>
+</resources>

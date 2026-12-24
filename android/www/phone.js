@@ -1,10 +1,13 @@
-// Turns the page into an app: a sign-in screen first, then five screens with buttons at the bottom.
+// Turns the page into an app with five screens and buttons at the bottom.
+// Without signing in, Home shows a few everyday things; everything else opens after signing in.
 // build.sh adds this file to the Android app only; the website does not use it.
 "use strict";
 (() => {
   const WORDS = {
     "Home": ["होम", "गृहपृष्ठ"], "Bhajans": ["भजन", "भजन"], "Music": ["संगीत", "सङ्गीत"], "Favourites": ["पसंदीदा", "मनपर्ने"], "Profile": ["प्रोफ़ाइल", "प्रोफाइल"],
     "Pranam ji": ["प्रणाम जी", "प्रणाम जी"], "Sign in to open all bhajans, puja and music. It is free.": ["सभी भजन, पूजा और संगीत खोलने के लिए लॉग इन करें। यह निःशुल्क है।", "सबै भजन, पूजा र सङ्गीत खोल्न लग इन गर्नुहोस्। यो निःशुल्क छ।"],
+    "Everyday prayers": ["रोज़ की प्रार्थनाएँ", "दैनिक प्रार्थना"], "Later": ["बाद में", "पछि"],
+    "Sign in": ["लॉग इन", "लग इन"], "All bhajans, puja, music and favourites open after signing in. It is free.": ["सभी भजन, पूजा, संगीत और पसंदीदा लॉग इन के बाद खुलेंगे। यह निःशुल्क है।", "सबै भजन, पूजा, सङ्गीत र मनपर्ने लग इन गरेपछि खुल्छन्। यो निःशुल्क छ।"],
     "Connecting…": ["जुड़ रहा है…", "जोडिँदैछ…"], "Internet is needed to sign in the first time.": ["पहली बार लॉग इन के लिए इंटरनेट चाहिए।", "पहिलो पटक लग इन गर्न इन्टरनेट चाहिन्छ।"],
     "Try again": ["फिर कोशिश करें", "फेरि प्रयास गर्नुहोस्"], "Search": ["खोजें", "खोज्नुहोस्"], "Back": ["वापस", "फर्कनुहोस्"], "Share": ["भेजें", "पठाउनुहोस्"],
     "Pranami": ["प्रणामी", "प्रणामी"], "Aarti": ["आरती", "आरती"], "Chalisa": ["चालीसा", "चालीसा"], "Mantra": ["मंत्र", "मन्त्र"], "Hindi Krishna": ["हिन्दी कृष्ण", "हिन्दी कृष्ण"], "Bhojpuri": ["भोजपुरी", "भोजपुरी"],
@@ -55,7 +58,9 @@
   find.append(icon(DRAW.search));
   find.setAttribute("aria-label", say("Search"));
   find.addEventListener("click", () => { open("library"); $("searchInput").focus(); });
-  bar.append(logo, title, find);
+  const signIn = make("button", "gold-btn guest-only", say("Sign in"));
+  signIn.addEventListener("click", () => ask());
+  bar.append(logo, title, find, signIn);
   document.body.prepend(bar);
 
   const tabs = make("nav", "tabs");
@@ -78,12 +83,30 @@
     ["🏔️", "Nepali", {language: "Nepali"}], ["🎶", "Bhojpuri", {collection: "Bhojpuri"}], ["+", "Add bhajan", null]]) {
     const button = make("button");
     button.append(make("b", "", sign), say(text));
-    button.addEventListener("click", () => choice ? open("library", choice) : known ? $("submitOpen").click() : open("profile"));
+    button.addEventListener("click", () => choice ? open("library", choice) : known && !guest() ? $("submitOpen").click() : open("profile"));
     grid.append(button);
   }
   tiles.append(grid);
   $("today").classList.add("on-home");
   $("today").before(tiles);
+
+  // What everybody can read without signing in, besides the bhajan of the day.
+  const EVERYDAY = ["mangal-aarti-sukh-ko-nidhan", "hare-krishna-mahamantra", "gayatri-mantra", "vakratunda-mahakaya", "om-jai-jagdish-hare", "hanuman-chalisa"];
+  const everyday = make("section", "section on-home guest-only everyday");
+  const prayers = make("div");
+  const invite = make("div", "invite");
+  const inviteButton = make("button", "gold-btn", say("Sign in"));
+  inviteButton.addEventListener("click", () => ask());
+  invite.append(make("p", "", `🔒 ${say("All bhajans, puja, music and favourites open after signing in. It is free.")}`), inviteButton);
+  everyday.append(make("h2", "", say("Everyday prayers")), prayers, invite);
+  tiles.before(everyday);
+  window.bhajansReady.then(() => {
+    prayers.replaceChildren(...EVERYDAY.map(slug => bhajans.find(item => item.slug === slug)).filter(Boolean).map(item => {
+      const row = make("a", "", item.title);
+      row.href = `#bhajan/${item.slug}`;
+      return row;
+    }));
+  });
 
   // ---------- Sign-in screen and profile, made from the account window of the website ----------
   $("signedOut").hidden = true; // until the account service answers
@@ -98,7 +121,9 @@
   again.addEventListener("click", () => location.reload());
   wait.append(waitText, again);
   const gateLanguage = make("select");
-  gate.append(photo, make("h1", "", `🙏 ${say("Pranam ji")}`), make("p", "", say("Sign in to open all bhajans, puja and music. It is free.")), wait, $("signedOut"), gateLanguage);
+  const later = make("button", "small-btn later", `← ${say("Later")}`);
+  later.addEventListener("click", () => open("home"));
+  gate.append(later, photo, make("h1", "", `🙏 ${say("Pranam ji")}`), make("p", "", say("Sign in to open all bhajans, puja and music. It is free.")), wait, $("signedOut"), gateLanguage);
 
   const profile = make("section", "section");
   profile.id = "profile";
@@ -174,9 +199,15 @@
   $("shareLink").setAttribute("aria-label", say("Share"));
 
   // ---------- Moving between screens ----------
-  let screen = "gate";
+  let screen = "";
+  let wanted = []; // what a guest tried to open; it opens after signing in
+  const guest = () => memory.get() === null;
+  function ask(...what) {
+    wanted = what;
+    show("gate");
+  }
   function open(name, choice) {
-    if (screen === "gate" && memory.get() === null) return;
+    if (guest() && name !== "home") return ask(name, choice);
     show(name);
     if (name === "library" || name === "favourites") window.bhajanLibrary({favorites: name === "favourites", ...choice});
     if (name === "profile") {
@@ -187,6 +218,7 @@
   function show(name) {
     screen = name;
     document.body.dataset.screen = name;
+    document.body.classList.toggle("guest", guest());
     title.textContent = name === "home" ? `${say("Pranam ji")} ${memory.get() || ""}` : say(SCREENS[name] || "");
     logo.hidden = name !== "home";
     find.hidden = name === "library" || name === "profile";
@@ -198,7 +230,7 @@
   const closeWindow = window.bhajanBack;
   window.bhajanBack = () => {
     if (closeWindow()) return true;
-    if (screen === "gate" || screen === "home") return false;
+    if (screen === "home") return false;
     open("home");
     return true;
   };
@@ -206,24 +238,29 @@
     memory.set(name);
     whoName.textContent = name;
     letter.textContent = [...name][0]?.toUpperCase() || "🙏";
-    if (screen === "gate") {
-      show("home");
+    if (document.body.classList.contains("guest")) {
+      if (wanted.length) open(...wanted); else show("home");
+      wanted = [];
       window.bhajanWelcome(); // greets, and asks once what to show first
-    } else if (screen === "home") show("home");
+    } else if (screen === "home" || !screen) show("home");
   }
+  let signUpShown = false;
   document.addEventListener("accountchanged", event => {
     known = true;
     const name = event.detail.name;
     offline.hidden = true;
     wait.hidden = true;
     if (name !== null) return enter(name);
-    const wasMember = memory.get() !== null;
+    const wasMember = !guest();
+    if (!wasMember && signUpShown) return;
+    signUpShown = true;
     memory.set(null);
+    if (!wasMember) return $("signUpTop").click(); // people new to the app see "Create your account" first
     document.querySelectorAll("dialog[open]").forEach(dialog => dialog.close());
     player.pause();
     player.removeAttribute("src");
     showMini();
-    $(wasMember ? "accountOpen" : "signUpTop").click(); // people new to the app see "Create your account" first
+    $("accountOpen").click();
     show("gate");
   });
   document.addEventListener("accountfailed", () => {
@@ -232,5 +269,5 @@
     again.hidden = false;
   });
 
-  if (memory.get() !== null) enter(memory.get()); else show("gate");
+  if (memory.get() !== null) enter(memory.get()); else show("home");
 })();

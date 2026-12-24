@@ -90,6 +90,13 @@ public class MainActivity extends Activity {
         words.addView(line("\uD83D\uDE4F \u092A\u094D\u0930\u0923\u093E\u092E \u091C\u0940 \uD83D\uDE4F", 30, 0xFFFFE9B0, 10)); // Pranam ji
         words.addView(line("BhajanSangrah \u00B7 \u092D\u091C\u0928 \u0938\u0902\u0917\u094D\u0930\u0939", 17, 0xFFFFFFFF, 22));
         screen.addView(words);
+        // The greeting glows softly while the photo stays steady.
+        final android.animation.ObjectAnimator glow =
+                android.animation.ObjectAnimator.ofFloat(words.getChildAt(0), View.ALPHA, 1f, 0.35f);
+        glow.setDuration(700);
+        glow.setRepeatCount(android.animation.ObjectAnimator.INFINITE);
+        glow.setRepeatMode(android.animation.ObjectAnimator.REVERSE);
+        glow.start();
         addContentView(screen, new android.view.ViewGroup.LayoutParams(
                 android.view.ViewGroup.LayoutParams.MATCH_PARENT, android.view.ViewGroup.LayoutParams.MATCH_PARENT));
         final Runnable leave = new Runnable() {
@@ -99,6 +106,7 @@ public class MainActivity extends Activity {
                 screen.animate().alpha(0f).setDuration(400).withEndAction(new Runnable() {
                     @Override
                     public void run() {
+                        glow.cancel();
                         if (screen.getParent() != null) {
                             ((android.view.ViewGroup) screen.getParent()).removeView(screen);
                         }

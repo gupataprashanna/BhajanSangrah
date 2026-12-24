@@ -37,7 +37,20 @@ body[data-screen="gate"] :is(.tabs, .app-bar, .mini) { display: none !important;
 .mini img { border-radius: 8px; }
 .mini strong { flex: 1; font: 18px/1.4 var(--verse); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-/* Before signing in */
+/* Without signing in: everyday things are open, the rest has a lock */
+body:not(.guest) .guest-only, body[data-screen]:not(.guest) main > .guest-only, .guest #pujaCard, .guest .mini, .guest .app-bar .icon-btn, .guest #readerFav, .guest #readerMusic, .guest #reader #reportOpen { display: none !important; }
+.app-bar .gold-btn { padding: 8px 16px; min-height: 44px; }
+.everyday h2 { font-size: 20px; margin: 0 0 6px; color: var(--gold); }
+.everyday a { display: flex; align-items: center; gap: 12px; min-height: 58px; font: 19px/1.4 var(--verse); color: var(--gold-light); border-bottom: 1px solid var(--line); }
+.everyday a::before { content: "ॐ"; flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: rgba(216, 182, 106, .16); color: var(--gold); }
+.invite { background: var(--panel); border: 1px solid var(--gold); border-radius: 16px; padding: 14px 16px; margin-top: 16px; }
+.invite p { margin: 0 0 10px; }
+.guest .tiles button, .guest .tabs button:not(:first-child) { position: relative; }
+.guest .tiles button::after, .guest .tabs button:not(:first-child)::after { content: "🔒"; position: absolute; top: 5px; right: 6px; font-size: 12px; line-height: 1; }
+.guest .tabs button:not(:first-child)::after { right: 14%; }
+#gate .later { display: block; margin: 0 auto -40px 0; border: 0; min-height: 44px; }
+
+/* The sign-in screen */
 #gate { min-height: 100vh; min-height: 100dvh; padding: 16px 22px; text-align: center; background: radial-gradient(ellipse at 50% 0, rgba(151, 105, 36, .4), transparent 55%); }
 #gate > img { border-radius: 50%; border: 3px solid var(--gold); }
 #gate h1 { font-size: 23px; margin: 4px 0 2px; }

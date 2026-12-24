@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <color name="opening">#070E21</color> <!-- the colour at the top of the opening photo -->
     <style name="AppTheme" parent="@android:style/Theme.Material.NoActionBar">
-        <item name="android:windowBackground">@android:color/black</item>
+        <item name="android:windowBackground">@color/opening</item>
         <item name="android:statusBarColor">#0c0a08</item>
         <item name="android:navigationBarColor">#0c0a08</item>
     </style>

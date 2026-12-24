@@ -1,6 +1,6 @@
 // Offline reading for the published site. build_static.py copies this file into docs/.
 // The newest copy is always fetched first; the saved copy is used only without internet.
-const CACHE = "bhajansangrah-v21";
+const CACHE = "bhajansangrah-v22";
 const FILES = ["./", "bhajans.json", "static/css/style.css", "static/js/app.js", "static/js/lang.js", "static/js/festivals.js", "static/js/roman.js", "static/js/listen.js", "static/js/worship.js", "static/js/account.js",
   "static/js/firebase-config.js", "static/manifest.json",
   "static/img/logo.jpg", "static/img/krishna.jpg", "static/img/krishna-small.jpg", "static/img/logo-small.jpg", "static/img/shyama-1.jpg", "static/img/shyama-2.jpg",

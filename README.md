@@ -131,6 +131,10 @@ The verses of Mahamati Prannath follow the [Tartam Sagar](https://shritartamsaga
 
 ## Sources of the longer texts
 
+The Bani folder holds the whole Kirantan (133 prakaran) and the Sagar of the Tartam Sagar. Most of them follow the old text as printed by [Shri Prannath Gyanpeeth, Sarsawa](https://www.spjin.org/) (their free PDF files, letters changed to Unicode; verse numbers and totals agree with the book; the notes of the publisher are left out). The author line gives the place, for example "(Tartam Sagar, Kirantan 57)"; the site puts the Bani in that order (`baniPlace` in `static/js/app.js`).
+
+The chalisas of Shiv, Durga and Ganesh and Sankatmochan Hanumanashtak are old texts, taken from [Bhakti Bharat](https://www.bhaktibharat.com/) with clear typing mistakes corrected. The Sanskrit stotras were compared on [Sanskrit Wikisource](https://sa.wikisource.org/) and Bhakti Bharat.
+
 Bhanubhakta Acharya's Bhaktamala is from [Wikisource](https://wikisource.org/wiki/भक्तमाला), with seven clear typing mistakes corrected. Madhurashtakam was compared with Sanskrit Wikisource and Bhakti Bharat.
 
 ## Music and Bhojpuri sources

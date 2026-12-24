@@ -30,10 +30,18 @@ const rank = name => PRANAMI_DEITIES.includes(name) ? PRANAMI_DEITIES.indexOf(na
 const KINDS = ["Aarti", "Chalisa", "Mantra", "Stotra", "Bhajan", "Kirtan"];
 const FEW = 6; // bhajans of each kind on the first page
 const kind = item => KINDS.indexOf(item.category);
-// The folders on the first page. The verses in "bani" are Pranami too, so they are in both.
+// Where a text stands in the Bani: book by book, in the order of the book. The author line says it: "(Tartam Sagar, Kirantan 57)".
+const BOOKS = ["Kirantan", "Sagar"];
+function baniPlace(item) {
+  const [, book, number] = /Tartam Sagar, (\w+) (\d+)/.exec(item.author) || [];
+  return book ? BOOKS.indexOf(book) * 1000 + Number(number) : 9999;
+}
+const bookName = item => baniPlace(item) < 9999 ? `${t(BOOKS[Math.floor(baniPlace(item) / 1000)])} ${baniPlace(item) % 1000}` : "";
+const inBook = (book, from, to) => item => baniPlace(item) >= BOOKS.indexOf(book) * 1000 + from && baniPlace(item) <= BOOKS.indexOf(book) * 1000 + to;
+// The folders on the first page.
 const FOLDERS = {
-  pranami: isPranami,
-  bani: item => item.collection === "Bani",
+  pranami: item => isPranami(item) && item.collection !== "Bani",
+  bani: item => item.collection === "Bani" || baniPlace(item) < 9999, // the evening aarti (Kirantan 56) is in both
   others: item => !isPranami(item)
 };
 const FOLDER_NAMES = {pranami: "Pranami", bani: "Bani", others: "Gods, mantra and chalisa"};
@@ -50,8 +58,13 @@ const PARTS = {
     ["🌙", "Paudhavani", group("Paudhavani", "sada-anand-mangal-mein-rahiye")],
     ["🎉", "Badhai", group("Badhai", "aaj-vadhai-vraj-ghar-ghar")],
     ["📖", "Nitya Path", group("Nitya Path")],
-    ["📜", "Bani", group("Bani")],
     ["🎶", "Bhajan", item => item.collection === "Pranami"]
+  ],
+  bani: [
+    ["📜", "Kirantan 1–50", inBook("Kirantan", 1, 50)],
+    ["📜", "Kirantan 51–100", inBook("Kirantan", 51, 100)],
+    ["📜", "Kirantan 101–133", inBook("Kirantan", 101, 133)],
+    ["🌊", "Sagar", inBook("Sagar", 1, 99)]
   ],
   others: [
     ["🦚", "Krishna", item => item.deity === "Krishna"],
@@ -114,7 +127,7 @@ async function loadBhajans() {
     grid.replaceChildren(el("p", "empty", t("The library could not be loaded. Please refresh the page.")));
     return;
   }
-  bhajans.sort((a, b) => kind(a) - kind(b)); // keeps the order within each kind
+  bhajans.sort((a, b) => kind(a) - kind(b) || baniPlace(a) - baniPlace(b)); // keeps the order within each kind
   fillFilters();
   render();
   showPuja();
@@ -298,6 +311,13 @@ function showFolders() {
   });
 }
 
+// Preparing the long texts takes time on a small phone, so it is done once for each bhajan, at the first search.
+const searchTexts = new WeakMap();
+function searchText(item) {
+  if (!searchTexts.has(item)) searchTexts.set(item, simplify([item.title, item.title_en, item.deity, item.category,
+    TIMES[item.collection] || item.collection, item.author, item.lyrics].join(" ")));
+  return searchTexts.get(item);
+}
 function render() {
   const typed = searchInput.value.toLowerCase().split(/\s+/).filter(Boolean);
   const useful = typed.filter(word => !FILLER.has(word));
@@ -308,8 +328,7 @@ function render() {
     for (const [field, select] of Object.entries(filters)) {
       if (select.value && item[field] !== select.value) return false;
     }
-    const text = simplify([item.title, item.title_en, item.deity, item.category, TIMES[item.collection] || item.collection, item.author, item.lyrics].join(" "));
-    return words.every(word => text.includes(word));
+    return !words.length || words.every(word => searchText(item).includes(word));
   });
   const filtered = showFavorites || section || collection || words.length > 0 || Object.values(filters).some(select => select.value);
   $("count").textContent = filtered
@@ -327,8 +346,11 @@ function render() {
     return;
   }
   // One group for each folder; the headings appear only when more than one is listed.
-  const groups = (first === "pranami" ? ["pranami", "others"] : ["others", "pranami"])
-    .map(name => [name, items.filter(FOLDERS[name])]).filter(([, list]) => list.length);
+  const groups = (first === "pranami" ? ["pranami", "bani", "others"] : ["others", "pranami", "bani"])
+    .map(name => [name, items.filter(FOLDERS[name])])
+    .map(([name, list], index, all) => [name, section ? (name === section ? list : []) : list.filter(item => !all.slice(0, index).some(([, before]) => before.includes(item)))])
+    .filter(([, list]) => list.length);
+  if (section === "bani") groups[0]?.[1].sort((a, b) => baniPlace(a) - baniPlace(b));
   const heading = text => el("h3", "group-title", t(text));
   // The first page stays short: a few of each kind, then a button for the rest.
   const few = (list, name) => {
@@ -365,7 +387,7 @@ function card(item) {
   link.href = `#bhajan/${encodeURIComponent(item.slug)}`;
   heading.append(link);
   box.append(heading, el("p", "title-en", item.title_en), el("p", "preview", firstLines(item)),
-    el("p", "muted", metaText(item)));
+    el("p", "muted", [bookName(item), metaText(item)].filter(Boolean).join(" · ")));
   const actions = el("div", "card-actions");
   const button = (text, action) => {
     const node = el("button", "small-btn", text);

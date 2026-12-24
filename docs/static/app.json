@@ -1,9 +1,9 @@
 {
- "version": 18,
+ "version": 19,
  "native": 16,
  "news": {
-  "en": "The first page shows only three sections: Pranami, Bani and Others. The app now updates by itself; pull the first page down to update at once.",
-  "hi": "पहले पेज पर अब केवल तीन भाग हैं: प्रणामी, वाणी और अन्य। ऐप अब अपने आप अपडेट होता है; तुरंत अपडेट के लिए पहले पेज को नीचे खींचें।",
-  "ne": "पहिलो पेजमा अब तीन भाग मात्र छन्: प्रणामी, वाणी र अन्य। एप अब आफैँ अपडेट हुन्छ; तुरुन्तै अपडेट गर्न पहिलो पेज तल तान्नुहोस्।"
+  "en": "The whole Kirantan and Sagar are now in the Bani folder (148 texts). New: Shiv, Durga and Ganesh Chalisa, Hanumanashtak and nine stotras.",
+  "hi": "वाणी फ़ोल्डर में अब पूरा किरंतन और सागर है (148 पाठ)। नए: शिव, दुर्गा और गणेश चालीसा, हनुमानाष्टक और नौ स्तोत्र।",
+  "ne": "वाणी फोल्डरमा अब पूरा किरन्तन र सागर छ (१४८ पाठ)। नयाँ: शिव, दुर्गा र गणेश चालीसा, हनुमानाष्टक र नौ स्तोत्र।"
  }
 }

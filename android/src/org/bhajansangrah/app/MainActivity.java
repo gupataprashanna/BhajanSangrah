@@ -174,6 +174,11 @@ public class MainActivity extends Activity {
     /** Phone features the page may use. Only pages shipped in the app can load in this WebView. */
     private class Bridge {
         @JavascriptInterface
+        public int version() {
+            return Integer.parseInt(getString(R.string.build));
+        }
+
+        @JavascriptInterface
         public void share(String text) {
             Intent send = new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text);
             startActivity(Intent.createChooser(send, null));
@@ -231,6 +236,10 @@ public class MainActivity extends Activity {
             try {
                 if (path.endsWith(".mp3")) {
                     return music(path, request.getRequestHeaders());
+                }
+                if (path.equals("latest.json")) { // which version of the app is the newest
+                    return new WebResourceResponse("application/json", "utf-8",
+                            new ByteArrayInputStream(download(getString(R.string.site_url) + "static/app.json")));
                 }
                 InputStream body = path.equals("bhajans.json") ? library() : getAssets().open("www/" + path);
                 return new WebResourceResponse(mimeType(path), "utf-8", body);

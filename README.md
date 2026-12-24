@@ -97,6 +97,8 @@ To install it, download `BhajanSangrah.apk` from the repository's **Releases** p
 
 To build it, run `build_static.py`, then `android/build.sh VERSION_NUMBER https://YOUR-USERNAME.github.io/BhajanSangrah/`. The top of `android/build.sh` lists the tools it needs. Use a higher version number each time.
 
+Installed apps show an **Update** message when `static/app.json` on the published site has a higher number than their own. For each new version, write its number and a short note in English, Hindi and Nepali there, publish the site, and add the APK to a new release. Versions before 1.14 do not have this message.
+
 The signing key is created in `instance/`. Keep a backup: phones accept updates only if they are signed with the same key.
 
 ## Festival dates

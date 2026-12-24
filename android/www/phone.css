@@ -147,3 +147,12 @@ dialog.reader > * { flex: none; }
 .reader .card-actions { flex-wrap: nowrap; overflow-x: auto; pointer-events: auto; margin-right: -16px; }
 .reader .card-actions button { flex: none; }
 @media print { .app-bar, .tabs, .mini { display: none !important; } }
+
+/* A new version of the app */
+.update { border-color: var(--gold); }
+.update h2 { margin-top: 0; }
+p.row { margin: 0; }
+.has-update { position: relative; }
+.has-update::after { content: ""; position: absolute; top: 7px; right: 4px; width: 11px; height: 11px; border-radius: 50%; background: #ff5a4d; border: 2px solid #0c0a08; }
+.steps ol { padding-left: 24px; font-size: 17px; line-height: 1.6; }
+.steps li { margin: 8px 0; }

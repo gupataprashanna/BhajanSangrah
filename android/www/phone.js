@@ -17,6 +17,12 @@
     "Pranami": ["प्रणामी", "प्रणामी"], "Aarti": ["आरती", "आरती"], "Chalisa": ["चालीसा", "चालीसा"], "Mantra": ["मंत्र", "मन्त्र"], "Hindi Krishna": ["हिन्दी कृष्ण", "हिन्दी कृष्ण"], "Bhojpuri": ["भोजपुरी", "भोजपुरी"],
     "Nepali": ["नेपाली", "नेपाली"], "Add bhajan": ["भजन जोड़ें", "भजन थप्नुहोस्"], "Language": ["भाषा", "भाषा"], "Shown first": ["पहले दिखे", "पहिले देखाउने"], "All Hindu deities": ["सभी देवी-देवता", "सबै देवीदेवता"],
     "Privacy": ["गोपनीयता", "गोपनीयता"], "Log out": ["लॉग आउट", "लग आउट"], "About this app": ["इस ऐप के बारे में", "यो एपबारे"], "Play or pause": ["चलाएँ या रोकें", "बजाउनुहोस् वा रोक्नुहोस्"],
+    "Update app": ["ऐप अपडेट करें", "एप अपडेट गर्नुहोस्"], "App version": ["ऐप का वर्शन", "एपको संस्करण"], "Newest": ["सबसे नया", "सबैभन्दा नयाँ"], "Update": ["अपडेट करें", "अपडेट गर्नुहोस्"],
+    "A new version of the app is ready": ["ऐप का नया वर्शन आ गया है", "एपको नयाँ संस्करण आयो"], "Download": ["डाउनलोड करें", "डाउनलोड गर्नुहोस्"],
+    "Press Download. Your browser opens.": ["“डाउनलोड करें” दबाएँ। ब्राउज़र खुलेगा।", "“डाउनलोड गर्नुहोस्” थिच्नुहोस्। ब्राउजर खुल्छ।"],
+    "When it is finished, open the file BhajanSangrah.apk.": ["पूरा होने पर BhajanSangrah.apk फ़ाइल खोलें।", "सकिएपछि BhajanSangrah.apk फाइल खोल्नुहोस्।"],
+    "Press Update or Install.": ["Update या Install दबाएँ।", "Update वा Install थिच्नुहोस्।"],
+    "Do not remove the old app. Your account and favourites stay.": ["पुराना ऐप न हटाएँ। आपका खाता और पसंदीदा भजन बने रहेंगे।", "पुरानो एप नहटाउनुहोस्। तपाईंको खाता र मनपर्ने भजन रहिरहन्छन्।"],
     "Connect to the internet to change your account.": ["खाता बदलने के लिए इंटरनेट चालू करें।", "खाता बदल्न इन्टरनेट खोल्नुहोस्।"]
   };
   const column = ["hi", "ne"].indexOf(document.documentElement.lang);
@@ -47,7 +53,7 @@
     add: '<path d="M12 5v14M5 12h14"/>', enter: '<path d="M11 4h8v16h-8M4 12h10M10 8l4 4-4 4"/>', leave: '<path d="M13 4H5v16h8M10 12h10M16 8l4 4-4 4"/>',
     language: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>', first: '<path d="M7 4v16M3 8l4-4 4 4M14 7h7M14 12h5M14 17h3"/>',
     about: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v.500"/>', privacy: '<path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/>',
-    pause: '<path d="M8 5v14M16 5v14"/>', play: '<path d="M7 4l13 8-13 8z"/>'
+    update: '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>', pause: '<path d="M8 5v14M16 5v14"/>', play: '<path d="M7 4l13 8-13 8z"/>'
   };
   const MEMBER = "bhajansangrah_member"; // the name of the person signed in, so the app also opens without internet
   const memory = {
@@ -202,6 +208,10 @@
   group("Information");
   row("about", "About this app", () => open("about"));
   row("privacy", "Privacy", () => { location.href = "privacy.html"; });
+  const versionRow = make("p", "row");
+  const versionState = make("strong", "gold");
+  versionRow.append(icon(DRAW.update), make("span", "words", say("App version")), versionState);
+  menu.append(versionRow);
   row("leave", "Log out", () => $("signOut").click(), "member-only");
   menu.addEventListener("click", event => { if (event.target === menu) menu.close(); }); // a tap beside the menu
   document.body.append(menu);
@@ -211,6 +221,62 @@
     menu.showModal();
   });
   main.append(gate, profile, about);
+
+  // ---------- Telling people about a new version ----------
+  // static/app.json on the website holds the number of the newest version and what is new in it.
+  const DOWNLOAD = "https://github.com/gupataprashanna/BhajanSangrah/releases/latest/download/BhajanSangrah.apk";
+  const version = window.BhajanApp?.version?.() || 0;
+  versionState.textContent = `1.${version}`;
+  const updateBox = make("section", "section on-home");
+  const news = make("p");
+  const steps = make("dialog", "steps");
+  const stepList = make("ol");
+  stepList.append(...["Press Download. Your browser opens.", "When it is finished, open the file BhajanSangrah.apk.", "Press Update or Install."]
+    .map(text => make("li", "", say(text))));
+  const stepButtons = make("div", "card-actions");
+  const download = make("button", "gold-btn", say("Download"));
+  download.addEventListener("click", () => { steps.close(); location.href = DOWNLOAD; }); // MainActivity hands it to the browser
+  const notNow = make("button", "outline-btn", say("Later"));
+  notNow.addEventListener("click", () => steps.close());
+  stepButtons.append(download, notNow);
+  steps.append(make("h2", "", say("Update app")), stepList, make("p", "", say("Do not remove the old app. Your account and favourites stay.")), stepButtons);
+  document.body.append(steps);
+  {
+    const box = make("article", "today-card update");
+    const buttons = make("div", "card-actions");
+    const now = make("button", "gold-btn", say("Update"));
+    now.addEventListener("click", () => steps.showModal());
+    const hide = make("button", "outline-btn", say("Later")); // comes back the next time the app opens
+    hide.addEventListener("click", () => updateBox.remove());
+    buttons.append(now, hide);
+    box.append(make("h2", "", say("A new version of the app is ready")), news, buttons);
+    updateBox.append(box);
+  }
+  let checked = 0;
+  let found = false;
+  async function lookForUpdate() {
+    if (!version || found || Date.now() - checked < 60 * 60 * 1000) return;
+    try {
+      const response = await fetch("latest.json", {cache: "no-store"});
+      if (!response.ok) return; // no internet: look again the next time the app is opened
+      const latest = await response.json();
+      checked = Date.now();
+      if (!Number.isInteger(latest.version)) return;
+      found = latest.version > version;
+      if (!found) {
+        versionState.textContent = `1.${version} · ${say("Newest")}`;
+        return;
+      }
+      news.textContent = latest.news?.[document.documentElement.lang] || latest.news?.en || "";
+      $("today").parentElement.prepend(updateBox);
+      row("update", "Update app", () => steps.showModal(), "main-row");
+      menuTop.after(menu.lastElementChild);
+      dots.classList.add("has-update");
+    } catch { /* no internet */ }
+  }
+  lookForUpdate();
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) lookForUpdate(); });
+
   const message = $("accountMessage");
   // The website opens a window for the account; here it is a screen.
   const account = $("accountDialog");

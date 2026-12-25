@@ -1,9 +1,9 @@
 {
- "version": 20,
+ "version": 21,
  "native": 16,
  "news": {
-  "en": "New arrangement: every god has a list of its own with a picture, and you can put favourites in folders. A better menu, and 25 old songs of Kabir, Surdas, Mirabai and other saints.",
-  "hi": "नई सजावट: हर देवता की अपनी सूची और चित्र, और पसंदीदा भजनों के लिए फ़ोल्डर। बेहतर मेनू, और कबीर, सूरदास, मीराबाई और दूसरे संतों के 25 पुराने पद।",
-  "ne": "नयाँ मिलावट: हरेक देवताको आफ्नै सूची र चित्र, अनि मनपर्ने भजनका लागि फोल्डर। राम्रो मेनु, र कबीर, सूरदास, मीराबाई र अरू सन्तका २५ पुराना पद।"
+  "en": "The search box now shows Shree Raj Shyamaji, and this name can be searched in Hindi, Nepali and English letters.",
+  "hi": "खोज की जगह पर अब श्री राज श्यामाजी लिखा है, और यह नाम हिन्दी, नेपाली और अंग्रेज़ी अक्षरों में खोजा जा सकता है।",
+  "ne": "खोज्ने ठाउँमा अब श्री राज श्यामाजी लेखिएको छ, र यो नाम हिन्दी, नेपाली र अङ्ग्रेजी अक्षरमा खोज्न सकिन्छ।"
  }
 }

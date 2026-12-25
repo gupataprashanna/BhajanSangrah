@@ -137,7 +137,7 @@ function simplify(text) {
   return text.toLowerCase().replace(/aa+/g, "a").replace(/ee+/g, "i").replace(/oo+/g, "u")
     .replace(/w/g, "v").replace(/([a-z])h/g, "$1");
 }
-const FILLER = new Set(["ji", "jee", "shri", "shree", "sri", "lyrics", "जी"]);
+const FILLER = new Set(["ji", "jee", "shri", "shree", "sri", "lyrics", "जी", "श्री"]);
 
 async function loadBhajans() {
   try {
@@ -418,7 +418,7 @@ $("folderRemove").addEventListener("click", () => {
 // Preparing the long texts takes time on a small phone, so it is done once for each bhajan, at the first search.
 const searchTexts = new WeakMap();
 function searchText(item) {
-  if (!searchTexts.has(item)) searchTexts.set(item, simplify([item.title, item.title_en, item.deity, item.category,
+  if (!searchTexts.has(item)) searchTexts.set(item, simplify([item.title, item.title_en, item.deity, item.deity === "Shri Raj Shyamaji" ? "rajshyamaji राज श्यामाजी राजश्यामाजी" : t(item.deity), item.category,
     TIMES[item.collection] || item.collection, item.author, item.lyrics].join(" ")));
   return searchTexts.get(item);
 }

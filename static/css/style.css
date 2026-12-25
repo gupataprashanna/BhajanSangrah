@@ -80,23 +80,26 @@ input, select, textarea { background: var(--panel); border: 1px solid var(--line
 .chip:hover { border-color: var(--gold); }
 .chip[aria-pressed="true"] { background: var(--gold); color: #211707; }
 .count { display: flex; align-items: center; gap: 14px; min-height: 36px; color: var(--muted); margin: 14px 0; }
-.collection-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 18px; }
-.see-all { grid-column: 1 / -1; justify-self: center; min-width: 220px; }
+.collection-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 10px; }
 .more { margin: 16px 0; }
 .more > summary { cursor: pointer; width: fit-content; min-height: 44px; padding: 10px 20px; border: 1px solid var(--line); border-radius: 22px; color: var(--gold-light); }
 .more > summary:hover { border-color: var(--gold); }
 .more[open] > summary { margin-bottom: 16px; }
 .listen .more > summary { margin-inline: auto; }
-.bhajan-card { position: relative; display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line); border-radius: 7px; padding: 20px; min-width: 0; }
+.bhajan-card { position: relative; display: grid; grid-template-columns: 56px 1fr auto; align-items: center; column-gap: 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 10px; min-width: 0; }
+.bhajan-card .card-picture { grid-row: 1 / 3; }
 .bhajan-card:hover { border-color: var(--gold); }
-.bhajan-card h3 { font: 22px/1.4 var(--verse); margin: 0; color: var(--gold-light); overflow-wrap: anywhere; }
+.bhajan-card h3 { grid-column: 2; align-self: end; font: 20px/1.35 var(--verse); margin: 0; color: var(--gold-light); overflow-wrap: anywhere; }
 /* The title link covers the card, so the whole card opens the reader. */
 .bhajan-card h3 a::after { content: ""; position: absolute; inset: 0; }
-.title-en { margin: 0; color: var(--muted); }
+.bhajan-card > .muted { grid-column: 2; grid-row: 2; align-self: start; margin: 0; font-size: 13px; line-height: 1.4; }
+.bhajan-card .card-actions { grid-column: 3; grid-row: 1 / 3; margin: 0; gap: 0; flex-wrap: nowrap; }
+/* These buttons show only their first sign: ▶ or ♡. The words stay for screen readers. */
+.bhajan-card .card-actions .sign { width: 46px; min-height: 46px; border: 0; overflow: hidden; white-space: nowrap; text-align: left; padding: 0 0 0 13px; font-size: 20px; word-spacing: 60px; }
 .preview { font-family: var(--verse); line-height: 1.8; margin: 12px 0; flex: 1; white-space: pre-line; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; max-height: 5.4em; }
 .card-actions { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; pointer-events: none; }
 .card-actions button { pointer-events: auto; }
-.draft { align-self: start; background: var(--gold); color: #211707; border-radius: 3px; padding: 0 8px; font-size: 13px; margin-bottom: 8px; }
+.draft { grid-column: 1 / -1; grid-row: 3; justify-self: start; background: var(--gold); color: #211707; border-radius: 3px; padding: 0 8px; font-size: 13px; margin-bottom: 8px; }
 .empty { grid-column: 1 / -1; text-align: center; color: var(--muted); padding: 50px 0; }
 .about { border-top: 1px solid var(--line); }
 .about p { max-width: 680px; color: var(--muted); }
@@ -280,13 +283,17 @@ nav a[aria-current] { color: var(--gold); text-decoration: underline; text-under
   .folder img { grid-row: 1 / 3; width: 116px; height: 116px; }
   .folder strong { font-size: 23px; align-self: end; }
 }
-/* The small groups inside a folder */
-.parts { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; margin-bottom: 14px; }
-.parts:empty { display: none; }
-.part { display: grid; justify-items: center; align-content: start; gap: 2px; min-height: 84px; padding: 9px 4px; background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 12px; font-size: 14px; line-height: 1.3; }
-.part[hidden] { display: none; }
-.part b { font: 25px/1.25 system-ui, sans-serif; color: var(--gold); }
-.part small { color: var(--muted); }
-.part:hover { border-color: var(--gold); }
-.part[aria-pressed="true"] { border-color: var(--gold); background: #3a2d17; }
-.card-picture { flex: none; width: 44px; height: 44px; align-self: flex-start; border-radius: 50%; border: 1px solid var(--gold); margin-bottom: 8px; }
+/* Lists: a picture on the left, the name beside it, one line for each group and each bhajan */
+.card-picture { flex: none; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 14px; border: 1px solid var(--gold); object-fit: cover; }
+b.card-picture { font: 28px/1 system-ui, sans-serif; color: var(--gold); background: radial-gradient(circle, #3a2d17, #211a10); }
+.list-row { display: grid; grid-template-columns: 56px 1fr auto; align-items: center; column-gap: 16px; width: 100%; min-height: 78px; padding: 10px 16px 10px 10px; background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 14px; text-align: left; }
+.list-row .card-picture { grid-row: 1 / 3; }
+.list-row strong { align-self: end; font: 21px/1.35 var(--verse); color: var(--gold-light); overflow-wrap: anywhere; }
+.list-row small { grid-column: 2; align-self: start; color: var(--muted); font-size: 14px; }
+.list-row::after { content: "›"; grid-area: 1 / 3 / 3 / 4; color: var(--gold); font-size: 28px; line-height: 1; }
+.list-row:hover { border-color: var(--gold); }
+.place-bar { display: flex; align-items: center; gap: 14px; margin: 0 0 14px; }
+.place-bar[hidden], #library:not([data-inside=""]) .first-switch { display: none; }
+.place-bar h3 { flex: 1; margin: 0; font: 24px/1.35 var(--verse); color: var(--gold-light); overflow-wrap: anywhere; }
+#folderChecks label { min-height: 48px; font-size: 18px; overflow-wrap: anywhere; }
+#folderTitle { margin-right: 44px; }

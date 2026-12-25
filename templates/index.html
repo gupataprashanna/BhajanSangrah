@@ -144,7 +144,11 @@
         <button type="button" data-section="bani" aria-pressed="false">Bani</button>
         <button type="button" data-section="others" aria-pressed="false">Others</button>
       </div>
-      <div class="parts" id="parts" role="group" aria-label="Groups"></div>
+      <div class="place-bar" id="placeBar" hidden>
+        <button class="small-btn" id="placeBack" type="button">← Back</button>
+        <h3 id="placeName" role="status"></h3>
+        <button class="small-btn" id="folderRemove" type="button" hidden>Remove folder</button>
+      </div>
       <div class="toolbar">
         <input id="searchInput" type="search" aria-label="Search" placeholder="Search: हनुमान or hanuman">
         <button class="outline-btn" id="favoritesToggle" type="button" aria-pressed="false">♡ Favourites</button>
@@ -172,8 +176,10 @@
       <p>Wording can differ from one region or family to another. If you see a mistake, open the bhajan and press Report a mistake.</p>
       <p><span>The verses of Mahamati Prannath follow the Tartam Sagar published by Shri 5 Navtanpuri Dham, Jamnagar:</span> <a href="https://shritartamsagar.org/" rel="noopener">shritartamsagar.org</a></p>
       <p><span>Most of the Kirantan and the Sagar follow the edition of Shri Prannath Gyanpeeth, Sarsawa:</span> <a href="https://www.spjin.org/" rel="noopener">spjin.org</a></p>
+      <p><span>Songs of Kabir, Surdas, Mirabai and other saints follow the old book Paramarth Sopan on Wikisource:</span> <a href="https://hi.wikisource.org/wiki/परमार्थ-सोपान" rel="noopener">hi.wikisource.org</a></p>
       <p>The Pranami prayers and festival days follow the Sewa Pooja and Nitya Path books of the Shri Krishna Pranami Dharma Sabha, Mangaldham, Kalimpong (2012).</p>
       <p class="muted">Picture: Krishna Fluting, about 1675–1700, Cleveland Museum of Art (CC0).</p>
+      <p class="muted">Pictures of the gods: old prints by Raja Ravi Varma and his press (public domain, Wikimedia Commons).</p>
     </section>
   </main>
 
@@ -221,6 +227,7 @@
     <p class="muted" id="readerMeta"></p>
     <div class="card-actions">
       <button class="small-btn" id="readerPuja" type="button"></button>
+      <button class="small-btn" id="readerFolder" type="button">📁 Folder</button>
       <button class="small-btn" id="copyLyrics" type="button">Copy lyrics</button>
       <button class="small-btn" id="printLyrics" type="button">Print</button>
       <button class="small-btn" id="romanToggle" type="button">In English letters</button>
@@ -242,6 +249,16 @@
       {% if songs %}<button class="small-btn" id="readerMusic" type="button" aria-label="Music" aria-pressed="false">🎵</button>{% endif %}
       <button class="gold-btn" id="pujaNext" type="button" hidden></button>
     </div>
+  </dialog>
+
+  <dialog class="admin" id="folderDialog" aria-labelledby="folderTitle">
+    <button class="close" data-close type="button" aria-label="Close">×</button>
+    <h2 id="folderTitle"></h2>
+    <div id="folderChecks"></div>
+    <form id="folderForm">
+      <label>Name of a new folder<input id="folderNew" maxlength="40" autocomplete="off"></label>
+      <button class="gold-btn" type="submit">Make the folder</button>
+    </form>
   </dialog>
 
   <dialog class="admin" id="accountDialog" aria-label="Account">

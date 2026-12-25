@@ -29,6 +29,11 @@
     "A new version of the app is ready": ["ऐप का नया वर्शन आ गया है", "एपको नयाँ संस्करण आयो"], "Download": ["डाउनलोड करें", "डाउनलोड गर्नुहोस्"],
     "Updating the app…": ["ऐप अपडेट हो रहा है…", "एप अपडेट हुँदैछ…"], "It takes a few seconds. Please keep the internet on.": ["कुछ सेकंड लगेंगे। इंटरनेट चालू रखें।", "केही सेकेन्ड लाग्छ। इन्टरनेट खुला राख्नुहोस्।"],
     "The update did not work. Check the internet and try again.": ["अपडेट नहीं हुआ। इंटरनेट देखें और फिर कोशिश करें।", "अपडेट भएन। इन्टरनेट हेरेर फेरि प्रयास गर्नुहोस्।"],
+    "My bhajans": ["मेरे भजन", "मेरा भजन"], "Favourites and folders": ["पसंदीदा और फ़ोल्डर", "मनपर्ने र फोल्डर"], "Search a bhajan": ["भजन खोजें", "भजन खोज्नुहोस्"],
+    "Letter size": ["अक्षर का आकार", "अक्षरको आकार"], "Smaller letters": ["छोटे अक्षर", "साना अक्षर"], "Larger letters": ["बड़े अक्षर", "ठूला अक्षर"],
+    "Share this app": ["यह ऐप भेजें", "यो एप पठाउनुहोस्"],
+    "BhajanSangrah: free bhajans, Bani, aarti and chalisa. It opens without internet.":
+      ["भजन संग्रह: निःशुल्क भजन, वाणी, आरती और चालीसा। बिना इंटरनेट भी खुलता है।", "भजन संग्रह: निःशुल्क भजन, वाणी, आरती र चालीसा। इन्टरनेट बिना पनि खुल्छ।"],
     "Puja, jap and festivals": ["पूजा, जप और पर्व", "पूजा, जप र पर्व"],
     "You have the newest app ✓": ["आपका ऐप सबसे नया है ✓", "तपाईंको एप सबैभन्दा नयाँ छ ✓"],
     "No internet. Everything still opens.": ["इंटरनेट नहीं है। फिर भी सब खुलता है।", "इन्टरनेट छैन। तर सबै खुल्छ।"],
@@ -63,6 +68,7 @@
     profile: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 4-7 8-7s8 2 8 7"/>',
     search: '<circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/>',
     back: '<path d="M15 5l-7 7 7 7"/>',
+    letters: '<path d="M3 19l5-13 5 13M5 15h6M15 19l3-8 3 8M16 16.500h4"/>',
     share: '<circle cx="6" cy="12" r="2.500"/><circle cx="18" cy="5" r="2.500"/><circle cx="18" cy="19" r="2.500"/><path d="M8 11l8-5M8 13l8 5"/>',
     menu: '<circle cx="12" cy="5" r="1.300"/><circle cx="12" cy="12" r="1.300"/><circle cx="12" cy="19" r="1.300"/>', close: '<path d="M6 6l12 12M18 6L6 18"/>',
     add: '<path d="M12 5v14M5 12h14"/>', enter: '<path d="M11 4h8v16h-8M4 12h10M10 8l4 4-4 4"/>', leave: '<path d="M13 4H5v16h8M10 12h10M16 8l4 4-4 4"/>',
@@ -70,6 +76,7 @@
     about: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v.500"/>', privacy: '<path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/>',
     bell: '<path d="M12 3a6 6 0 0 0-6 6v5l-2 3h16l-2-3V9a6 6 0 0 0-6-6zM10 20h4"/>', update: '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>', pause: '<path d="M8 5v14M16 5v14"/>', play: '<path d="M7 4l13 8-13 8z"/>'
   };
+  const SITE = "https://gupataprashanna.github.io/BhajanSangrah/";
   const MEMBER = "bhajansangrah_member"; // the name of the person signed in, so the app also opens without internet
   const memory = {
     get() { try { return localStorage.getItem(MEMBER); } catch { return null; } },
@@ -90,7 +97,12 @@
   const dots = make("button", "icon-btn");
   dots.append(icon(DRAW.menu));
   dots.setAttribute("aria-label", say("Menu"));
-  bar.append(logo, title, find, dots);
+  const up = make("button", "icon-btn");
+  up.append(icon(DRAW.back));
+  up.setAttribute("aria-label", say("Back"));
+  up.hidden = true;
+  up.addEventListener("click", () => window.bhajanBack());
+  bar.append(logo, up, title, find, dots);
   document.body.prepend(bar);
 
   const tabs = make("nav", "tabs");
@@ -189,6 +201,9 @@
     return button;
   };
   row("puja", "Puja, jap and festivals", () => open("today"));
+  group("My bhajans");
+  row("favourites", "Favourites and folders", () => open("favourites"));
+  row("search", "Search a bhajan", () => find.click());
   group("Account");
   row("add", "Create account", () => { $("signUpTop").click(); ask(); }, "guest-only main-row");
   row("enter", "Sign in", () => { $("accountOpen").click(); ask(); }, "guest-only");
@@ -207,6 +222,16 @@
   const languageRow = make("label", "row");
   languageRow.append(icon(DRAW.language), make("span", "words", say("Language")), language);
   menu.append(languageRow);
+  const sizeRow = make("div", "row");
+  const sizeButton = (sign, change, name) => {
+    const button = make("button", "small-btn", sign);
+    button.setAttribute("aria-label", say(name));
+    button.addEventListener("click", () => { setTextSize(change); sizeValue.textContent = textSize; });
+    return button;
+  };
+  const sizeValue = make("strong", "gold", textSize);
+  sizeRow.append(icon(DRAW.letters), make("span", "words", say("Letter size")), sizeButton("A−", -2, "Smaller letters"), sizeValue, sizeButton("A+", 2, "Larger letters"));
+  menu.append(sizeRow);
   const firstValue = make("strong", "gold");
   const showFirst = () => { firstValue.textContent = say($("firstSwitch").dataset.shown === "others" ? "All Hindu deities" : "Pranami"); };
   const firstRow = make("button", "row");
@@ -215,17 +240,20 @@
   menu.append(firstRow);
   if (window.BhajanApp?.remind) row("bell", "Reminders", () => openReminders());
   group("Information");
+  row("share", "Share this app", () => window.BhajanApp.share(`🙏 ${say("BhajanSangrah: free bhajans, Bani, aarti and chalisa. It opens without internet.")}\n${SITE}`));
   row("about", "About this app", () => open("about"));
   row("privacy", "Privacy", () => { location.href = "privacy.html"; });
-  const versionRow = make("p", "row");
+  const versionRow = make("button", "row"); // a press looks for a new version
   const versionState = make("strong", "gold");
   versionRow.append(icon(DRAW.update), make("span", "words", say("App version")), versionState);
+  versionRow.addEventListener("click", () => { menu.close(); refresh(); });
   menu.append(versionRow);
   row("leave", "Log out", () => $("signOut").click(), "member-only someone-only");
   menu.addEventListener("click", event => { if (event.target === menu) menu.close(); }); // a tap beside the menu
   document.body.append(menu);
   dots.addEventListener("click", () => {
     showFirst();
+    sizeValue.textContent = textSize;
     menuName.textContent = memory.get() || say("Pranam ji");
     menu.showModal();
   });
@@ -525,6 +553,7 @@
     document.body.dataset.screen = name;
     document.body.classList.toggle("guest", guest());
     document.body.classList.toggle("nobody", nobody());
+    up.hidden = true;
     title.textContent = name === "home" ? `${say("Pranam ji")} ${memory.get() || ""}` : say({about: "About this app", today: "Puja, jap and festivals"}[name] || SCREENS[name] || "");
     logo.hidden = name !== "home";
     find.hidden = name === "today" || name === "library" || name === "profile" || name === "about";
@@ -533,10 +562,19 @@
     (name === "gate" ? gate : profile).append(message);
     scrollTo(0, 0);
   }
+  // A list inside a folder: its name and an arrow stand in the bar.
+  function showPlace() {
+    if (screen !== "library" && screen !== "favourites") return;
+    const name = window.bhajanPlace.name();
+    up.hidden = !name;
+    title.textContent = name || say(SCREENS[screen]);
+  }
+  document.addEventListener("placechanged", showPlace);
   const closeWindow = window.bhajanBack;
   window.bhajanBack = () => {
     if (closeWindow()) return true;
     if (screen === "home") return false;
+    if ((screen === "library" || screen === "favourites") && window.bhajanPlace.inside()) return window.bhajanPlace.up(); // from a list to its folder
     open("home");
     return true;
   };

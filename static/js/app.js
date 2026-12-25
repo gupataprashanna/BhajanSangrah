@@ -28,7 +28,6 @@ const isPranami = item => PRANAMI_GROUPS.includes(item.collection) || PRANAMI_DE
 // Pranami deities come first in every list.
 const rank = name => PRANAMI_DEITIES.includes(name) ? PRANAMI_DEITIES.indexOf(name) : 99;
 const KINDS = ["Aarti", "Chalisa", "Mantra", "Stotra", "Bhajan", "Kirtan"];
-const FEW = 6; // bhajans of each kind on the first page
 const kind = item => KINDS.indexOf(item.category);
 // Where a text stands in the Bani: book by book, in the order of the book. The author line says it: "(Tartam Sagar, Kirantan 57)".
 const BOOKS = ["Kirantan", "Sagar"];
@@ -47,6 +46,10 @@ const FOLDERS = {
 const FOLDER_NAMES = {pranami: "Pranami", bani: "Bani", others: "Gods, mantra and chalisa"};
 // The small groups inside a folder: sign, name, and which bhajans belong there.
 const group = (name, ...slugs) => item => item.collection === name || slugs.includes(item.slug);
+const GODS = ["Krishna", "Shiva", "Ram", "Hanuman", "Ganesh", "Durga", "Vishnu"]; // these have a list and a picture of their own
+const of = name => item => item.deity === name;
+const byPoet = names => item => new RegExp(`^(Guru )?(${names})`).test(item.author);
+// A sign is an emoji or the name of a picture in static/img.
 const PARTS = {
   pranami: [
     ["🌅", "Prabhati", group("Prabhati", "jagiye-shri-prannath-prabhati", "puran-brahm-brahm-se-nyare")],
@@ -58,7 +61,8 @@ const PARTS = {
     ["🌙", "Paudhavani", group("Paudhavani", "sada-anand-mangal-mein-rahiye")],
     ["🎉", "Badhai", group("Badhai", "aaj-vadhai-vraj-ghar-ghar")],
     ["📖", "Nitya Path", group("Nitya Path")],
-    ["🎶", "Bhajan", item => item.collection === "Pranami"]
+    ["🎶", "Bhajan", item => item.collection === "Pranami"],
+    ["➕", "Added by visitors", item => item.community]
   ],
   bani: [
     ["📜", "Kirantan 1–50", inBook("Kirantan", 1, 50)],
@@ -67,20 +71,32 @@ const PARTS = {
     ["🌊", "Sagar", inBook("Sagar", 1, 99)]
   ],
   others: [
-    ["🦚", "Krishna", item => item.deity === "Krishna"],
-    ["🌺", "Gods and goddesses", item => item.deity !== "Krishna"],
+    ["krishna-small", "Krishna", of("Krishna")],
+    ["shiva", "Shiva", of("Shiva")],
+    ["ram", "Ram", of("Ram")],
+    ["hanuman", "Hanuman", of("Hanuman")],
+    ["ganesh", "Ganesh", of("Ganesh")],
+    ["durga", "Durga", of("Durga")],
+    ["vishnu", "Vishnu", of("Vishnu")],
+    ["🌺", "Other gods", item => !GODS.includes(item.deity) && !byPoet("Kabir|Raidas|Nanak|Dadu|Surdas|Tulsidas")(item)],
+    ["🎵", "Mirabai", byPoet("Mirabai")],
+    ["🪔", "Surdas", byPoet("Surdas")],
+    ["📖", "Tulsidas", byPoet("Tulsidas")],
+    ["🕊️", "Kabir and other saints", byPoet("Kabir|Raidas|Nanak|Dadu")],
     ["🪔", "Aarti", item => item.category === "Aarti"],
     ["📿", "Mantra", item => item.category === "Mantra"],
     ["ॐ", "Chalisa", item => item.category === "Chalisa"],
     ["🙏", "Stotra", item => item.category === "Stotra"],
     ["🏔️", "Nepali", item => item.language === "Nepali"],
-    ["🎶", "Bhojpuri", item => item.language === "Bhojpuri" || item.collection === "Bhojpuri"]
+    ["🎶", "Bhojpuri", item => item.language === "Bhojpuri" || item.collection === "Bhojpuri"],
+    ["➕", "Added by visitors", item => item.community]
   ]
 };
-let part = ""; // a name in PARTS of the open folder, or ""
+const ALL = "all"; // instead of a name in PARTS: the whole folder as one list
+let part = ""; // a name in PARTS of the open folder, ALL, or "" while only its groups are listed
 const inPart = (item, name) => PARTS[section].find(entry => entry[1] === name)[2](item);
 let section = ""; // a name in FOLDERS, or "" for everything
-const inSection = item => (!section || FOLDERS[section](item)) && (!part || inPart(item, part));
+const inSection = item => (!section || FOLDERS[section](item)) && (!part || part === ALL || inPart(item, part));
 // What this visitor wants to see first: "pranami" (the usual) or "others" (all Hindu deities).
 let first = load("bhajansangrah_first", "") === "others" ? "others" : "pranami";
 let collection = ""; // chosen time of day or festival
@@ -97,6 +113,11 @@ function store(key, value) {
 }
 const savedFavorites = load("bhajansangrah_favorites", []);
 const favorites = new Set(Array.isArray(savedFavorites) ? savedFavorites : []);
+// A favourite is kept as its slug. A bhajan in a folder has one more line, "Folder/slug", and an empty folder is "Folder/";
+// so the folders travel to the account together with the favourites.
+let folder = ""; // the favourites folder that is open
+const inFolder = (name, slug) => favorites.has(`${name}/${slug}`);
+const folderNames = () => [...new Set([...favorites].filter(line => line.includes("/")).map(line => line.slice(0, line.lastIndexOf("/"))))].sort();
 let textSize = Number(load("bhajansangrah_text_size", 20)) || 20;
 
 $("year").textContent = new Date().getFullYear();
@@ -241,7 +262,6 @@ function fillFilters() {
     values.forEach(value => select.add(new Option(t(value), value)));
     select.value = values.includes(chosen) ? chosen : "";
   }
-  showParts();
   const festivals = new Set(bhajans.filter(inSection).map(item => item.collection)
     .filter(name => name && !PRANAMI_GROUPS.includes(name) && !DAILY.includes(name)));
   const names = [...DAILY, ...[...festivals].sort()];
@@ -267,49 +287,133 @@ function fillFilters() {
   $("collections").replaceChildren(...names.map(name =>
     chip(name, name === collection, value => { collection = value; }, "collection")));
 }
-function showParts() {
-  const all = section ? bhajans.filter(FOLDERS[section]) : [];
-  $("parts").replaceChildren(...(PARTS[section] || []).map(([sign, name, belongs]) => {
-    const amount = all.filter(belongs).length;
-    const node = el("button", "part");
-    node.type = "button";
-    node.hidden = !amount;
-    node.setAttribute("aria-pressed", name === part);
-    const mark = el("b", "", sign);
+// One line of a list: picture or sign, name, a second line, and an arrow.
+function row(sign, name, second, action) {
+  const node = el("button", "list-row");
+  node.type = "button";
+  let mark;
+  if (/^[a-z]/.test(sign)) {
+    mark = el("img", "card-picture");
+    Object.assign(mark, {src: `static/img/${sign}.jpg`, alt: "", width: 56, height: 56, loading: "lazy"});
+  } else {
+    mark = el("b", "card-picture", sign);
     mark.setAttribute("aria-hidden", "true");
-    node.append(mark, el("span", "", t(name)), el("small", "", String(amount)));
-    node.addEventListener("click", () => { // pressing a chosen one again shows the whole folder
-      part = part === name ? "" : name;
-      collection = "";
-      fillFilters();
-      render();
-      $("parts").querySelector(`[aria-pressed="true"]`)?.focus({preventScroll: true});
-    });
-    return node;
-  }));
+  }
+  node.append(mark, el("strong", "", name), el("small", "", second));
+  node.addEventListener("click", action);
+  return node;
 }
-function setSection(name) {
-  section = name;
-  part = "";
+// In Hindi and Nepali the English name stands below, for people who read those letters more easily.
+const below = (name, amount) => [t(name) === name ? "" : name, t("{n} bhajans", {n: amount})].filter(Boolean).join(" · ");
+function partRows(name) {
+  const all = bhajans.filter(FOLDERS[name]);
+  const rows = PARTS[name].map(([sign, title, belongs]) => [sign, title, all.filter(belongs).length]).filter(([, , amount]) => amount)
+    .map(([sign, title, amount]) => row(sign, t(title), below(title, amount), () => goTo(name, title)));
+  const cover = {pranami: "shyama-1", bani: "shyama-2", others: "krishna-small"}[name];
+  return [...rows, row(cover, t("All together"), below("All together", all.length), () => goTo(name, ALL))];
+}
+function showPlace() {
+  const all = part === ALL;
+  $("placeBar").hidden = !section && !showFavorites;
+  $("placeName").textContent = folder || (part && !all ? t(part) : section ? t(FOLDER_NAMES[section]) : t("Favourites"));
+  $("folderRemove").hidden = !folder;
+  $("library").dataset.inside = part || folder ? "list" : section ? "folder" : "";
+  document.dispatchEvent(new Event("placechanged")); // the Android app writes the name in its own bar
+}
+function choose(name, group, favourite) {
+  section = FOLDERS[name] ? name : "";
+  part = section && (group === ALL || PARTS[section].some(entry => entry[1] === group)) ? group : "";
+  folder = favourite || "";
+  collection = "";
+  searchInput.value = "";
+  Object.values(filters).forEach(select => { select.value = ""; });
   fillFilters();
   render();
 }
+// On the website every list has its own address, so the back button of the browser works.
+const placeHash = () => ["library", section, section && part].filter(Boolean).map(encodeURIComponent).join("/");
+function goTo(name, group = "") {
+  if (showFavorites) setShowFavorites(false);
+  choose(name, group);
+  if (!phoneApp && location.hash !== `#${placeHash()}`) location.hash = placeHash();
+  scrollTo({top: 0, behavior: "instant"});
+  if (!phoneApp) $("library").focus({preventScroll: true});
+}
+// One step up; false when nothing is above.
+function goUp() {
+  if (folder) choose("", "");
+  else if (part) goTo(section);
+  else if (section) goTo("");
+  else if (showFavorites) setShowFavorites(false);
+  else return false;
+  scrollTo({top: 0, behavior: "instant"});
+  return true;
+}
+$("placeBack").addEventListener("click", goUp);
+window.bhajanPlace = {up: goUp, name: () => section || folder ? $("placeName").textContent : "", inside: () => Boolean(folder || part)};
+function setSection(name) { goTo(name); }
 document.querySelectorAll("[data-section]").forEach(tab =>
   tab.addEventListener("click", () => setSection(tab.dataset.section)));
-document.querySelectorAll("[data-folder]").forEach(folder =>
-  folder.addEventListener("click", () => {
-    const name = folder.dataset.folder;
+document.querySelectorAll("[data-folder]").forEach(button =>
+  button.addEventListener("click", () => {
+    const name = button.dataset.folder;
     if (window.bhajanFolder) return window.bhajanFolder(name); // the Android app has its own screens
-    window.bhajanLibrary({section: name});
-    location.hash = "library";
-    showView();
-    $("library").focus({preventScroll: true});
+    goTo(name);
   }));
 function showFolders() {
-  document.querySelectorAll("[data-folder]").forEach(folder => {
-    folder.querySelector("small").textContent = t("{n} bhajans", {n: bhajans.filter(FOLDERS[folder.dataset.folder]).length});
+  document.querySelectorAll("[data-folder]").forEach(button => {
+    button.querySelector("small").textContent = t("{n} bhajans", {n: bhajans.filter(FOLDERS[button.dataset.folder]).length});
   });
 }
+
+// ---------- Favourite folders ----------
+const countIn = name => bhajans.filter(item => favorites.has(item.slug) && inFolder(name, item.slug)).length;
+const cleanName = text => text.replace(/\//g, " ").replace(/\s+/g, " ").trim().slice(0, 40);
+function folderRows() {
+  return [...folderNames().map(name => row("📁", name, t("{n} bhajans", {n: countIn(name)}), () => { choose("", "", name); scrollTo({top: 0, behavior: "instant"}); })),
+    row("➕", t("New folder"), t("For example: Morning, Temple"), () => openFolders(null))];
+}
+function openFolders(item) {
+  $("folderTitle").textContent = item ? item.title : t("New folder");
+  $("folderNew").value = "";
+  $("folderDialog").bhajan = item;
+  showChecks();
+  $("folderDialog").showModal();
+}
+function showChecks() {
+  const item = $("folderDialog").bhajan;
+  $("folderChecks").replaceChildren(...(item ? folderNames() : []).map(name => {
+    const label = el("label", "check");
+    const box = el("input");
+    box.type = "checkbox";
+    box.checked = inFolder(name, item.slug);
+    box.addEventListener("change", () => {
+      putInFolder(name, item, box.checked);
+      saveFavorites();
+      if (current) $("readerFav").textContent = favText(current);
+    });
+    label.append(box, name);
+    return label;
+  }));
+}
+$("folderForm").addEventListener("submit", event => {
+  event.preventDefault();
+  const name = cleanName($("folderNew").value);
+  if (!name) return $("folderNew").focus();
+  const item = $("folderDialog").bhajan;
+  if (item) putInFolder(name, item, true); else favorites.add(`${name}/`);
+  saveFavorites();
+  if (current) $("readerFav").textContent = favText(current);
+  $("folderNew").value = "";
+  if (item) showChecks(); else $("folderDialog").close();
+});
+$("folderDialog").addEventListener("close", () => { if (showFavorites) render(); });
+$("folderRemove").addEventListener("click", () => {
+  if (!confirm(t("Remove this folder? The bhajans stay in your favourites."))) return;
+  [...favorites].filter(line => line.startsWith(`${folder}/`)).forEach(line => favorites.delete(line));
+  saveFavorites();
+  choose("", "");
+});
 
 // Preparing the long texts takes time on a small phone, so it is done once for each bhajan, at the first search.
 const searchTexts = new WeakMap();
@@ -323,59 +427,54 @@ function render() {
   const useful = typed.filter(word => !FILLER.has(word));
   const words = (useful.length ? useful : typed).map(simplify);
   const items = bhajans.filter(item => {
-    if (showFavorites && !favorites.has(item.slug)) return false;
+    if (showFavorites && !(favorites.has(item.slug) && (!folder || inFolder(folder, item.slug)))) return false;
     if (!inSection(item) || (collection && item.collection !== collection)) return false;
     for (const [field, select] of Object.entries(filters)) {
       if (select.value && item[field] !== select.value) return false;
     }
     return !words.length || words.every(word => searchText(item).includes(word));
   });
-  const filtered = showFavorites || section || collection || words.length > 0 || Object.values(filters).some(select => select.value);
-  $("count").textContent = filtered
-    ? t("Showing {n} of {m}", {n: items.length, m: bhajans.length}) : t("{n} bhajans", {n: bhajans.length});
-  $("clearFilters").hidden = !filtered;
+  const chosen = collection || words.length > 0 || Object.values(filters).some(select => select.value);
+  showPlace();
+  $("clearFilters").hidden = !chosen;
+  // Without a search only the groups are listed, never hundreds of bhajans at once.
+  const order = first === "pranami" ? ["pranami", "bani", "others"] : ["others", "pranami", "bani"];
+  const heading = text => el("h3", "group-title", t(text));
+  if (!showFavorites && !chosen && !part) {
+    $("count").textContent = t("{n} bhajans", {n: items.length});
+    grid.replaceChildren(...(section ? partRows(section) : order.flatMap(name => [heading(FOLDER_NAMES[name]), ...partRows(name)])));
+    return;
+  }
+  $("count").textContent = t("Showing {n} of {m}", {n: items.length, m: bhajans.length});
+  const folders = showFavorites && !folder && !chosen ? folderRows() : [];
   if (!items.length) {
     const emptyCollection = collection && !bhajans.some(item => inSection(item) && item.collection === collection);
     if (emptyCollection) {
       grid.replaceChildren(el("p", "empty", t("No bhajan here yet. If you know one, press + Add your bhajan.")));
       return;
     }
-    grid.replaceChildren(el("p", "empty", t(showFavorites
+    grid.replaceChildren(...folders, el("p", "empty", t(showFavorites
       ? "No favourites here yet. Press ♡ Favourite on a bhajan to keep it."
       : "No bhajan matches. Try another spelling or clear the filters.")));
     return;
   }
   // One group for each folder; the headings appear only when more than one is listed.
-  const groups = (first === "pranami" ? ["pranami", "bani", "others"] : ["others", "pranami", "bani"])
+  const groups = order
     .map(name => [name, items.filter(FOLDERS[name])])
     .map(([name, list], index, all) => [name, section ? (name === section ? list : []) : list.filter(item => !all.slice(0, index).some(([, before]) => before.includes(item)))])
     .filter(([, list]) => list.length);
   if (section === "bani") groups[0]?.[1].sort((a, b) => baniPlace(a) - baniPlace(b));
-  const heading = text => el("h3", "group-title", t(text));
-  // The first page stays short: a few of each kind, then a button for the rest.
-  const few = (list, name) => {
-    if (filtered || list.length <= FEW) return list.map(card);
-    const more = el("button", "outline-btn see-all", t("See all {n}", {n: list.length}));
-    more.type = "button";
-    more.addEventListener("click", () => {
-      setSection(name);
-      document.querySelector(`[data-section="${name}"]`).focus({preventScroll: true});
-      $("library").scrollIntoView();
-    });
-    // Two bhajans from visitors come first, so people can see what was added.
-    const added = list.filter(item => community.includes(item)).slice(0, 2);
-    const rest = list.filter(item => !added.includes(item));
-    return [...[...added, ...rest].slice(0, FEW).map(card), more];
-  };
-  grid.replaceChildren(...groups.flatMap(([name, list]) =>
-    groups.length > 1 ? [heading(FOLDER_NAMES[name]), ...few(list, name)] : few(list, name)));
+  const several = groups.length > 1;
+  grid.replaceChildren(...folders, ...groups.flatMap(([name, list]) => several ? [heading(FOLDER_NAMES[name]), ...list.map(card)] : list.map(card)));
 }
 
-// One of the four photos of Rajshyamaji for Pranami bhajans, always the same one for a bhajan; Krishna for the others.
+// One of the four photos of Rajshyamaji for Pranami bhajans, always the same one for a bhajan; otherwise the picture of the god, if there is one.
 function cardPicture(item) {
-  const photo = isPranami(item) ? `shyama-${[...item.slug].reduce((sum, letter) => sum + letter.charCodeAt(0), 0) % 4 + 1}` : "krishna-small";
+  const god = GODS.includes(item.deity) && PARTS.others.find(([, name]) => name === item.deity)[0];
+  if (!isPranami(item) && !god) return el("b", "card-picture", "🙏");
+  const photo = isPranami(item) ? `shyama-${[...item.slug].reduce((sum, letter) => sum + letter.charCodeAt(0), 0) % 4 + 1}` : god;
   const picture = el("img", "card-picture");
-  Object.assign(picture, {src: `static/img/${photo}.jpg`, alt: "", width: 44, height: 44, loading: "lazy"});
+  Object.assign(picture, {src: `static/img/${photo}.jpg`, alt: "", width: 56, height: 56, loading: "lazy"});
   return picture;
 }
 
@@ -386,8 +485,7 @@ function card(item) {
   const link = el("a", "", item.title);
   link.href = `#bhajan/${encodeURIComponent(item.slug)}`;
   heading.append(link);
-  box.append(heading, el("p", "title-en", item.title_en), el("p", "preview", firstLines(item)),
-    el("p", "muted", [bookName(item), metaText(item)].filter(Boolean).join(" · ")));
+  box.append(heading, el("p", "muted", [bookName(item), item.title_en, t(item.category)].filter(Boolean).join(" · ")));
   const actions = el("div", "card-actions");
   const button = (text, action) => {
     const node = el("button", "small-btn", text);
@@ -396,13 +494,16 @@ function card(item) {
     actions.append(node);
     return node;
   };
-  button(t("Read full bhajan"), () => { location.hash = `bhajan/${encodeURIComponent(item.slug)}`; })
-    .setAttribute("aria-label", `${t("Read")}: ${item.title}`);
-  if (item.video) button(t("▶ Play"), () => openAndPlay(item)).setAttribute("aria-label", `${t("▶ Play")}: ${item.title}`);
+  if (item.video) {
+    const play = button(t("▶ Play"), () => openAndPlay(item));
+    play.classList.add("sign");
+    play.setAttribute("aria-label", `${t("▶ Play")}: ${item.title}`);
+  }
   const fav = button(favText(item), () => {
     toggleFavorite(item);
     if (showFavorites) render(); else fav.textContent = favText(item);
   });
+  fav.classList.add("sign");
   if (isAdmin && item.id) {
     if (!item.published) box.prepend(el("span", "draft", "Draft"));
     button("Edit", () => openEditor(item));
@@ -419,6 +520,15 @@ function openAndPlay(item) {
 
 function toggleFavorite(item) {
   if (!favorites.delete(item.slug)) favorites.add(item.slug);
+  else folderNames().forEach(name => putInFolder(name, item, false));
+  saveFavorites();
+}
+// The folder itself stays when its last bhajan goes.
+function putInFolder(name, item, put) {
+  favorites.add(`${name}/`);
+  if (put) favorites.add(item.slug).add(`${name}/${item.slug}`); else favorites.delete(`${name}/${item.slug}`);
+}
+function saveFavorites() {
   store("bhajansangrah_favorites", [...favorites]);
   document.dispatchEvent(new Event("favoriteschanged"));
 }
@@ -457,6 +567,9 @@ Object.values(filters).forEach(select => select.addEventListener("change", () =>
 function setShowFavorites(value) {
   showFavorites = value;
   $("favoritesToggle").setAttribute("aria-pressed", value);
+  folder = "";
+  if (value) section = part = "";
+  fillFilters();
   render();
 }
 $("favoritesToggle").addEventListener("click", () => setShowFavorites(!showFavorites));
@@ -466,13 +579,15 @@ window.bhajanLibrary = (choice = {}) => {
   collection = choice.collection || "";
   section = choice.section || "";
   part = choice.part || "";
+  folder = "";
   Object.values(filters).forEach(select => { select.value = ""; });
   fillFilters();
   for (const [field, select] of Object.entries(filters)) select.value = choice[field] || "";
   setShowFavorites(Boolean(choice.favorites));
 };
 $("clearFilters").addEventListener("click", () => {
-  window.bhajanLibrary();
+  const favourites = showFavorites;
+  window.bhajanLibrary({section, part, favorites: favourites});
   if (!phoneApp) searchInput.focus(); // on phones this would open the keyboard
 });
 
@@ -597,7 +712,13 @@ function showView() {
   if (name.startsWith("bhajan/")) { // the reader opens over the page that is shown
     if (!document.body.dataset.view) view = "library";
   } else {
-    const next = VIEWS.includes(name) ? name : "home";
+    const [page, folderName, group] = name.split("/").map(word => { try { return decodeURIComponent(word); } catch { return ""; } });
+    const next = VIEWS.includes(page) ? page : "home";
+    // Only a changed address opens another list; coming back from a bhajan keeps the search.
+    if (next === "library" && ((folderName || "") !== section || (group || "") !== part)) {
+      if (showFavorites && folderName) setShowFavorites(false);
+      if (!showFavorites) choose(folderName, group);
+    }
     if (next !== view) scrollTo({top: 0, behavior: "instant"});
     view = next;
   }
@@ -610,7 +731,7 @@ window.addEventListener("hashchange", showView);
 window.addEventListener("hashchange", syncReader);
 reader.addEventListener("close", () => {
   window.bhajanMusic?.show(null);
-  if (location.hash.startsWith("#bhajan/")) history.replaceState(null, "", `#${phoneApp ? "library" : view}`);
+  if (location.hash.startsWith("#bhajan/")) history.replaceState(null, "", `#${phoneApp || view !== "library" ? phoneApp ? "library" : view : placeHash()}`);
   current = null;
   queue = [];
   stopScroll();
@@ -623,6 +744,7 @@ $("readerFav").addEventListener("click", event => {
   toggleFavorite(current);
   event.currentTarget.textContent = favText(current);
 });
+$("readerFolder").addEventListener("click", () => openFolders(current));
 $("copyLyrics").addEventListener("click", event => copy(event.currentTarget, `${current.title}\n\n${$("readerLyrics").textContent}`));
 $("shareLink").addEventListener("click", async event => {
   const button = event.currentTarget;

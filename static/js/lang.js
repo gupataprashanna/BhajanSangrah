@@ -19,7 +19,7 @@
     "♡ Favourites": ["♡ पसंदीदा", "♡ मनपर्ने"], "♡ Favourite": ["♡ पसंद", "♡ मनपर्ने"], "♥ Favourite": ["♥ पसंद", "♥ मनपर्ने"],
     "Start again": ["फिर से शुरू करें", "फेरि सुरुबाट"], "Loading the library…": ["भजन आ रहे हैं…", "भजन आउँदैछन्…"],
     "{n} bhajans": ["{n} भजन", "{n} भजन"], "Showing {n} of {m}": ["{m} में से {n}", "{m} मध्ये {n}"],
-    "Read full bhajan": ["पूरा भजन पढ़ें", "पूरा भजन पढ्नुहोस्"], "See all {n}": ["सभी {n} देखें", "सबै {n} हेर्नुहोस्"],
+    
     "More choices": ["और विकल्प", "अरू विकल्प"],
     "Read": ["पढ़ें", "पढ्नुहोस्"], "← Back": ["← वापस", "← फर्कनुहोस्"], "Share": ["भेजें", "पठाउनुहोस्"],
     "Copy lyrics": ["बोल कॉपी करें", "बोल कपी गर्नुहोस्"], "Print": ["प्रिंट", "प्रिन्ट"],
@@ -113,7 +113,17 @@
     "Continue with Google": ["Google से जारी रखें", "Google बाट जारी राख्नुहोस्"],
     "Choose your Gmail in the browser. Then you come back here by yourself.":
       ["ब्राउज़र में अपना Gmail चुनें। फिर आप अपने आप यहाँ वापस आ जाएँगे।", "ब्राउजरमा आफ्नो Gmail छान्नुहोस्। त्यसपछि आफैं यहाँ फर्किनुहुनेछ।"],
-    "Bhajan folders": ["भजन के फ़ोल्डर", "भजनका फोल्डर"], "Groups": ["समूह", "समूह"], "Others": ["अन्य", "अन्य"],
+    "Mirabai": ["मीराबाई", "मीराबाई"], "Surdas": ["सूरदास", "सूरदास"], "Tulsidas": ["तुलसीदास", "तुलसीदास"], "Kabir and other saints": ["कबीर और दूसरे संत", "कबीर र अरू सन्त"],
+    "Songs of Kabir, Surdas, Mirabai and other saints follow the old book Paramarth Sopan on Wikisource:":
+      ["कबीर, सूरदास, मीराबाई और दूसरे संतों के कई पद विकिस्रोत की पुरानी पुस्तक परमार्थ-सोपान के अनुसार हैं:", "कबीर, सूरदास, मीराबाई र अरू सन्तका धेरै पद विकिस्रोतको पुरानो पुस्तक परमार्थ-सोपान अनुसार छन्:"],
+    "Pictures of the gods: old prints by Raja Ravi Varma and his press (public domain, Wikimedia Commons).":
+      ["देवताओं के चित्र: राजा रवि वर्मा और उनके प्रेस के पुराने छापे (सार्वजनिक, Wikimedia Commons)।", "देवताका चित्र: राजा रवि वर्मा र उनको प्रेसका पुराना छापा (सार्वजनिक, Wikimedia Commons)।"],
+    "Other gods": ["अन्य देवी-देवता", "अन्य देवी-देवता"], "Added by visitors": ["लोगों के जोड़े भजन", "मानिसहरूले थपेका भजन"], "All together": ["सभी एक साथ", "सबै एकै ठाउँमा"],
+    "Favourites": ["पसंदीदा", "मनपर्ने"], "📁 Folder": ["📁 फ़ोल्डर", "📁 फोल्डर"], "New folder": ["नया फ़ोल्डर", "नयाँ फोल्डर"],
+    "For example: Morning, Temple": ["जैसे: सुबह, मंदिर", "जस्तै: बिहान, मन्दिर"], "Name of a new folder": ["नए फ़ोल्डर का नाम", "नयाँ फोल्डरको नाम"],
+    "Make the folder": ["फ़ोल्डर बनाएँ", "फोल्डर बनाउनुहोस्"], "Remove folder": ["फ़ोल्डर हटाएँ", "फोल्डर हटाउनुहोस्"],
+    "Remove this folder? The bhajans stay in your favourites.": ["यह फ़ोल्डर हटाएँ? भजन पसंदीदा में बने रहेंगे।", "यो फोल्डर हटाउने? भजन मनपर्नेमा रहिरहन्छन्।"],
+    "Bhajan folders": ["भजन के फ़ोल्डर", "भजनका फोल्डर"], "Others": ["अन्य", "अन्य"],
     "Gods, mantra and chalisa": ["देवी-देवता, मंत्र, चालीसा", "देवी-देवता, मन्त्र, चालीसा"],
     "Prabhati": ["प्रभाती", "प्रभाती"], "Parikrama": ["परिक्रमा", "परिक्रमा"], "Swaroop": ["स्वरूप", "स्वरूप"], "Bhog": ["भोग", "भोग"], "Gauri": ["गौरी", "गौरी"],
     "Kirantan": ["किरंतन", "किरन्तन"], "Sagar": ["सागर", "सागर"], "Kirantan 1–50": ["किरंतन 1–50", "किरन्तन १–५०"],
@@ -123,7 +133,7 @@
     "Pranami aarti": ["प्रणामी आरती", "प्रणामी आरती"], "Paudhavani": ["पौढ़ावनी", "पौढावनी"], "Badhai": ["बधाई, उत्सव", "बधाई, उत्सव"], "Nitya Path": ["नित्य पाठ", "नित्य पाठ"],
     "This one needs internet. The music without the word YouTube plays without it.":
       ["इसके लिए इंटरनेट चाहिए। जिस संगीत पर YouTube नहीं लिखा है, वह बिना इंटरनेट चलता है।", "यसका लागि इन्टरनेट चाहिन्छ। YouTube नलेखेको सङ्गीत इन्टरनेट बिना बज्छ।"],
-    "Krishna bhajans": ["कृष्ण भजन", "कृष्ण भजन"], "Gods and goddesses": ["देवी-देवता", "देवी-देवता"], "Bani": ["वाणी", "वाणी"],
+    "Krishna bhajans": ["कृष्ण भजन", "कृष्ण भजन"], "Bani": ["वाणी", "वाणी"],
     "Ways to sign in": ["लॉग इन के तरीके", "लग इन गर्ने तरिका"], "Name or email": ["नाम या ईमेल", "नाम वा इमेल"],
     "Apple ID": ["Apple ID", "Apple ID"], "Coming soon": ["जल्द आएगा", "चाँडै आउँदैछ"],
     "This is coming soon. For now, please use your name or email below.":

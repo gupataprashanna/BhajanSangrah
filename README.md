@@ -95,7 +95,7 @@ To host the admin area online as well, run `gunicorn app:app` on a Python host w
 
 The app contains the whole library, so it works without internet. When the phone is online, it also picks up new bhajans from the published site. Songs kept on the site play inside the app; YouTube songs open in the phone's YouTube app.
 
-The app has its own look: a photo of Shri Raj Shyamaji (`android/res/drawable-nodpi/welcome.jpg`) for a few seconds, then Home, Bhajans, Music, Favourites and Profile. Home shows only the three folders. The screen **Puja, jap and festivals** (in the ⋮ menu) is open to everyone and shows six everyday prayers (`EVERYDAY` in `phone.js`), the bhajan of the day and the festivals; the rest asks people to sign in. The ⋮ button opens a side menu with the account, language, About, Privacy and Log out; the website has no such menu. `android/www/phone.css` and `android/www/phone.js` make it from the same pages; `android/build.sh` adds them to the app only. The sign-in screen is for order, not secrecy: the same texts are free on the website.
+The app has its own look: a photo of Shri Raj Shyamaji (`android/res/drawable-nodpi/welcome.jpg`) for a few seconds, then Home, Bhajans, Music, Favourites and Profile. Home shows only the three folders. A folder lists its groups (`PARTS` in `static/js/app.js`), and a group lists its bhajans, each with a picture on the left; favourites can be put in folders. The screen **Puja, jap and festivals** (in the ⋮ menu) is open to everyone and shows six everyday prayers (`EVERYDAY` in `phone.js`), the bhajan of the day and the festivals; the rest asks people to sign in. The ⋮ button opens a side menu with favourites, search, letter size, sharing the app, the account, language, About, Privacy and Log out; the website has no such menu. `android/www/phone.css` and `android/www/phone.js` make it from the same pages; `android/build.sh` adds them to the app only. The sign-in screen is for order, not secrecy: the same texts are free on the website.
 
 Under ⋮ → **Reminders** people can switch on a morning prayer, an evening prayer and festivals one day before. `Reminder.java` keeps the times on the phone, so they work without internet. From Android 14, people must allow "Alarms & reminders" in the phone settings to get them at the exact minute; otherwise they can come up to an hour late. The app says so and opens the right settings page.
 
@@ -136,6 +136,10 @@ The Bani folder holds the whole Kirantan (133 prakaran) and the Sagar of the Tar
 The chalisas of Shiv, Durga and Ganesh and Sankatmochan Hanumanashtak are old texts, taken from [Bhakti Bharat](https://www.bhaktibharat.com/) with clear typing mistakes corrected. The Sanskrit stotras were compared on [Sanskrit Wikisource](https://sa.wikisource.org/) and Bhakti Bharat.
 
 Bhanubhakta Acharya's Bhaktamala is from [Wikisource](https://wikisource.org/wiki/भक्तमाला), with seven clear typing mistakes corrected. Madhurashtakam was compared with Sanskrit Wikisource and Bhakti Bharat.
+
+The 24 songs of Kabir, Raidas, Guru Nanak, Dadu, Surdas, Mirabai and Tulsidas added in version 1.20 follow the book [Paramarth Sopan](https://hi.wikisource.org/wiki/परमार्थ-सोपान) on Hindi Wikisource, corrected against the photos of its printed pages. "Nisidin Barsat Nain Hamare" is from [Bhramargeet Saar](https://hi.wikisource.org/wiki/भ्रमरगीत-सार), 1926, also there.
+
+The pictures of the gods (`static/img/shiva.jpg`, `ram.jpg`, `hanuman.jpg`, `ganesh.jpg`, `durga.jpg`, `vishnu.jpg`) are cut from old prints by Raja Ravi Varma and his press, public domain, from Wikimedia Commons.
 
 ## Music and Bhojpuri sources
 

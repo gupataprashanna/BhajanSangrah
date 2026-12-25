@@ -23,14 +23,14 @@ const PUJA = ["jagiye-shri-prannath-prabhati", "puran-brahm-brahm-se-nyare", "ma
   "karagre-vasate-lakshmi", "gayatri-mantra", "shantakaram-bhujagashayanam", "tvameva-mata", "asato-ma-sadgamaya",
   "shubham-karoti-kalyanam-lighting-the-lamp", "om-jai-jagdish-hare", "aarti-kije-hanuman-lala-ki", "karpura-gauram"];
 const PRANAMI_DEITIES = ["Shri Raj Shyamaji", "Mahamati Prannath", "Shri Devchandraji"];
-const PRANAMI_GROUPS = ["Pranami", "Bani", "Prabhati", "Parikrama", "Swaroop", "Bhog", "Gauri", "Pranami aarti", "Paudhavani", "Badhai", "Nitya Path"];
+const PRANAMI_GROUPS = ["Pranami", "Bani", "Prabhati", "Parikrama", "Swaroop", "Bhog", "Gauri", "Pranami aarti", "Paudhavani", "Badhai", "Nitya Path", "Shastri Sanjay"];
 const isPranami = item => PRANAMI_GROUPS.includes(item.collection) || PRANAMI_DEITIES.includes(item.deity);
 // Pranami deities come first in every list.
 const rank = name => PRANAMI_DEITIES.includes(name) ? PRANAMI_DEITIES.indexOf(name) : 99;
 const KINDS = ["Aarti", "Chalisa", "Mantra", "Stotra", "Bhajan", "Kirtan"];
 const kind = item => KINDS.indexOf(item.category);
 // Where a text stands in the Bani: book by book, in the order of the book. The author line says it: "(Tartam Sagar, Kirantan 57)".
-const BOOKS = ["Kirantan", "Sagar"];
+const BOOKS = ["Khatruti", "Kalash", "Kirantan", "Khilwat", "Parikrama", "Sagar"];
 function baniPlace(item) {
   const [, book, number] = /Tartam Sagar, (\w+) (\d+)/.exec(item.author) || [];
   return book ? BOOKS.indexOf(book) * 1000 + Number(number) : 9999;
@@ -52,6 +52,8 @@ const byPoet = names => item => new RegExp(`^(Guru )?(${names})`).test(item.auth
 // A sign is an emoji or the name of a picture in static/img.
 const PARTS = {
   pranami: [
+    ["🌼", "Gujarati bhajan", item => item.language === "Gujarati"],
+    ["🎤", "Shastri Sanjay Pranami bhajan", item => item.collection === "Shastri Sanjay" || singers.get(item.slug) === "शास्त्री संजय प्रणामी"],
     ["🌅", "Prabhati", group("Prabhati", "jagiye-shri-prannath-prabhati", "puran-brahm-brahm-se-nyare")],
     ["🛕", "Parikrama", group("Parikrama")],
     ["🪔", "Aarti", item => item.category === "Aarti" || item.collection === "Pranami aarti" || item.slug === "sandhya-sumiran"],
@@ -68,7 +70,11 @@ const PARTS = {
     ["📜", "Kirantan 1–50", inBook("Kirantan", 1, 50)],
     ["📜", "Kirantan 51–100", inBook("Kirantan", 51, 100)],
     ["📜", "Kirantan 101–133", inBook("Kirantan", 101, 133)],
-    ["🌊", "Sagar", inBook("Sagar", 1, 99)]
+    ["🏛️", "Khilwat", inBook("Khilwat", 1, 99)],
+    ["🛕", "Parikrama", inBook("Parikrama", 1, 99)],
+    ["🌊", "Sagar", inBook("Sagar", 1, 99)],
+    ["🌦️", "Khatruti", inBook("Khatruti", 1, 99)],
+    ["🏺", "Kalash", inBook("Kalash", 1, 99)]
   ],
   others: [
     ["krishna-small", "Krishna", of("Krishna")],
@@ -128,6 +134,10 @@ function el(tag, className, text) {
   if (text !== undefined) node.textContent = text;
   return node;
 }
+// A bhajan can be heard when it has a YouTube video, or an mp3 with its name in the music section.
+const singers = new Map([...document.querySelectorAll("[data-song]")].map(button =>
+  [button.dataset.song.replace(/^.*\/|\.mp3$/g, ""), button.closest(".song").querySelector("p").textContent]));
+const canPlay = item => Boolean(item.video) || singers.has(item.slug);
 const metaText = item => [item.deity, item.category, item.language].map(word => t(word)).join(" · ");
 const favText = item => t(favorites.has(item.slug) ? "♥ Favourite" : "♡ Favourite");
 
@@ -197,7 +207,7 @@ const dayNumber = date => Math.floor(Date.UTC(date.getFullYear(), date.getMonth(
 // The start of a text; some are whole books.
 const firstLines = item => item.lyrics.slice(0, 400).replace(/\n+/g, "\n");
 function showDaily() {
-  const choices = bhajans.filter(item => isPranami(item) === (first === "pranami") && !item.community && item.lyrics.length < 4000);
+  const choices = bhajans.filter(item => isPranami(item) === (first === "pranami") && !item.community && item.lyrics && item.lyrics.length < 4000);
   $("dailyCard").hidden = !choices.length;
   if (!choices.length) return;
   const item = choices[dayNumber(new Date()) % choices.length]; // the same one for everybody, all day
@@ -310,6 +320,8 @@ function partRows(name) {
   const rows = PARTS[name].map(([sign, title, belongs]) => [sign, title, all.filter(belongs).length]).filter(([, , amount]) => amount)
     .map(([sign, title, amount]) => row(sign, t(title), below(title, amount), () => goTo(name, title)));
   const cover = {pranami: "shyama-1", bani: "shyama-2", others: "krishna-small"}[name];
+  // The books are kept apart in the folder Bani, and can be reached from the Pranami folder too.
+  if (name === "pranami") rows.unshift(row("shyama-2", t("Pranami books"), below("Pranami books", bhajans.filter(FOLDERS.bani).length), () => goTo("bani")));
   return [...rows, row(cover, t("All together"), below("All together", all.length), () => goTo(name, ALL))];
 }
 function showPlace() {
@@ -494,7 +506,7 @@ function card(item) {
     actions.append(node);
     return node;
   };
-  if (item.video) {
+  if (canPlay(item)) {
     const play = button(t("▶ Play"), () => openAndPlay(item));
     play.classList.add("sign");
     play.setAttribute("aria-label", `${t("▶ Play")}: ${item.title}`);
@@ -514,7 +526,8 @@ function card(item) {
 }
 
 function openAndPlay(item) {
-  window.addEventListener("hashchange", () => { if (current === item && item.video) $("readerPlay").click(); }, {once: true});
+  if (!canPlay(item)) $("player").pause(); // a puja text without a song: the one before must not go on
+  window.addEventListener("hashchange", () => { if (current === item && canPlay(item)) $("readerPlay").click(); }, {once: true});
   location.hash = `bhajan/${encodeURIComponent(item.slug)}`;
 }
 
@@ -608,7 +621,7 @@ function syncReader() {
   $("pujaNext").hidden = place < 0;
   $("pujaNext").textContent = place < queue.length - 1 ? `${t("Next")} → ${place + 1}/${queue.length}` : t("Finish 🙏");
   $("readerTitle").textContent = current.title;
-  $("readerMeta").textContent = [current.title_en, metaText(current), current.author].filter(Boolean).join(" · ");
+  $("readerMeta").textContent = [current.title_en, metaText(current), current.author, singers.has(current.slug) && `🎤 ${singers.get(current.slug)}`].filter(Boolean).join(" · ");
   window.bhajanMusic?.show(current);
   showLyrics();
   $("readerMeaning").hidden = !current.meaning;
@@ -621,7 +634,8 @@ function syncReader() {
   reader.scrollTop = 0;
 }
 function showLyrics() {
-  $("readerLyrics").textContent = roman ? toRoman(current.lyrics, current.language) : current.lyrics;
+  const words = current.lyrics || t("The words are not written here yet. Press the button above to listen."); // a song that is only on YouTube
+  $("readerLyrics").textContent = roman && current.lyrics ? toRoman(words, current.language) : words;
   $("romanToggle").textContent = t(roman ? "Original letters" : "In English letters");
 }
 $("romanToggle").addEventListener("click", () => {

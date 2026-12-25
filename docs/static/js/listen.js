@@ -12,6 +12,8 @@
   let video = null; // the button whose YouTube video is open
   let videoTimer = 0;
   const inApp = Boolean(window.BhajanApp); // YouTube does not play inside the Android app, so its own app opens
+  // Songs in audio/online are not inside the Android app: it plays them from the website.
+  const address = song => inApp && song.includes("/online/") ? document.querySelector('link[rel="canonical"]').href + song : song;
   const watch = id => `https://www.youtube.com/watch?v=${id}`;
 
   function show() {
@@ -22,6 +24,7 @@
       button.setAttribute("aria-pressed", on);
     });
     readerMusic.setAttribute("aria-pressed", playing);
+    showOwn();
     document.getElementById("breath").classList.toggle("on", playing);
   }
   function closeVideo() {
@@ -35,17 +38,14 @@
   }
   // YouTube is contacted only after the visitor presses Play.
   document.querySelectorAll("[data-video]").forEach(button => button.addEventListener("click", () => {
+    if (button === readerPlay && own) return own.click();
     const open = button === video;
     closeVideo();
     player.pause();
     message.textContent = "";
     if (open) return;
     if (!navigator.onLine) {
-      const note = el("p", "form-message no-net", t("This one needs internet. The music without the word YouTube plays without it."));
-      note.setAttribute("role", "status");
-      button.parentNode.querySelector(".no-net")?.remove();
-      button.after(note);
-      setTimeout(() => note.remove(), 8000);
+      noteAt(button, "This one needs internet. The music without the word YouTube plays without it.");
       return;
     }
     if (inApp) {
@@ -64,6 +64,13 @@
     if (video === readerPlay) readerMusic.setAttribute("aria-pressed", true);
     setEnd();
   }));
+  function noteAt(button, text) {
+    const note = el("p", "form-message no-net", t(text));
+    note.setAttribute("role", "status");
+    button.parentNode.querySelector(".no-net")?.remove();
+    button.after(note);
+    setTimeout(() => note.remove(), 8000);
+  }
   function setEnd() {
     clearTimeout(videoTimer);
     if (video && minutes) videoTimer = setTimeout(closeVideo, minutes * 60000);
@@ -75,30 +82,40 @@
     if (button === chosen && !player.paused) return player.pause();
     if (button !== chosen) {
       chosen = button;
-      player.src = button.dataset.song;
+      player.src = address(button.dataset.song);
     }
     try {
       await player.play();
     } catch (error) {
       // Choosing another song quickly stops the first one; that is not a fault.
-      if (error.name !== "AbortError") message.textContent = t("The music could not be played. Please check the internet.");
+      if (error.name === "AbortError") return;
+      chosen = null; // the next press loads it again
+      message.textContent = t("The music could not be played. Please check the internet.");
+      if (button === own) noteAt(readerPlay, "The music could not be played. Please check the internet.");
     }
   }));
   // The open bhajan plays its own recording when it has one (its "video" field).
   const readerPlay = document.getElementById("readerPlay");
   const readerFind = document.getElementById("readerFind");
+  let own = null; // the mp3 of the open bhajan: the song with the same name in the music section
+  function showOwn() {
+    if (own) readerPlay.textContent = t(own === chosen && !player.paused ? "❚❚ Pause" : readerPlay.dataset.label);
+  }
   window.bhajanMusic = {
-    reading: () => video === readerPlay,
+    reading: () => video === readerPlay || own !== null && own === chosen && !player.paused,
     show(item) {
-      const id = item && item.video || "";
+      if (!item && own && own === chosen && !inApp) player.pause(); // the website has no small player to stop it later
+      own = item && songs.find(button => button.dataset.song.endsWith(`/${item.slug}.mp3`)) || null;
+      const id = item && !own && item.video || "";
       if (readerPlay.dataset.video !== id && video === readerPlay) closeVideo();
       readerPlay.dataset.video = id;
       if (!item) return;
       readerPlay.dataset.title = item.title;
       readerPlay.textContent = t(video === readerPlay ? "■ Stop" : readerPlay.dataset.label);
-      readerPlay.hidden = !id;
+      readerPlay.hidden = !id && !own;
+      showOwn();
       // A way to listen when YouTube will not play inside this page.
-      readerFind.hidden = inApp && Boolean(id);
+      readerFind.hidden = Boolean(own) || inApp && Boolean(id);
       readerFind.textContent = t(id ? "Open in YouTube" : "Find it on YouTube");
       readerFind.href = id ? watch(id)
         : `https://www.youtube.com/results?search_query=${encodeURIComponent(item.title)}`;
@@ -106,7 +123,7 @@
   };
   // Music from inside the reader: this bhajan, or else the last piece chosen, or the one that suits the hour.
   readerMusic.addEventListener("click", () => {
-    if (!inApp && readerPlay.dataset.video && player.paused) return readerPlay.click();
+    if (player.paused && (own || !inApp && readerPlay.dataset.video)) return readerPlay.click();
     const hour = new Date().getHours();
     const suits = hour >= 3 && hour < 11 ? "bihan-bansuri" : hour >= 16 && hour < 20 ? "sanjh-mandir" : hour >= 11 && hour < 16 ? "santoor" : "rati-nadi";
     (chosen || songs.find(button => button.dataset.song.includes(suits)) || songs[0]).click();

@@ -62,8 +62,13 @@ body:not(.guest) .guest-only, .guest .member-only, body[data-screen]:not(.guest)
 #gate .wait { padding: 30px 10px; }
 
 /* Home */
-body[data-screen="home"] main > .folders { display: grid !important; grid-template-columns: 1fr; gap: 14px; }
-.folder { border-radius: 18px; }
+body[data-screen="home"] main > .folders { display: grid !important; grid-template-columns: 1fr; gap: 10px; padding-bottom: 14px; }
+/* Low folders, so that puja, jap and festivals are seen without much scrolling. */
+.folder { border-radius: 18px; min-height: 104px; grid-template-rows: auto auto; align-content: center; padding: 9px 16px; grid-template-columns: auto 1fr; justify-items: start; column-gap: 18px; row-gap: 0; text-align: left; }
+.folder img { width: 84px; height: 84px; grid-row: 1 / 3; align-self: center; }
+.folder strong { font-size: 22px; align-self: end; }
+.folder small { align-self: start; }
+body[data-screen="home"] main > .everyday { padding-top: 0; padding-bottom: 0; }
 .toast { position: fixed; z-index: 30; left: 50%; bottom: calc(var(--tabs) + 18px); transform: translateX(-50%); margin: 0; padding: 11px 20px; border-radius: 24px; background: var(--gold); color: #211707; font-weight: 600; white-space: nowrap; }
 .puller { position: fixed; z-index: 30; left: 50%; top: 56px; width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; background: var(--panel); border: 1px solid var(--gold); color: var(--gold); font-size: 24px; line-height: 1; pointer-events: none; opacity: .6; }
 .puller[hidden] { display: none; }
@@ -71,7 +76,10 @@ body[data-screen="home"] main > .folders { display: grid !important; grid-templa
 .puller.turning { animation: turning 1s linear infinite; }
 @keyframes turning { to { rotate: 360deg; } }
 .nobody .someone-only { display: none !important; }
-body[data-screen="today"] main > .today { display: grid !important; gap: 14px; padding-top: 16px; }
+body:is([data-screen="today"], [data-screen="home"]) main > .today { display: grid !important; grid-template-columns: 1fr; gap: 14px; padding-top: 16px; }
+body[data-screen="home"] main > .today { padding-top: 0; }
+body[data-screen="home"] :is(#myPujaCard, #dailyCard) { display: none; }
+body[data-screen="home"] #japCard { order: -1; }
 .today-card { border-radius: 16px; padding: 16px; }
 .today-card .preview { min-height: 0; }
 

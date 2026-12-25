@@ -112,7 +112,7 @@
           <button class="gold-btn" type="button" data-video="{{ s.video }}" data-title="{{ s.title }}" aria-pressed="false">▶ Play</button>
           <p class="muted"><a href="{{ s.source_url }}" target="_blank" rel="noopener">YouTube: {{ s.author }}</a></p>
           {% else %}
-          <button class="gold-btn" type="button" data-song="static/audio/{{ s.slug }}.mp3" aria-pressed="false">▶ Play</button>
+          <button class="gold-btn" type="button" data-song="{{ s.file }}" aria-pressed="false">▶ Play</button>
           {% endif %}
           {% if s.license %}<p class="muted"><span>Recorded by</span> {{ s.author }} · <a href="{{ s.source_url }}" rel="noopener">{{ s.license }}</a></p>{% endif %}
         </article>
@@ -175,7 +175,7 @@
       <p>You can read everything without an account. With an account, your favourites are saved and you can add your own bhajans. Each new bhajan is checked before it appears here.</p>
       <p>Wording can differ from one region or family to another. If you see a mistake, open the bhajan and press Report a mistake.</p>
       <p><span>The verses of Mahamati Prannath follow the Tartam Sagar published by Shri 5 Navtanpuri Dham, Jamnagar:</span> <a href="https://shritartamsagar.org/" rel="noopener">shritartamsagar.org</a></p>
-      <p><span>Most of the Kirantan and the Sagar follow the edition of Shri Prannath Gyanpeeth, Sarsawa:</span> <a href="https://www.spjin.org/" rel="noopener">spjin.org</a></p>
+      <p><span>Most of the Kirantan, and the Khilwat, Parikrama, Sagar, Khatruti and Gujarati Kalash, follow the edition of Shri Prannath Gyanpeeth, Sarsawa:</span> <a href="https://www.spjin.org/" rel="noopener">spjin.org</a></p>
       <p><span>Songs of Kabir, Surdas, Mirabai and other saints follow the old book Paramarth Sopan on Wikisource:</span> <a href="https://hi.wikisource.org/wiki/परमार्थ-सोपान" rel="noopener">hi.wikisource.org</a></p>
       <p>The Pranami prayers and festival days follow the Sewa Pooja and Nitya Path books of the Shri Krishna Pranami Dharma Sabha, Mangaldham, Kalimpong (2012).</p>
       <p class="muted">Picture: Krishna Fluting, about 1675–1700, Cleveland Museum of Art (CC0).</p>

@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>{{ b.title }}{% if b.title_en %} ({{ b.title_en }}){% endif %} lyrics | BhajanSangrah</title>
-  <meta name="description" content="{{ b.title_en or b.title }} lyrics. {{ b.lyrics | replace('\n', ' ') | truncate(140) }}">
+  <meta name="description" content="{{ b.title_en or b.title }} lyrics. {{ (b.lyrics or b.author) | replace('\n', ' ') | truncate(140) }}">
   <meta name="theme-color" content="#100e0b">
   <meta property="og:type" content="article">
   <meta property="og:title" content="{{ b.title }}{% if b.title_en %} | {{ b.title_en }}{% endif %}">
-  <meta property="og:description" content="{{ b.lyrics | replace('\n', ' ') | truncate(140) }}">
+  <meta property="og:description" content="{{ (b.lyrics or b.author) | replace('\n', ' ') | truncate(140) }}">
   <meta property="og:url" content="{{ site_url }}bhajan/{{ b.slug }}.html">
   <meta property="og:image" content="{{ site_url }}static/img/share.png">
   <link rel="canonical" href="{{ site_url }}bhajan/{{ b.slug }}.html">
@@ -25,7 +25,8 @@
     <h1>{{ b.title }}</h1>
     <p class="muted">{{ [b.title_en, b.deity, b.category, b.language, b.author] | select | join(' · ') }}</p>
     <p><a class="gold-btn" href="../#bhajan/{{ b.slug }}">ठूलो अक्षर, कपी र प्रिन्ट · Larger text, copy, print</a></p>
-    <div class="lyrics">{{ b.lyrics }}</div>
+    {% if b.lyrics %}<div class="lyrics">{{ b.lyrics }}</div>{% else %}<p>यसका शब्द अझै यहाँ लेखिएका छैनन्। · The words are not written here yet.</p>
+    <p><a href="https://www.youtube.com/watch?v={{ b.video }}" rel="noopener">▶ YouTube</a></p>{% endif %}
     {% if b.meaning %}<section class="meaning" lang="ne"><h2>सरल अर्थ</h2><p>{{ b.meaning }}</p></section>{% endif %}
   </main>
   <footer><p class="creator">🙏 Created by <strong class="signature">Prashanna Pranami</strong></p><span>© BhajanSangrah · Prashanna Gupta</span><a href="../">अरू भजन पढ्नुहोस् · Read more bhajans</a></footer>

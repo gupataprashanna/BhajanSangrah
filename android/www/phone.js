@@ -31,6 +31,7 @@
     "The update did not work. Check the internet and try again.": ["अपडेट नहीं हुआ। इंटरनेट देखें और फिर कोशिश करें।", "अपडेट भएन। इन्टरनेट हेरेर फेरि प्रयास गर्नुहोस्।"],
     "My bhajans": ["मेरे भजन", "मेरा भजन"], "Favourites and folders": ["पसंदीदा और फ़ोल्डर", "मनपर्ने र फोल्डर"], "Search a bhajan": ["भजन खोजें", "भजन खोज्नुहोस्"],
     "Letter size": ["अक्षर का आकार", "अक्षरको आकार"], "Smaller letters": ["छोटे अक्षर", "साना अक्षर"], "Larger letters": ["बड़े अक्षर", "ठूला अक्षर"],
+    "Our website": ["हमारी वेबसाइट", "हाम्रो वेबसाइट"],
     "Share this app": ["यह ऐप भेजें", "यो एप पठाउनुहोस्"],
     "BhajanSangrah: free bhajans, Bani, aarti and chalisa. It opens without internet.":
       ["भजन संग्रह: निःशुल्क भजन, वाणी, आरती और चालीसा। बिना इंटरनेट भी खुलता है।", "भजन संग्रह: निःशुल्क भजन, वाणी, आरती र चालीसा। इन्टरनेट बिना पनि खुल्छ।"],
@@ -117,15 +118,15 @@
   }
   document.body.append(tabs);
 
-  // ---------- Home: only the three folders. Puja, jap and festivals have their own screen, "today" ----------
-  $("today").classList.add("on-today");
+  // ---------- Home: the three folders, then puja, jap and festivals. The screen "today" has these and also "My daily puja" and the bhajan of the day ----------
+  $("today").classList.add("on-today", "on-home");
   $("folders").classList.add("on-home");
   $("today").before($("folders"));
   window.bhajanFolder = name => open("library", {section: name});
 
   // What everybody can read without signing in, besides the bhajan of the day.
   const EVERYDAY = ["mangal-aarti-sukh-ko-nidhan", "hare-krishna-mahamantra", "gayatri-mantra", "vakratunda-mahakaya", "om-jai-jagdish-hare", "hanuman-chalisa"];
-  const everyday = make("section", "section on-today guest-only everyday");
+  const everyday = make("section", "section on-today on-home guest-only everyday");
   const prayers = make("div");
   everyday.append(make("h2", "", say("Everyday prayers")), prayers);
   $("today").before(everyday);
@@ -241,6 +242,7 @@
   if (window.BhajanApp?.remind) row("bell", "Reminders", () => openReminders());
   group("Information");
   row("share", "Share this app", () => window.BhajanApp.share(`🙏 ${say("BhajanSangrah: free bhajans, Bani, aarti and chalisa. It opens without internet.")}\n${SITE}`));
+  row("language", "Our website", () => { location.href = SITE; }); // MainActivity hands it to the browser
   row("about", "About this app", () => open("about"));
   row("privacy", "Privacy", () => { location.href = "privacy.html"; });
   const versionRow = make("button", "row"); // a press looks for a new version

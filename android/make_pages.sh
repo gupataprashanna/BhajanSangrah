@@ -9,6 +9,7 @@ cd "$(dirname "$0")"
 for item in ../docs/*; do
   case "$(basename "$item")" in app|app-login.html|sw.js|*.apk) ;; *) cp -r "$item" "$OUT/" ;; esac
 done
+rm -rf "$OUT/static/audio/online" # the app plays these from the website
 # The app has its own look: screens with buttons at the bottom, after signing in.
 cp www/phone.css "$OUT/static/css/"; cp www/phone.js "$OUT/static/js/"
 python3 - "$OUT/index.html" <<'PY'

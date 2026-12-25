@@ -18,13 +18,13 @@ INSTANCE_DIR = Path(os.environ.get("BHAJAN_INSTANCE", BASE_DIR / "instance"))
 DB_PATH = INSTANCE_DIR / "bhajansangrah.db"
 SEED_PATH = BASE_DIR / "data" / "bhajans.json"
 SONGS_PATH = BASE_DIR / "data" / "songs.json"
-ALBUMS = ["Krishna songs without YouTube", "Quiet music", "Pranami and Nepali bhajans", "Hindi Krishna bhajans",
+ALBUMS = ["Krishna songs without YouTube", "Shastri Sanjay Pranami bhajan", "Quiet music", "Pranami and Nepali bhajans", "Hindi Krishna bhajans",
           "Bhojpuri Krishna bhajans", "Sung bhajans"]
 
 CATEGORIES = ["Bhajan", "Aarti", "Chalisa", "Mantra", "Stotra", "Kirtan"]
 LANGUAGES = ["Nepali", "Hindi", "Sanskrit", "Gujarati", "Awadhi", "Braj", "Bhojpuri", "Other"]
 COLLECTIONS = ["Pranami", "Bani", "Prabhati", "Parikrama", "Swaroop", "Bhog", "Gauri", "Pranami aarti", "Paudhavani",
-               "Badhai", "Nitya Path", "Hindi Krishna bhajans", "Bhojpuri", "Morning aarti", "Afternoon aarti", "Evening aarti", "Night aarti", "Morning prayer",
+               "Badhai", "Nitya Path", "Shastri Sanjay", "Hindi Krishna bhajans", "Bhojpuri", "Morning aarti", "Afternoon aarti", "Evening aarti", "Night aarti", "Morning prayer",
                "Janmashtami", "Shivaratri", "Navaratri",
                "Dashain", "Tihar", "Teej", "Ganesh Chaturthi"]
 # Field name -> maximum length
@@ -165,7 +165,13 @@ def init_db():
 
 def all_songs():
     with db() as conn:
-        return [dict(row) for row in conn.execute("SELECT * FROM songs ORDER BY id")]
+        songs = [dict(row) for row in conn.execute("SELECT * FROM songs ORDER BY id")]
+    for song in songs:
+        # Songs in audio/online are not packed into the Android app; it plays them from the website.
+        # A bhajan with the same slug as a song plays that song in the reader.
+        online = "static/audio/online/%s.mp3" % song["slug"]
+        song["file"] = online if (BASE_DIR / online).exists() else "static/audio/%s.mp3" % song["slug"]
+    return songs
 
 
 def published_bhajans():

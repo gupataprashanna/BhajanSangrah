@@ -36,8 +36,8 @@ class SiteTest(unittest.TestCase):
                 self.assertRegex(song["video"], r"^[\w-]{11}$")
                 self.assertTrue(song["source_url"].endswith(song["video"]), song["slug"])
                 continue
-            self.assertTrue((site.BASE_DIR / "static" / "audio" / (song["slug"] + ".mp3")).exists(), song["slug"])
-            self.assertIn(song["slug"] + ".mp3", page)
+            self.assertTrue((site.BASE_DIR / song["file"]).exists(), song["slug"])
+            self.assertIn(song["file"], page)
 
     def test_admin_routes_need_login(self):
         self.assertEqual(self.client.post("/api/admin/bhajans", json=ITEM).status_code, 401)

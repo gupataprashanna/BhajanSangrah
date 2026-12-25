@@ -131,7 +131,9 @@ The verses of Mahamati Prannath follow the [Tartam Sagar](https://shritartamsaga
 
 ## Sources of the longer texts
 
-The Bani folder holds the whole Kirantan (133 prakaran) and the Sagar of the Tartam Sagar. Most of them follow the old text as printed by [Shri Prannath Gyanpeeth, Sarsawa](https://www.spjin.org/) (their free PDF files, letters changed to Unicode; verse numbers and totals agree with the book; the notes of the publisher are left out). The author line gives the place, for example "(Tartam Sagar, Kirantan 57)"; the site puts the Bani in that order (`baniPlace` in `static/js/app.js`).
+The Bani folder holds six books of the Tartam Sagar: the whole Kirantan (133 prakaran), Khilwat (16), Parikrama (44), Sagar, Khatruti (15) and the Gujarati Kalash (12). Most of them follow the old text as printed by [Shri Prannath Gyanpeeth, Sarsawa](https://www.spjin.org/) (their free PDF files, letters changed to Unicode; verse numbers and totals agree with the book; the notes of the publisher are left out). The author line gives the place, for example "(Tartam Sagar, Kirantan 57)"; the site puts the Bani in that order (`baniPlace` in `static/js/app.js`).
+
+The folder "Shastri Sanjay Pranami bhajan" (collection "Shastri Sanjay") and some Gujarati bhajans have only a YouTube video and no words yet: `lyrics` is empty and the reader says so. The videos play from YouTube, those of Shastri Sanjay ji from [his own channel](https://www.youtube.com/channel/UCuNt1HDliXRc6lkqF1r8SpA).
 
 The chalisas of Shiv, Durga and Ganesh and Sankatmochan Hanumanashtak are old texts, taken from [Bhakti Bharat](https://www.bhaktibharat.com/) with clear typing mistakes corrected. The Sanskrit stotras were compared on [Sanskrit Wikisource](https://sa.wikisource.org/) and Bhakti Bharat.
 
@@ -143,7 +145,7 @@ The pictures of the gods (`static/img/shiva.jpg`, `ram.jpg`, `hanuman.jpg`, `gan
 
 ## Music and Bhojpuri sources
 
-The songs are listed in the `songs` table of the database and in `data/songs.json`. The four quiet pieces were made for this site; their files are `static/audio/<slug>.mp3`. The sung bhajans play from the singers' and music companies' own YouTube channels through YouTube's player; no copy is kept here. Three Krishna songs by DadaBhagwan ([Janmashtami 2023](https://archive.org/details/jamendo-544689), released on Jamendo under CC BY-NC-ND 3.0) are kept here as unchanged files. To add a YouTube song, put its YouTube ID in the `video` column and one of the names in `ALBUMS` (`app.py`) in `album`.
+The songs are listed in the `songs` table of the database and in `data/songs.json`. The four quiet pieces were made for this site; their files are `static/audio/<slug>.mp3`. The songs of Shastri Sanjay Pranami were given by the owner of this site; their files are in `static/audio/online`. A song with the same slug as a bhajan plays on the page of that bhajan. Songs in `online` are not packed into the Android app: it plays them from the website, so a new song there needs no new APK. The sung bhajans play from the singers' and music companies' own YouTube channels through YouTube's player; no copy is kept here. Three Krishna songs by DadaBhagwan ([Janmashtami 2023](https://archive.org/details/jamendo-544689), released on Jamendo under CC BY-NC-ND 3.0) are kept here as unchanged files. To add a YouTube song, put its YouTube ID in the `video` column and one of the names in `ALBUMS` (`app.py`) in `album`.
 
 The Bhojpuri songs are by Mahendar Misir (1865–1946), from [Wikisource](https://wikisource.org/wiki/Author:महेंदर_मिसिर) with clear typing mistakes corrected, and from G. A. Grierson, "Some Bhoj'puri Folk-Songs", *Journal of the Royal Asiatic Society*, 1886, pp. 236–239 (10 of 21 verses).
 

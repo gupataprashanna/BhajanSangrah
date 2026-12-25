@@ -39,6 +39,15 @@ class SiteTest(unittest.TestCase):
             self.assertTrue((site.BASE_DIR / song["file"]).exists(), song["slug"])
             self.assertIn(song["file"], page)
 
+    def test_shastri_sanjay_folder_never_opens_youtube(self):
+        here = {song["slug"] for song in site.all_songs() if song["album"] == "Shastri Sanjay Pranami bhajan" and not song["video"]}
+        folder = [item for item in self.client.get("/api/bhajans").get_json()
+                  if item["collection"] == "Shastri Sanjay" or item["slug"] in here]
+        self.assertGreaterEqual(len(folder), 21)
+        for item in folder:
+            self.assertIn(item["slug"], here)
+            self.assertFalse(item["video"], item["slug"])
+
     def test_admin_routes_need_login(self):
         self.assertEqual(self.client.post("/api/admin/bhajans", json=ITEM).status_code, 401)
         self.assertEqual(self.client.put("/api/admin/bhajans/1", json=ITEM).status_code, 401)

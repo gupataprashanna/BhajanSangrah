@@ -1,9 +1,9 @@
 {
- "version": 23,
+ "version": 24,
  "native": 16,
  "news": {
-  "en": "New: 10 more songs of Shastri Sanjay Pranami in his folder.",
-  "hi": "नया: शास्त्री संजय प्रणामी के फ़ोल्डर में 10 और भजन।",
-  "ne": "नयाँ: शास्त्री सञ्जय प्रणामीको फोल्डरमा थप १० भजन।"
+  "en": "Shastri Sanjay Pranami bhajan: all 21 songs now play here, without YouTube.",
+  "hi": "शास्त्री संजय प्रणामी भजन: सभी 21 भजन अब यहीं बजते हैं, YouTube के बिना।",
+  "ne": "शास्त्री सञ्जय प्रणामी भजन: सबै २१ भजन अब यहीँ बज्छन्, YouTube बिना।"
  }
 }

@@ -133,7 +133,7 @@ The verses of Mahamati Prannath follow the [Tartam Sagar](https://shritartamsaga
 
 The Bani folder holds six books of the Tartam Sagar: the whole Kirantan (133 prakaran), Khilwat (16), Parikrama (44), Sagar, Khatruti (15) and the Gujarati Kalash (12). Most of them follow the old text as printed by [Shri Prannath Gyanpeeth, Sarsawa](https://www.spjin.org/) (their free PDF files, letters changed to Unicode; verse numbers and totals agree with the book; the notes of the publisher are left out). The author line gives the place, for example "(Tartam Sagar, Kirantan 57)"; the site puts the Bani in that order (`baniPlace` in `static/js/app.js`).
 
-The folder "Shastri Sanjay Pranami bhajan" (collection "Shastri Sanjay") and some Gujarati bhajans have only a YouTube video and no words yet: `lyrics` is empty and the reader says so. The videos play from YouTube, those of Shastri Sanjay ji from [his own channel](https://www.youtube.com/channel/UCuNt1HDliXRc6lkqF1r8SpA).
+The folder "Shastri Sanjay Pranami bhajan" (collection "Shastri Sanjay") holds only mp3 songs that play inside the site and the app; it must never open YouTube, and a test checks this. Some of its songs have no words yet: `lyrics` is empty and the reader says so. Some Gujarati bhajans have only a YouTube video and no words yet.
 
 The chalisas of Shiv, Durga and Ganesh and Sankatmochan Hanumanashtak are old texts, taken from [Bhakti Bharat](https://www.bhaktibharat.com/) with clear typing mistakes corrected. The Sanskrit stotras were compared on [Sanskrit Wikisource](https://sa.wikisource.org/) and Bhakti Bharat.
 

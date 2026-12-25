@@ -7,6 +7,7 @@ const SDK = "https://www.gstatic.com/firebasejs/13.5.1/";
 const USERNAME_DOMAIN = "@username.bhajansangrah.invalid";
 const UID_KEY = "bhajansangrah_account"; // account the favourites on this device belong to
 const UNSAVED_KEY = "bhajansangrah_unsaved"; // set while a change has not reached the account
+const WORSHIP_KEY = "bhajansangrah_worship"; // {uid, unsaved}: whose jap and puja are here, and which part is not in the account yet
 const $ = id => document.getElementById(id);
 const local = {
   get(key) { try { return localStorage.getItem(key); } catch { return null; } },
@@ -106,10 +107,71 @@ async function start() {
     local.remove(UID_KEY);
     local.remove(UNSAVED_KEY);
     window.bhajanFavorites.replace([]);
+    forgetWorship();
   }
   document.addEventListener("favoriteschanged", () => {
     if (auth.currentUser) save(auth.currentUser.uid);
   });
+
+  // ---------- Jap and daily puja ----------
+  // Kept apart from the favourites, so a fault here can never stop those from being saved.
+  const worship = window.bhajanWorship;
+  const worshipRecord = uid => F.doc(store, "worship", uid);
+  const worshipState = () => { try { return JSON.parse(local.get(WORSHIP_KEY)) || {}; } catch { return {}; } };
+  const setWorshipState = (uid, unsaved) => local.set(WORSHIP_KEY, JSON.stringify({uid, unsaved}));
+  const worshipFault = error => console.warn("Jap and puja are not saved to the account yet", error.code || error); // tried again on the next visit
+  let worshipTimer;
+  let savingWorship = Promise.resolve();
+  function saveWorship() {
+    clearTimeout(worshipTimer);
+    savingWorship = savingWorship.then(async () => {
+      const {uid, unsaved = []} = worshipState();
+      if (!uid || uid !== auth.currentUser?.uid || !unsaved.length) return;
+      const now = worship.get();
+      const sent = Object.fromEntries(unsaved.map(part => [part, now[part]]));
+      await F.setDoc(worshipRecord(uid), sent, {merge: true});
+      const later = worship.get(); // a tap may have come while this was being sent
+      const state = worshipState();
+      if (state.uid === uid) {
+        setWorshipState(uid, state.unsaved.filter(part => JSON.stringify(later[part]) !== JSON.stringify(sent[part])));
+      }
+    }).catch(worshipFault);
+    return savingWorship;
+  }
+  async function syncWorship(uid) {
+    if (!worship) return;
+    const saved = await F.getDoc(worshipRecord(uid));
+    if (auth.currentUser?.uid !== uid) return;
+    const {jap, puja = []} = saved.exists() ? saved.data() : {};
+    const here = worship.get();
+    const state = worshipState();
+    const known = state.uid === uid;
+    const guest = !state.uid; // chosen before signing in, so it may join the account
+    const unsaved = new Set(known ? state.unsaved : []);
+    const theirs = jap?.date === here.jap.date ? jap.count : 0; // the counter starts again each day
+    const count = guest ? Math.max(theirs, here.jap.count) : unsaved.has("jap") ? here.jap.count : theirs;
+    const list = guest ? [...new Set([...puja, ...here.puja])] : unsaved.has("puja") ? here.puja : puja;
+    if (count !== theirs) unsaved.add("jap");
+    if (JSON.stringify(list) !== JSON.stringify(puja)) unsaved.add("puja");
+    worship.set({jap: {date: here.jap.date, count}, puja: list});
+    setWorshipState(uid, [...unsaved]);
+    await saveWorship();
+  }
+  // What is safe in the account leaves the device; anything else stays here.
+  function forgetWorship() {
+    const {uid, unsaved = []} = worshipState();
+    clearTimeout(worshipTimer);
+    if (uid && !unsaved.length) worship.set({jap: {date: "", count: 0}, puja: []});
+    local.remove(WORSHIP_KEY);
+  }
+  document.addEventListener("worshipchanged", ({detail}) => {
+    const {uid, unsaved = []} = worshipState();
+    if (!uid) return;
+    setWorshipState(uid, [...new Set([...unsaved, detail])]);
+    clearTimeout(worshipTimer);
+    worshipTimer = setTimeout(saveWorship, 4000); // not one message for every tap of a mala
+  });
+  document.addEventListener("visibilitychange", () => { if (document.hidden) saveWorship(); });
 
   // ---------- Bhajans added by visitors ----------
   const submissions = F.collection(store, "submissions");
@@ -282,6 +344,7 @@ async function start() {
     $("addEmailBox").hidden = !user.email?.endsWith(USERNAME_DOMAIN);
     sayPassword("");
     sync(user.uid).catch(error => console.error("Favourites could not be loaded", error));
+    syncWorship(user.uid).catch(worshipFault);
     if (submitAfterSignIn) openSubmit();
     if ($("accountDialog").open) loadLists().catch(error => console.error("Lists could not be loaded", error));
   });
@@ -478,7 +541,7 @@ async function start() {
 
   // ---------- Leaving ----------
   const signOut = event => run(event.currentTarget, async () => {
-    await saving;
+    await Promise.all([saving, saveWorship()]);
     if (local.get(UNSAVED_KEY)
         && !confirm("Your latest favourites are not saved to your account yet. Log out anyway?")) return;
     await A.signOut(auth);
@@ -494,10 +557,13 @@ async function start() {
       throw {code: "auth/requires-recent-login"};
     }
     if (!confirm("Delete your account, its favourites and the bhajans you added permanently?")) return;
-    await saving;
+    await Promise.all([saving, saveWorship()]);
     const mine = (await F.getDocs(F.query(reports, F.where("uid", "==", user.uid)))).docs;
     await Promise.all([...await find("uid", user.uid), ...mine].map(entry => F.deleteDoc(entry.ref)));
     await F.deleteDoc(record(user.uid));
+    await F.deleteDoc(worshipRecord(user.uid)).catch(error => {
+      if (error.code !== "permission-denied") throw error; // the rule for it is not published yet, so nothing is there
+    });
     await A.deleteUser(user);
     forgetDevice();
     await loadCommunity();

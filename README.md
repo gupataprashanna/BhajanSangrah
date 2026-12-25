@@ -22,7 +22,7 @@ A free library of bhajan, aarti, chalisa and mantra lyrics. The site itself has 
 - Search in Hindi or English letters; common spellings such as "hanumaan" also work
 - Filter by category, deity and language
 - Read in large text, copy, print, or share a link to one bhajan
-- Keep favourites in your browser, or sign in to have them on every device
+- Keep favourites, the jap count and your daily puja in your browser, or sign in to have them on every device
 - Sign in to add your own bhajan, which is checked before it is published
 - Change your password, or add an email so that a forgotten password can be reset
 - Log in as admin to add, edit, delete, or keep a bhajan as a private draft

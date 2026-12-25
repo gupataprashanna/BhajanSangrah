@@ -1,6 +1,6 @@
 # Turning on visitor accounts
 
-Visitors can read everything without an account. An account keeps their favourites the same on every device and lets them add bhajans, which you approve first. Sign-in runs on Google Firebase, so this site never sees or stores passwords.
+Visitors can read everything without an account. An account keeps their favourites, today's jap count and daily puja the same on every device and lets them add bhajans, which you approve first. Sign-in runs on Google Firebase, so this site never sees or stores passwords.
 
 | Method | Cost | Extra requirement |
 |---|---|---|
@@ -27,7 +27,7 @@ Start with Google and username/email. Add the others later. An account made with
 ## 3. Create the favourites database
 
 1. Open **Firestore Database** and create a database in production mode.
-2. In its **Rules** tab, replace everything with the contents of `firestore.rules`, then publish. This step keeps each person's data private, so do not skip it.
+2. In its **Rules** tab, replace everything with the contents of `firestore.rules`, then publish. This step keeps each person's data private, so do not skip it. Do it again whenever `firestore.rules` changes.
 
 ## 4. Make yourself the approver
 

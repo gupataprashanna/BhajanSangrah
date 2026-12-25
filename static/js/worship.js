@@ -1,4 +1,5 @@
-// The jap counter and the visitor's own daily puja. Both are kept on this device only.
+// The jap counter and the visitor's own daily puja. Both are kept on this device, and account.js keeps
+// them in the account of a person who is signed in.
 // Uses bhajans, queue, load, store, el, t and $ from app.js.
 "use strict";
 (() => {
@@ -17,9 +18,11 @@
     $("japToday").textContent = t("Malas today: {n}", {n: malas});
     $("japTap").style.setProperty("--done", `${(count % BEADS || (count ? BEADS : 0)) / BEADS * 360}deg`);
   }
+  const changed = part => document.dispatchEvent(new CustomEvent("worshipchanged", {detail: part}));
   function setJap(count) {
     store("bhajansangrah_jap", {date: today(), count});
     showJap();
+    changed("jap");
   }
   $("japOpen").addEventListener("click", () => {
     $("japMessage").textContent = "";
@@ -48,6 +51,7 @@
     mine = list;
     store("bhajansangrah_puja", mine);
     showMine();
+    changed("puja");
   }
   function small(text, label, action) {
     const node = el("button", "small-btn", text);
@@ -90,4 +94,16 @@
   });
   window.addEventListener("hashchange", showButton); // after app.js has opened the bhajan
   window.bhajansReady.then(showMine);
+
+  // Used by account.js.
+  window.bhajanWorship = {
+    get: () => ({jap: {date: today(), count: japCount()}, puja: [...mine]}),
+    set({jap, puja}) {
+      store("bhajansangrah_jap", jap);
+      mine = puja;
+      store("bhajansangrah_puja", mine);
+      showJap();
+      showMine();
+    }
+  };
 })();

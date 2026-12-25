@@ -10,6 +10,19 @@ service cloud.firestore {
         && request.resource.data.favorites.size() <= 2000;
     }
 
+    // Each person's own jap count of the day and daily puja list.
+    match /worship/{uid} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['jap', 'puja'])
+        && (!('puja' in request.resource.data)
+          || (request.resource.data.puja is list && request.resource.data.puja.size() <= 2000))
+        && (!('jap' in request.resource.data)
+          || (request.resource.data.jap.keys().hasOnly(['date', 'count'])
+            && request.resource.data.jap.date is string && request.resource.data.jap.date.size() <= 10
+            && request.resource.data.jap.count is int && request.resource.data.jap.count >= 0));
+    }
+
     // People who may approve bhajans. Replace with your own user ID (see ACCOUNTS.md).
     function isModerator() {
       return request.auth != null && request.auth.uid in ['SYV3IgCssnZOtzRJ6pN3LWfuW3y2'];

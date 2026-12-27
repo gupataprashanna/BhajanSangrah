@@ -56,7 +56,6 @@
     <section class="section folders" id="folders" aria-label="Bhajan folders">
       <h1 class="unseen">Bhajans to read, free for everyone</h1>
       <button class="folder" type="button" data-folder="pranami"><img src="static/img/shyama-1.jpg" alt="" width="104" height="104"><strong>Pranami</strong><small></small></button>
-      <button class="folder" type="button" data-folder="bani"><img src="static/img/shyama-2.jpg" alt="" width="104" height="104"><strong>Bani</strong><small></small></button>
       <button class="folder" type="button" data-folder="others"><img src="static/img/krishna-small.jpg" alt="" width="104" height="104"><strong>Gods, mantra and chalisa</strong><small></small></button>
     </section>
 
@@ -141,7 +140,6 @@
       <div class="sections" role="group" aria-label="Collection">
         <button type="button" data-section="" aria-pressed="true">Everything</button>
         <button type="button" data-section="pranami" aria-pressed="false">Pranami</button>
-        <button type="button" data-section="bani" aria-pressed="false">Bani</button>
         <button type="button" data-section="others" aria-pressed="false">Others</button>
       </div>
       <div class="place-bar" id="placeBar" hidden>
@@ -172,10 +170,9 @@
       <h2>About</h2>
       <p><span>This website was created with devotion by</span> <strong class="signature">Prashanna Pranami</strong> 🙏</p>
       <p>BhajanSangrah is a free collection of devotional lyrics for every Hindu home, with a special collection for the Pranami community. The site itself has no advertising. The music loads only when you press Play, so the site opens quickly on slow connections.</p>
-      <p>You can read everything without an account. With an account, your favourites are saved and you can add your own bhajans. Each new bhajan is checked before it appears here.</p>
+      <p>You can read everything without an account. With an account, your favourites are saved and you can add your own bhajans. Each new bhajan is checked before other people see it.</p>
       <p>Wording can differ from one region or family to another. If you see a mistake, open the bhajan and press Report a mistake.</p>
       <p><span>The verses of Mahamati Prannath follow the Tartam Sagar published by Shri 5 Navtanpuri Dham, Jamnagar:</span> <a href="https://shritartamsagar.org/" rel="noopener">shritartamsagar.org</a></p>
-      <p><span>Most of the Kirantan, and the Khilwat, Parikrama, Sagar, Khatruti and Gujarati Kalash, follow the edition of Shri Prannath Gyanpeeth, Sarsawa:</span> <a href="https://www.spjin.org/" rel="noopener">spjin.org</a></p>
       <p><span>Songs of Kabir, Surdas, Mirabai and other saints follow the old book Paramarth Sopan on Wikisource:</span> <a href="https://hi.wikisource.org/wiki/परमार्थ-सोपान" rel="noopener">hi.wikisource.org</a></p>
       <p>The Pranami prayers and festival days follow the Sewa Pooja and Nitya Path books of the Shri Krishna Pranami Dharma Sabha, Mangaldham, Kalimpong (2012).</p>
       <p class="muted">Picture: Krishna Fluting, about 1675–1700, Cleveland Museum of Art (CC0).</p>
@@ -362,7 +359,7 @@
   <dialog class="admin" id="submitDialog" aria-labelledby="submitHeading">
     <button class="close" data-close type="button" aria-label="Close">×</button>
     <h2 id="submitHeading">Add your bhajan</h2>
-    <p class="muted">Only the title and lyrics are needed. We check each bhajan before everyone can see it.</p>
+    <p class="muted">Only the title and lyrics are needed. You can read it at once. Other people see it after we check it.</p>
     <form id="submitForm">
       {{ bhajan_fields() }}
       <label class="check"><input name="rights" type="checkbox" required>This is traditional, my own work, or I have permission to share it</label>

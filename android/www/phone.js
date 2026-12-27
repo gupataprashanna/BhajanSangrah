@@ -33,8 +33,8 @@
     "Letter size": ["अक्षर का आकार", "अक्षरको आकार"], "Smaller letters": ["छोटे अक्षर", "साना अक्षर"], "Larger letters": ["बड़े अक्षर", "ठूला अक्षर"],
     "Our website": ["हमारी वेबसाइट", "हाम्रो वेबसाइट"],
     "Share this app": ["यह ऐप भेजें", "यो एप पठाउनुहोस्"],
-    "BhajanSangrah: free bhajans, Bani, aarti and chalisa. It opens without internet.":
-      ["भजन संग्रह: निःशुल्क भजन, वाणी, आरती और चालीसा। बिना इंटरनेट भी खुलता है।", "भजन संग्रह: निःशुल्क भजन, वाणी, आरती र चालीसा। इन्टरनेट बिना पनि खुल्छ।"],
+    "BhajanSangrah: free bhajans, aarti and chalisa. It opens without internet.":
+      ["भजन संग्रह: निःशुल्क भजन, आरती और चालीसा। बिना इंटरनेट भी खुलता है।", "भजन संग्रह: निःशुल्क भजन, आरती र चालीसा। इन्टरनेट बिना पनि खुल्छ।"],
     "Puja, jap and festivals": ["पूजा, जप और पर्व", "पूजा, जप र पर्व"],
     "You have the newest app ✓": ["आपका ऐप सबसे नया है ✓", "तपाईंको एप सबैभन्दा नयाँ छ ✓"],
     "No internet. Everything still opens.": ["इंटरनेट नहीं है। फिर भी सब खुलता है।", "इन्टरनेट छैन। तर सबै खुल्छ।"],
@@ -118,7 +118,7 @@
   }
   document.body.append(tabs);
 
-  // ---------- Home: the three folders, then puja, jap and festivals. The screen "today" has these and also "My daily puja" and the bhajan of the day ----------
+  // ---------- Home: the two folders, then puja, jap and festivals. The screen "today" has these and also "My daily puja" and the bhajan of the day ----------
   $("today").classList.add("on-today", "on-home");
   $("folders").classList.add("on-home");
   $("today").before($("folders"));
@@ -209,7 +209,11 @@
   row("add", "Create account", () => { $("signUpTop").click(); ask(); }, "guest-only main-row");
   row("enter", "Sign in", () => { $("accountOpen").click(); ask(); }, "guest-only");
   row("profile", "My account", () => open("profile"), "member-only someone-only");
-  row("add", "Add bhajan", () => known ? $("submitOpen").click() : open("profile"), "member-only someone-only");
+  row("add", "Add bhajan", () => {
+    if (!known) return nobody() ? ask() : open("profile"); // both say that the internet is needed
+    $("submitOpen").click();
+    if (nobody()) ask(); // the form opens by itself after signing in
+  });
   group("Settings");
   const language = $("languageSelect");
   gateLanguage.setAttribute("aria-label", say("Language"));
@@ -241,7 +245,7 @@
   menu.append(firstRow);
   if (window.BhajanApp?.remind) row("bell", "Reminders", () => openReminders());
   group("Information");
-  row("share", "Share this app", () => window.BhajanApp.share(`🙏 ${say("BhajanSangrah: free bhajans, Bani, aarti and chalisa. It opens without internet.")}\n${SITE}`));
+  row("share", "Share this app", () => window.BhajanApp.share(`🙏 ${say("BhajanSangrah: free bhajans, aarti and chalisa. It opens without internet.")}\n${SITE}`));
   row("language", "Our website", () => { location.href = SITE; }); // MainActivity hands it to the browser
   row("about", "About this app", () => open("about"));
   row("privacy", "Privacy", () => { location.href = "privacy.html"; });

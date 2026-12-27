@@ -35,9 +35,9 @@
     "BhajanSangrah is a free collection of devotional lyrics for every Hindu home, with a special collection for the Pranami community. The site itself has no advertising. The music loads only when you press Play, so the site opens quickly on slow connections.":
       ["भजन संग्रह हर हिन्दू घर के लिए भक्ति गीतों का निःशुल्क संग्रह है, जिसमें प्रणामी समाज के लिए विशेष संग्रह भी है। वेबसाइट का अपना कोई विज्ञापन नहीं है। संगीत तभी आता है जब आप “चलाएँ” दबाते हैं, इसलिए यह धीमे इंटरनेट पर भी जल्दी खुलता है।",
         "भजन सङ्ग्रह हरेक हिन्दु घरका लागि भक्ति गीतको निःशुल्क सङ्ग्रह हो, जसमा प्रणामी समाजका लागि विशेष सङ्ग्रह पनि छ। वेबसाइटको आफ्नै विज्ञापन छैन। धुन “बजाउनुहोस्” थिचेपछि मात्र आउँछ, त्यसैले ढिलो इन्टरनेटमा पनि छिटो खुल्छ।"],
-    "You can read everything without an account. With an account, your favourites are saved and you can add your own bhajans. Each new bhajan is checked before it appears here.":
-      ["बिना खाते के सब कुछ पढ़ सकते हैं। खाता बनाने पर पसंदीदा भजन सुरक्षित रहते हैं और आप अपने भजन जोड़ सकते हैं। हर नया भजन जाँच के बाद ही यहाँ दिखता है।",
-        "खाता नखोली पनि सबै पढ्न सकिन्छ। खाता खोलेमा मनपर्ने भजन सुरक्षित रहन्छन् र आफ्नो भजन थप्न सकिन्छ। हरेक नयाँ भजन जाँचपछि मात्र यहाँ देखिन्छ।"],
+    "You can read everything without an account. With an account, your favourites are saved and you can add your own bhajans. Each new bhajan is checked before other people see it.":
+      ["बिना खाते के सब कुछ पढ़ सकते हैं। खाता बनाने पर पसंदीदा भजन सुरक्षित रहते हैं और आप अपने भजन जोड़ सकते हैं। हर नया भजन जाँच के बाद ही दूसरों को दिखता है।",
+        "खाता नखोली पनि सबै पढ्न सकिन्छ। खाता खोलेमा मनपर्ने भजन सुरक्षित रहन्छन् र आफ्नो भजन थप्न सकिन्छ। हरेक नयाँ भजन जाँचपछि मात्र अरूले देख्छन्।"],
     "Wording can differ from one region or family to another. If you see a mistake, open the bhajan and press Report a mistake.":
       ["अलग-अलग क्षेत्र या परिवार में शब्द थोड़े अलग हो सकते हैं। गलती दिखे तो भजन खोलकर “गलती बताएँ” दबाएँ।",
         "ठाउँ वा परिवारअनुसार शब्द केही फरक हुन सक्छन्। गल्ती देखेमा भजन खोलेर “गल्ती बताउनुहोस्” थिच्नुहोस्।"],
@@ -126,17 +126,13 @@
     "Bhajan folders": ["भजन के फ़ोल्डर", "भजनका फोल्डर"], "Others": ["अन्य", "अन्य"],
     "Gods, mantra and chalisa": ["देवी-देवता, मंत्र, चालीसा", "देवी-देवता, मन्त्र, चालीसा"],
     "Prabhati": ["प्रभाती", "प्रभाती"], "Parikrama": ["परिक्रमा", "परिक्रमा"], "Swaroop": ["स्वरूप", "स्वरूप"], "Bhog": ["भोग", "भोग"], "Gauri": ["गौरी", "गौरी"],
-    "Kirantan": ["किरंतन", "किरन्तन"], "Sagar": ["सागर", "सागर"], "Khilwat": ["खिलवत", "खिलवत"], "Khatruti": ["खटरूती (षट्ऋतु)", "खटरूती (षट्ऋतु)"], "Kalash": ["कलश गुजराती", "कलश गुजराती"],
-    "Pranami books": ["प्रणामी ग्रंथ (वाणी)", "प्रणामी ग्रन्थ (वाणी)"], "Gujarati bhajan": ["गुजराती भजन", "गुजराती भजन"], "Shastri Sanjay Pranami bhajan": ["शास्त्री संजय प्रणामी भजन", "शास्त्री सञ्जय प्रणामी भजन"],
+    "Gujarati bhajan": ["गुजराती भजन", "गुजराती भजन"], "Shastri Sanjay Pranami bhajan": ["शास्त्री संजय प्रणामी भजन", "शास्त्री सञ्जय प्रणामी भजन"],
     "Shastri Sanjay": ["शास्त्री संजय प्रणामी", "शास्त्री सञ्जय प्रणामी"],
-    "The words are not written here yet. Press the button above to listen.": ["इसके शब्द अभी यहाँ नहीं लिखे हैं। सुनने के लिए ऊपर का बटन दबाएँ।", "यसका शब्द अझै यहाँ लेखिएका छैनन्। सुन्न माथिको बटन थिच्नुहोस्।"], "Kirantan 1–50": ["किरंतन 1–50", "किरन्तन १–५०"],
-    "Kirantan 51–100": ["किरंतन 51–100", "किरन्तन ५१–१००"], "Kirantan 101–133": ["किरंतन 101–133", "किरन्तन १०१–१३३"],
-    "Most of the Kirantan, and the Khilwat, Parikrama, Sagar, Khatruti and Gujarati Kalash, follow the edition of Shri Prannath Gyanpeeth, Sarsawa:":
-      ["अधिकतर किरंतन, और खिलवत, परिकरमा, सागर, खटरूती और कलश गुजराती, श्री प्राणनाथ ज्ञानपीठ, सरसावा के संस्करण के अनुसार हैं:", "धेरैजसो किरन्तन, र खिलवत, परिकरमा, सागर, खटरूती र कलश गुजराती, श्री प्राणनाथ ज्ञानपीठ, सरसावाको संस्करणअनुसार छन्:"],
+    "The words are not written here yet. Press the button above to listen.": ["इसके शब्द अभी यहाँ नहीं लिखे हैं। सुनने के लिए ऊपर का बटन दबाएँ।", "यसका शब्द अझै यहाँ लेखिएका छैनन्। सुन्न माथिको बटन थिच्नुहोस्।"],
     "Pranami aarti": ["प्रणामी आरती", "प्रणामी आरती"], "Paudhavani": ["पौढ़ावनी", "पौढावनी"], "Badhai": ["बधाई, उत्सव", "बधाई, उत्सव"], "Nitya Path": ["नित्य पाठ", "नित्य पाठ"],
     "This one needs internet. The music without the word YouTube plays without it.":
       ["इसके लिए इंटरनेट चाहिए। जिस संगीत पर YouTube नहीं लिखा है, वह बिना इंटरनेट चलता है।", "यसका लागि इन्टरनेट चाहिन्छ। YouTube नलेखेको सङ्गीत इन्टरनेट बिना बज्छ।"],
-    "Krishna bhajans": ["कृष्ण भजन", "कृष्ण भजन"], "Bani": ["वाणी", "वाणी"],
+    "Krishna bhajans": ["कृष्ण भजन", "कृष्ण भजन"],
     "Ways to sign in": ["लॉग इन के तरीके", "लग इन गर्ने तरिका"], "Name or email": ["नाम या ईमेल", "नाम वा इमेल"],
     "Apple ID": ["Apple ID", "Apple ID"], "Coming soon": ["जल्द आएगा", "चाँडै आउँदैछ"],
     "This is coming soon. For now, please use your name or email below.":
@@ -153,9 +149,12 @@
     "Waiting for approval": ["मंज़ूरी बाकी", "स्वीकृति बाँकी"], "Published": ["प्रकाशित", "प्रकाशित"], "Not accepted": ["स्वीकार नहीं हुआ", "स्वीकृत भएन"],
     "Approve": ["मंज़ूर करें", "स्वीकृत गर्नुहोस्"], "Do not accept": ["स्वीकार न करें", "अस्वीकार गर्नुहोस्"], "Delete": ["मिटाएँ", "मेटाउनुहोस्"], "Done": ["हो गया", "भयो"],
     // Adding and reporting
+    "My own bhajans": ["मेरे अपने भजन", "मेरा आफ्नै भजन"], "Only you can see this": ["यह केवल आपको दिखता है", "यो तपाईंले मात्र देख्नुहुन्छ"],
+    "Add your own bhajan": ["अपना भजन जोड़ें", "आफ्नो भजन थप्नुहोस्"], "You can read it at once": ["आप इसे तुरंत पढ़ सकते हैं", "तपाईं यो तुरुन्तै पढ्न सक्नुहुन्छ"],
+    "Connect to the internet to add your bhajan.": ["अपना भजन जोड़ने के लिए इंटरनेट चालू करें।", "आफ्नो भजन थप्न इन्टरनेट खोल्नुहोस्।"],
     "Add your bhajan": ["अपना भजन जोड़ें", "आफ्नो भजन थप्नुहोस्"],
-    "Only the title and lyrics are needed. We check each bhajan before everyone can see it.":
-      ["केवल शीर्षक और बोल ज़रूरी हैं। सबको दिखाने से पहले हम हर भजन जाँचते हैं।", "शीर्षक र बोल मात्र आवश्यक छन्। सबैलाई देखाउनुअघि हामी हरेक भजन जाँच्छौं।"],
+    "Only the title and lyrics are needed. You can read it at once. Other people see it after we check it.":
+      ["केवल शीर्षक और बोल ज़रूरी हैं। आप इसे तुरंत पढ़ सकते हैं। दूसरों को यह हमारी जाँच के बाद दिखेगा।", "शीर्षक र बोल मात्र आवश्यक छन्। तपाईं यो तुरुन्तै पढ्न सक्नुहुन्छ। अरूले हाम्रो जाँचपछि देख्छन्।"],
     "Title": ["शीर्षक", "शीर्षक"], "Title in English letters": ["अंग्रेज़ी अक्षरों में शीर्षक", "अङ्ग्रेजी अक्षरमा शीर्षक"],
     "Deity": ["देवता", "देवता"], "Author": ["रचयिता", "रचयिता"], "Category": ["प्रकार", "प्रकार"], "Language": ["भाषा", "भाषा"],
     "Collection": ["विशेष संग्रह", "विशेष सङ्ग्रह"], "None": ["कोई नहीं", "कुनै पनि होइन"], "Lyrics": ["बोल", "बोल"],
@@ -228,7 +227,7 @@
     "Please sign in first. Then you can add your bhajan.": ["पहले खाता बनाएँ या लॉग इन करें, फिर भजन जोड़ें।", "पहिले खाता खोल्नुहोस् वा लग इन गर्नुहोस्, अनि भजन थप्नुहोस्।"],
     "Please sign in first. Then you can report the mistake.": ["पहले खाता बनाएँ या लॉग इन करें, फिर गलती बताएँ।", "पहिले खाता खोल्नुहोस् वा लग इन गर्नुहोस्, अनि गल्ती बताउनुहोस्।"],
     "Please write the title and the lyrics.": ["शीर्षक और बोल लिखें।", "शीर्षक र बोल लेख्नुहोस्।"],
-    "Thank you! Your bhajan was sent and will appear after it is checked.": ["धन्यवाद! आपका भजन मिल गया। जाँच के बाद दिखेगा।", "धन्यवाद! तपाईंको भजन प्राप्त भयो। जाँचपछि देखिनेछ।"],
+    "Thank you! Your bhajan is saved. You can read it now in “My own bhajans”. Other people see it after it is checked.": ["धन्यवाद! आपका भजन सुरक्षित है। इसे अभी “मेरे अपने भजन” में पढ़ें। दूसरों को यह जाँच के बाद दिखेगा।", "धन्यवाद! तपाईंको भजन सुरक्षित भयो। यसलाई अहिले नै “मेरा आफ्नै भजन” मा पढ्नुहोस्। अरूले जाँचपछि देख्छन्।"],
     "Thank you! We will check it.": ["धन्यवाद! हम इसे जाँचेंगे।", "धन्यवाद! हामी यसलाई जाँच्नेछौं।"]
   };
   const CODES = ["en", "hi", "ne"];

@@ -62,7 +62,7 @@ The `instance/` folder holds the database and the password. Git ignores it. Back
 
 ## Folders
 
-The first page shows only three folders, on the website and in the app; Library, Puja, Music and About are separate pages of the menu (`VIEWS` in `static/js/app.js`). The folders are (`FOLDERS` in `static/js/app.js`): Pranami, वाणी (Bani), and all other deities with mantras and chalisas. Inside a folder are small groups (`PARTS`). A text goes into a Pranami group by its collection: Prabhati, Parikrama, Swaroop, Bhog, Gauri, Pranami aarti, Paudhavani, Badhai or Nitya Path. To put a text into **वाणी (Bani)**, choose the collection **Bani** when you add or edit it in the admin page, then build and publish.
+The first page shows only two folders, on the website and in the app; Library, Puja, Music and About are separate pages of the menu (`VIEWS` in `static/js/app.js`). The folders are (`FOLDERS` in `static/js/app.js`): Pranami, and all other deities with mantras and chalisas. Inside a folder are small groups (`PARTS`). A text goes into a Pranami group by its collection: Prabhati, Parikrama, Swaroop, Bhog, Gauri, Pranami aarti, Paudhavani, Badhai or Nitya Path.
 
 ## Visitor accounts
 
@@ -95,7 +95,7 @@ To host the admin area online as well, run `gunicorn app:app` on a Python host w
 
 The app contains the whole library, so it works without internet. When the phone is online, it also picks up new bhajans from the published site. Songs kept on the site play inside the app; YouTube songs open in the phone's YouTube app.
 
-The app has its own look: a photo of Shri Raj Shyamaji (`android/res/drawable-nodpi/welcome.jpg`) for a few seconds, then Home, Bhajans, Music, Favourites and Profile. Home shows only the three folders. A folder lists its groups (`PARTS` in `static/js/app.js`), and a group lists its bhajans, each with a picture on the left; favourites can be put in folders. The screen **Puja, jap and festivals** (in the ⋮ menu) is open to everyone and shows six everyday prayers (`EVERYDAY` in `phone.js`), the bhajan of the day and the festivals; the rest asks people to sign in. The ⋮ button opens a side menu with favourites, search, letter size, sharing the app, the account, language, About, Privacy and Log out; the website has no such menu. `android/www/phone.css` and `android/www/phone.js` make it from the same pages; `android/build.sh` adds them to the app only. The sign-in screen is for order, not secrecy: the same texts are free on the website.
+The app has its own look: a photo of Shri Raj Shyamaji (`android/res/drawable-nodpi/welcome.jpg`) for a few seconds, then Home, Bhajans, Music, Favourites and Profile. Home shows only the two folders. A folder lists its groups (`PARTS` in `static/js/app.js`), and a group lists its bhajans, each with a picture on the left; favourites can be put in folders. The screen **Puja, jap and festivals** (in the ⋮ menu) is open to everyone and shows six everyday prayers (`EVERYDAY` in `phone.js`), the bhajan of the day and the festivals; the rest asks people to sign in. The ⋮ button opens a side menu with favourites, search, letter size, sharing the app, the account, language, About, Privacy and Log out; the website has no such menu. `android/www/phone.css` and `android/www/phone.js` make it from the same pages; `android/build.sh` adds them to the app only. The sign-in screen is for order, not secrecy: the same texts are free on the website.
 
 Under ⋮ → **Reminders** people can switch on a morning prayer, an evening prayer and festivals one day before. `Reminder.java` keeps the times on the phone, so they work without internet. From Android 14, people must allow "Alarms & reminders" in the phone settings to get them at the exact minute; otherwise they can come up to an hour late. The app says so and opens the right settings page.
 
@@ -131,7 +131,7 @@ The verses of Mahamati Prannath follow the [Tartam Sagar](https://shritartamsaga
 
 ## Sources of the longer texts
 
-The Bani folder holds six books of the Tartam Sagar: the whole Kirantan (133 prakaran), Khilwat (16), Parikrama (44), Sagar, Khatruti (15) and the Gujarati Kalash (12). Most of them follow the old text as printed by [Shri Prannath Gyanpeeth, Sarsawa](https://www.spjin.org/) (their free PDF files, letters changed to Unicode; verse numbers and totals agree with the book; the notes of the publisher are left out). The author line gives the place, for example "(Tartam Sagar, Kirantan 57)"; the site puts the Bani in that order (`baniPlace` in `static/js/app.js`).
+Six books of the Tartam Sagar were on the site until version 1.25 (folder Bani). They are still in the database, not published: collection "Bani".
 
 The folder "Shastri Sanjay Pranami bhajan" (collection "Shastri Sanjay") holds only mp3 songs that play inside the site and the app; it must never open YouTube, and a test checks this. Some of its songs have no words yet: `lyrics` is empty and the reader says so. Some Gujarati bhajans have only a YouTube video and no words yet.
 

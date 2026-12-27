@@ -180,10 +180,16 @@ async function start() {
   const find = async (field, value) =>
     (await F.getDocs(F.query(submissions, F.where(field, "==", value)))).docs;
 
+  // Everybody sees the approved ones; a person who is signed in also sees their own at once.
   async function loadCommunity() {
-    const docs = await find("status", "approved");
-    window.bhajanCommunity.show(docs.map(entry => ({...entry.data(), slug: `community-${entry.id}`, community: true})));
+    const uid = auth.currentUser?.uid;
+    const [open, own] = await Promise.all([find("status", "approved"), uid ? find("uid", uid) : []]);
+    if (auth.currentUser?.uid !== uid) return; // somebody signed in or out meanwhile, which loads them again
+    const docs = new Map([...open, ...own].map(entry => [entry.id, entry.data()]));
+    window.bhajanCommunity.show([...docs].map(([id, data]) => ({...data, slug: `community-${id}`, community: true,
+      mine: data.uid === uid, waiting: data.status !== "approved"})));
   }
+  const showCommunity = () => loadCommunity().catch(error => console.error("Visitors' bhajans could not be loaded", error));
   function entryBox(entry, status, buttons) {
     const data = entry.data();
     const box = document.createElement("details");
@@ -290,10 +296,10 @@ async function start() {
       await F.addDoc(submissions, {...item, uid: auth.currentUser.uid, status: "pending",
         createdAt: F.serverTimestamp()});
       form.reset();
-      sayHere("Thank you! Your bhajan was sent and will appear after it is checked.");
+      sayHere("Thank you! Your bhajan is saved. You can read it now in “My own bhajans”. Other people see it after it is checked.");
+      showCommunity();
     }, sayHere);
   });
-  loadCommunity().catch(error => console.error("Visitors' bhajans could not be loaded", error));
 
   // ---------- Screens ----------
   // All four ways to sign in are shown; the ones that do not work yet say "Coming soon".
@@ -334,6 +340,7 @@ async function start() {
     $("accountOpen").textContent = t(user ? "Account" : "Sign in");
     $("signedOut").hidden = Boolean(user);
     $("signedIn").hidden = !user;
+    showCommunity();
     if (!user) {
       $("submitDialog").close();
       tellApp(null);

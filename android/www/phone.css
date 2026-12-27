@@ -98,7 +98,7 @@ body[data-screen="favourites"] #library { min-height: 60vh; }
 .place-bar { margin: 0; }
 #placeBack, #placeName { display: none; }
 #folderRemove { margin: 0 0 8px auto; }
-/* The Bhajans screen lists the groups of all three folders one below the other, so the row of buttons is not needed. */
+/* The Bhajans screen lists the groups of both folders one below the other, so the row of buttons is not needed. */
 #library .sections, #library[data-inside="list"] :is(.more, .count) { display: none; }
 
 /* Music */

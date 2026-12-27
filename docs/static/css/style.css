@@ -99,7 +99,7 @@ input, select, textarea { background: var(--panel); border: 1px solid var(--line
 .preview { font-family: var(--verse); line-height: 1.8; margin: 12px 0; flex: 1; white-space: pre-line; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; max-height: 5.4em; }
 .card-actions { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; pointer-events: none; }
 .card-actions button { pointer-events: auto; }
-.draft { grid-column: 1 / -1; grid-row: 3; justify-self: start; background: var(--gold); color: #211707; border-radius: 3px; padding: 0 8px; font-size: 13px; margin-bottom: 8px; }
+.draft { grid-column: 1 / -1; grid-row: 3; justify-self: start; background: var(--gold); color: #211707; border-radius: 3px; padding: 0 8px; font-size: 13px; margin: 8px 0; }
 .empty { grid-column: 1 / -1; text-align: center; color: var(--muted); padding: 50px 0; }
 .about { border-top: 1px solid var(--line); }
 .about p { max-width: 680px; color: var(--muted); }
@@ -269,8 +269,8 @@ body[data-view="library"] main > #library, body[data-view="listen"] main > #list
 body[data-view] main { min-height: 72vh; }
 nav a[aria-current] { color: var(--gold); text-decoration: underline; text-underline-offset: 6px; }
 .unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-/* The three folders on the first page */
-.folders { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding-bottom: 18px; }
+/* The two folders on the first page */
+.folders { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; padding-bottom: 18px; }
 .folder { display: grid; justify-items: center; align-content: start; gap: 6px; padding: 18px 8px 14px; background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 14px; }
 .folder:hover { border-color: var(--gold); }
 .folder { align-content: center; min-height: 330px; }

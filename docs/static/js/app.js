@@ -29,21 +29,12 @@ const isPranami = item => PRANAMI_GROUPS.includes(item.collection) || PRANAMI_DE
 const rank = name => PRANAMI_DEITIES.includes(name) ? PRANAMI_DEITIES.indexOf(name) : 99;
 const KINDS = ["Aarti", "Chalisa", "Mantra", "Stotra", "Bhajan", "Kirtan"];
 const kind = item => KINDS.indexOf(item.category);
-// Where a text stands in the Bani: book by book, in the order of the book. The author line says it: "(Tartam Sagar, Kirantan 57)".
-const BOOKS = ["Khatruti", "Kalash", "Kirantan", "Khilwat", "Parikrama", "Sagar"];
-function baniPlace(item) {
-  const [, book, number] = /Tartam Sagar, (\w+) (\d+)/.exec(item.author) || [];
-  return book ? BOOKS.indexOf(book) * 1000 + Number(number) : 9999;
-}
-const bookName = item => baniPlace(item) < 9999 ? `${t(BOOKS[Math.floor(baniPlace(item) / 1000)])} ${baniPlace(item) % 1000}` : "";
-const inBook = (book, from, to) => item => baniPlace(item) >= BOOKS.indexOf(book) * 1000 + from && baniPlace(item) <= BOOKS.indexOf(book) * 1000 + to;
 // The folders on the first page.
 const FOLDERS = {
-  pranami: item => isPranami(item) && item.collection !== "Bani",
-  bani: item => item.collection === "Bani" || baniPlace(item) < 9999, // the evening aarti (Kirantan 56) is in both
+  pranami: item => isPranami(item),
   others: item => !isPranami(item)
 };
-const FOLDER_NAMES = {pranami: "Pranami", bani: "Bani", others: "Gods, mantra and chalisa"};
+const FOLDER_NAMES = {pranami: "Pranami", others: "Gods, mantra and chalisa"};
 // The small groups inside a folder: sign, name, and which bhajans belong there.
 const group = (name, ...slugs) => item => item.collection === name || slugs.includes(item.slug);
 const GODS = ["Krishna", "Shiva", "Ram", "Hanuman", "Ganesh", "Durga", "Vishnu"]; // these have a list and a picture of their own
@@ -64,17 +55,8 @@ const PARTS = {
     ["🎉", "Badhai", group("Badhai", "aaj-vadhai-vraj-ghar-ghar")],
     ["📖", "Nitya Path", group("Nitya Path")],
     ["🎶", "Bhajan", item => item.collection === "Pranami"],
-    ["➕", "Added by visitors", item => item.community]
-  ],
-  bani: [
-    ["📜", "Kirantan 1–50", inBook("Kirantan", 1, 50)],
-    ["📜", "Kirantan 51–100", inBook("Kirantan", 51, 100)],
-    ["📜", "Kirantan 101–133", inBook("Kirantan", 101, 133)],
-    ["🏛️", "Khilwat", inBook("Khilwat", 1, 99)],
-    ["🛕", "Parikrama", inBook("Parikrama", 1, 99)],
-    ["🌊", "Sagar", inBook("Sagar", 1, 99)],
-    ["🌦️", "Khatruti", inBook("Khatruti", 1, 99)],
-    ["🏺", "Kalash", inBook("Kalash", 1, 99)]
+    ["📝", "My own bhajans", item => item.mine],
+    ["➕", "Added by visitors", item => item.community && !item.waiting]
   ],
   others: [
     ["krishna-small", "Krishna", of("Krishna")],
@@ -95,7 +77,8 @@ const PARTS = {
     ["🙏", "Stotra", item => item.category === "Stotra"],
     ["🏔️", "Nepali", item => item.language === "Nepali"],
     ["🎶", "Bhojpuri", item => item.language === "Bhojpuri" || item.collection === "Bhojpuri"],
-    ["➕", "Added by visitors", item => item.community]
+    ["📝", "My own bhajans", item => item.mine],
+    ["➕", "Added by visitors", item => item.community && !item.waiting]
   ]
 };
 const ALL = "all"; // instead of a name in PARTS: the whole folder as one list
@@ -158,7 +141,7 @@ async function loadBhajans() {
     grid.replaceChildren(el("p", "empty", t("The library could not be loaded. Please refresh the page.")));
     return;
   }
-  bhajans.sort((a, b) => kind(a) - kind(b) || baniPlace(a) - baniPlace(b)); // keeps the order within each kind
+  bhajans.sort((a, b) => kind(a) - kind(b)); // keeps the order within each kind
   fillFilters();
   render();
   showPuja();
@@ -319,9 +302,11 @@ function partRows(name) {
   const all = bhajans.filter(FOLDERS[name]);
   const rows = PARTS[name].map(([sign, title, belongs]) => [sign, title, all.filter(belongs).length]).filter(([, , amount]) => amount)
     .map(([sign, title, amount]) => row(sign, t(title), below(title, amount), () => goTo(name, title)));
-  const cover = {pranami: "shyama-1", bani: "shyama-2", others: "krishna-small"}[name];
-  // The books are kept apart in the folder Bani, and can be reached from the Pranami folder too.
-  if (name === "pranami") rows.unshift(row("shyama-2", t("Pranami books"), below("Pranami books", bhajans.filter(FOLDERS.bani).length), () => goTo("bani")));
+  const cover = {pranami: "shyama-1", others: "krishna-small"}[name];
+  // Everybody may add a bhajan; account.js asks for the name first when nobody is signed in.
+  if (section) rows.push(row("✍️", t("Add your own bhajan"), t("You can read it at once"), () => {
+    if ($("submitOpen").hidden) alert(t("Connect to the internet to add your bhajan.")); else $("submitOpen").click();
+  }));
   return [...rows, row(cover, t("All together"), below("All together", all.length), () => goTo(name, ALL))];
 }
 function showPlace() {
@@ -450,7 +435,7 @@ function render() {
   showPlace();
   $("clearFilters").hidden = !chosen;
   // Without a search only the groups are listed, never hundreds of bhajans at once.
-  const order = first === "pranami" ? ["pranami", "bani", "others"] : ["others", "pranami", "bani"];
+  const order = first === "pranami" ? ["pranami", "others"] : ["others", "pranami"];
   const heading = text => el("h3", "group-title", t(text));
   if (!showFavorites && !chosen && !part) {
     $("count").textContent = t("{n} bhajans", {n: items.length});
@@ -475,7 +460,6 @@ function render() {
     .map(name => [name, items.filter(FOLDERS[name])])
     .map(([name, list], index, all) => [name, section ? (name === section ? list : []) : list.filter(item => !all.slice(0, index).some(([, before]) => before.includes(item)))])
     .filter(([, list]) => list.length);
-  if (section === "bani") groups[0]?.[1].sort((a, b) => baniPlace(a) - baniPlace(b));
   const several = groups.length > 1;
   grid.replaceChildren(...folders, ...groups.flatMap(([name, list]) => several ? [heading(FOLDER_NAMES[name]), ...list.map(card)] : list.map(card)));
 }
@@ -497,7 +481,8 @@ function card(item) {
   const link = el("a", "", item.title);
   link.href = `#bhajan/${encodeURIComponent(item.slug)}`;
   heading.append(link);
-  box.append(heading, el("p", "muted", [bookName(item), item.title_en, t(item.category)].filter(Boolean).join(" · ")));
+  box.append(heading, el("p", "muted", [item.title_en, t(item.category)].filter(Boolean).join(" · ")));
+  if (item.waiting) box.append(el("span", "draft", t("Only you can see this")));
   const actions = el("div", "card-actions");
   const button = (text, action) => {
     const node = el("button", "small-btn", text);
@@ -717,7 +702,7 @@ async function copy(button, text) {
     flash(button, "Could not copy");
   }
 }
-// The website shows one page at a time; the first one has only the three folders. The Android app has its own screens.
+// The website shows one page at a time; the first one has only the two folders. The Android app has its own screens.
 const VIEWS = ["library", "today", "listen", "about"];
 let view = "home";
 function showView() {

@@ -1,9 +1,9 @@
 {
- "version": 25,
+ "version": 26,
  "native": 16,
  "news": {
-  "en": "Shastri Sanjay Pranami bhajan: all 21 songs now play here, without YouTube.",
-  "hi": "शास्त्री संजय प्रणामी भजन: सभी 21 भजन अब यहीं बजते हैं, YouTube के बिना।",
-  "ne": "शास्त्री सञ्जय प्रणामी भजन: सबै २१ भजन अब यहीँ बज्छन्, YouTube बिना।"
+  "en": "New: everybody can add their own bhajan and read it at once. The Bani folder was taken out.",
+  "hi": "नया: अब हर कोई अपना भजन जोड़कर तुरंत पढ़ सकता है। वाणी फ़ोल्डर हटा दिया गया है।",
+  "ne": "नयाँ: अब जोसुकैले आफ्नो भजन थपेर तुरुन्तै पढ्न सक्छन्। वाणी फोल्डर हटाइएको छ।"
  }
 }

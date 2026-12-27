@@ -56,6 +56,8 @@
     <section class="section folders" id="folders" aria-label="Bhajan folders">
       <h1 class="unseen">Bhajans to read, free for everyone</h1>
       <button class="folder" type="button" data-folder="pranami"><img src="static/img/shyama-1.jpg" alt="" width="104" height="104"><strong>Pranami</strong><small></small></button>
+      <button class="folder" type="button" data-folder="sewa"><img src="static/img/shyama-3.jpg" alt="" width="104" height="104"><strong>Sewa Puja</strong><small></small></button>
+      <button class="folder" type="button" data-folder="bani"><img src="static/img/shyama-2.jpg" alt="" width="104" height="104"><strong>Bani</strong><small></small></button>
       <button class="folder" type="button" data-folder="others"><img src="static/img/krishna-small.jpg" alt="" width="104" height="104"><strong>Gods, mantra and chalisa</strong><small></small></button>
     </section>
 
@@ -140,6 +142,8 @@
       <div class="sections" role="group" aria-label="Collection">
         <button type="button" data-section="" aria-pressed="true">Everything</button>
         <button type="button" data-section="pranami" aria-pressed="false">Pranami</button>
+        <button type="button" data-section="sewa" aria-pressed="false">Sewa Puja</button>
+        <button type="button" data-section="bani" aria-pressed="false">Bani</button>
         <button type="button" data-section="others" aria-pressed="false">Others</button>
       </div>
       <div class="place-bar" id="placeBar" hidden>
@@ -173,6 +177,7 @@
       <p>You can read everything without an account. With an account, your favourites are saved and you can add your own bhajans. Each new bhajan is checked before other people see it.</p>
       <p>Wording can differ from one region or family to another. If you see a mistake, open the bhajan and press Report a mistake.</p>
       <p><span>The verses of Mahamati Prannath follow the Tartam Sagar published by Shri 5 Navtanpuri Dham, Jamnagar:</span> <a href="https://shritartamsagar.org/" rel="noopener">shritartamsagar.org</a></p>
+      <p><span>Most of the Kirantan, and the Khilwat, Parikrama, Sagar, Khatruti and Gujarati Kalash, follow the edition of Shri Prannath Gyanpeeth, Sarsawa:</span> <a href="https://www.spjin.org/" rel="noopener">spjin.org</a></p>
       <p><span>Songs of Kabir, Surdas, Mirabai and other saints follow the old book Paramarth Sopan on Wikisource:</span> <a href="https://hi.wikisource.org/wiki/परमार्थ-सोपान" rel="noopener">hi.wikisource.org</a></p>
       <p>The Pranami prayers and festival days follow the Sewa Pooja and Nitya Path books of the Shri Krishna Pranami Dharma Sabha, Mangaldham, Kalimpong (2012).</p>
       <p class="muted">Picture: Krishna Fluting, about 1675–1700, Cleveland Museum of Art (CC0).</p>
@@ -246,6 +251,23 @@
       {% if songs %}<button class="small-btn" id="readerMusic" type="button" aria-label="Music" aria-pressed="false">🎵</button>{% endif %}
       <button class="gold-btn" id="pujaNext" type="button" hidden></button>
     </div>
+  </dialog>
+
+  <dialog class="admin sewa" id="sewaDialog" aria-labelledby="sewaTitle">
+    <button class="close" data-close type="button" aria-label="Close">×</button>
+    <h2 id="sewaTitle">Do the puja step by step</h2>
+    <h3>Keep these ready</h3>
+    <ul>
+      <li>A clean place, a seat (singhasan) and Shri Tartam Sagar</li>
+      <li>Clothes, crown, flute and garland for Shri Raj Shyamaji</li>
+      <li>Clean water, chandan and flowers</li>
+      <li>Diya, incense and the aarti plate</li>
+      <li>Bhog (pure food, fruit or sweets), water and paan</li>
+    </ul>
+    <h3>The steps</h3>
+    <button class="gold-btn" id="sewaBegin" type="button">🪔 Begin the puja</button>
+    <ol id="sewaSteps"></ol>
+    <p class="muted">These steps follow the book “Shri Krishna Pranami Sewa Pooja” (Mangaldham, Kalimpong). If your temple or guru does it in another way, follow them.</p>
   </dialog>
 
   <dialog class="admin" id="folderDialog" aria-labelledby="folderTitle">

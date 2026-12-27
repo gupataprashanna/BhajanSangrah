@@ -1,9 +1,9 @@
 {
- "version": 26,
+ "version": 27,
  "native": 16,
  "news": {
-  "en": "New: everybody can add their own bhajan and read it at once. The Bani folder was taken out.",
-  "hi": "नया: अब हर कोई अपना भजन जोड़कर तुरंत पढ़ सकता है। वाणी फ़ोल्डर हटा दिया गया है।",
-  "ne": "नयाँ: अब जोसुकैले आफ्नो भजन थपेर तुरुन्तै पढ्न सक्छन्। वाणी फोल्डर हटाइएको छ।"
+  "en": "New: a Sewa Puja box with everything for the puja, step by step. The Bani box is back, with the Nitya Path. Pranami now has only bhajans.",
+  "hi": "नया: सेवा पूजा बॉक्स, पूजा का सब कुछ क्रम से। वाणी बॉक्स फिर आ गया, नित्य पाठ के साथ। प्रणामी में अब केवल भजन हैं।",
+  "ne": "नयाँ: सेवा पूजा बक्स, पूजाको सबै कुरा क्रमैसँग। वाणी बक्स फेरि आयो, नित्य पाठसहित। प्रणामीमा अब भजन मात्र छन्।"
  }
 }

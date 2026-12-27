@@ -24,7 +24,7 @@ ALBUMS = ["Krishna songs without YouTube", "Shastri Sanjay Pranami bhajan", "Qui
 CATEGORIES = ["Bhajan", "Aarti", "Chalisa", "Mantra", "Stotra", "Kirtan"]
 LANGUAGES = ["Nepali", "Hindi", "Sanskrit", "Gujarati", "Awadhi", "Braj", "Bhojpuri", "Other"]
 COLLECTIONS = ["Pranami", "Bani", "Prabhati", "Parikrama", "Swaroop", "Bhog", "Gauri", "Pranami aarti", "Paudhavani",
-               "Badhai", "Nitya Path", "Shastri Sanjay", "Hindi Krishna bhajans", "Bhojpuri", "Morning aarti", "Afternoon aarti", "Evening aarti", "Night aarti", "Morning prayer",
+               "Badhai", "Prarthana", "Nitya Path", "Shastri Sanjay", "Hindi Krishna bhajans", "Bhojpuri", "Morning aarti", "Afternoon aarti", "Evening aarti", "Night aarti", "Morning prayer",
                "Janmashtami", "Shivaratri", "Navaratri",
                "Dashain", "Tihar", "Teej", "Ganesh Chaturthi"]
 # Field name -> maximum length

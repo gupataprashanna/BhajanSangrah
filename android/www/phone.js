@@ -118,7 +118,7 @@
   }
   document.body.append(tabs);
 
-  // ---------- Home: the two folders, then puja, jap and festivals. The screen "today" has these and also "My daily puja" and the bhajan of the day ----------
+  // ---------- Home: the four folders, then puja, jap and festivals. The screen "today" has these and also "My daily puja" and the bhajan of the day ----------
   $("today").classList.add("on-today", "on-home");
   $("folders").classList.add("on-home");
   $("today").before($("folders"));

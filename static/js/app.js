@@ -23,20 +23,41 @@ const PUJA = ["jagiye-shri-prannath-prabhati", "puran-brahm-brahm-se-nyare", "ma
   "karagre-vasate-lakshmi", "gayatri-mantra", "shantakaram-bhujagashayanam", "tvameva-mata", "asato-ma-sadgamaya",
   "shubham-karoti-kalyanam-lighting-the-lamp", "om-jai-jagdish-hare", "aarti-kije-hanuman-lala-ki", "karpura-gauram"];
 const PRANAMI_DEITIES = ["Shri Raj Shyamaji", "Mahamati Prannath", "Shri Devchandraji"];
-const PRANAMI_GROUPS = ["Pranami", "Bani", "Prabhati", "Parikrama", "Swaroop", "Bhog", "Gauri", "Pranami aarti", "Paudhavani", "Badhai", "Nitya Path", "Shastri Sanjay"];
+const PRANAMI_GROUPS = ["Pranami", "Bani", "Prabhati", "Parikrama", "Swaroop", "Bhog", "Gauri", "Pranami aarti", "Paudhavani", "Badhai", "Prarthana", "Nitya Path", "Shastri Sanjay"];
 const isPranami = item => PRANAMI_GROUPS.includes(item.collection) || PRANAMI_DEITIES.includes(item.deity);
 // Pranami deities come first in every list.
 const rank = name => PRANAMI_DEITIES.includes(name) ? PRANAMI_DEITIES.indexOf(name) : 99;
 const KINDS = ["Aarti", "Chalisa", "Mantra", "Stotra", "Bhajan", "Kirtan"];
 const kind = item => KINDS.indexOf(item.category);
-// The folders on the first page.
+// Where a text stands in the Bani: book by book, in the order of the book. The author line says it: "(Tartam Sagar, Kirantan 57)".
+const BOOKS = ["Khatruti", "Kalash", "Kirantan", "Khilwat", "Parikrama", "Sagar"];
+function baniPlace(item) {
+  const [, book, number] = /Tartam Sagar, (\w+) (\d+)/.exec(item.author) || [];
+  return book ? BOOKS.indexOf(book) * 1000 + Number(number) : 9999;
+}
+const bookName = item => baniPlace(item) < 9999 ? `${t(BOOKS[Math.floor(baniPlace(item) / 1000)])} ${baniPlace(item) % 1000}` : "";
+const inBook = (book, from, to) => item => baniPlace(item) >= BOOKS.indexOf(book) * 1000 + from && baniPlace(item) <= BOOKS.indexOf(book) * 1000 + to;
+const bySanjay = item => item.collection === "Shastri Sanjay" || singers.get(item.slug) === "शास्त्री संजय प्रणामी";
+// What is sung or read during the sewa puja; the folder Pranami has only the bhajans.
+const SEWA_GROUPS = ["Prabhati", "Parikrama", "Swaroop", "Bhog", "Gauri", "Pranami aarti", "Paudhavani", "Badhai", "Prarthana", "Nitya Path"];
+const isSewa = item => SEWA_GROUPS.includes(item.collection) || (DAILY.includes(item.collection) && isPranami(item));
+const isBani = item => ["Bani", "Nitya Path"].includes(item.collection) || baniPlace(item) < 9999;
+// The folders on the first page. The Nitya Path is both in the Bani and in the Sewa Puja, because it is read after the puja;
+// the prayers that Shastri Sanjay sings are both in his list and in the Sewa Puja.
 const FOLDERS = {
-  pranami: item => isPranami(item),
+  pranami: item => isPranami(item) && (bySanjay(item) || !(isSewa(item) || isBani(item))),
+  sewa: isSewa,
+  bani: isBani,
   others: item => !isPranami(item)
 };
-const FOLDER_NAMES = {pranami: "Pranami", others: "Gods, mantra and chalisa"};
+const FOLDER_NAMES = {pranami: "Pranami", sewa: "Sewa Puja", bani: "Bani", others: "Gods, mantra and chalisa"};
+const COVERS = {pranami: "shyama-1", sewa: "shyama-3", bani: "shyama-2", others: "krishna-small"};
 // The small groups inside a folder: sign, name, and which bhajans belong there.
-const group = (name, ...slugs) => item => item.collection === name || slugs.includes(item.slug);
+// A list in the order of the sewa books: names of bhajans, or a collection for all of its bhajans. "-name" keeps one out.
+function inOrder(...names) {
+  const place = item => names.includes(item.slug) ? names.indexOf(item.slug) : names.includes(`-${item.slug}`) ? -1 : names.indexOf(item.collection);
+  return Object.assign(item => place(item) >= 0, {place});
+}
 const GODS = ["Krishna", "Shiva", "Ram", "Hanuman", "Ganesh", "Durga", "Vishnu"]; // these have a list and a picture of their own
 const of = name => item => item.deity === name;
 const byPoet = names => item => new RegExp(`^(Guru )?(${names})`).test(item.author);
@@ -44,19 +65,42 @@ const byPoet = names => item => new RegExp(`^(Guru )?(${names})`).test(item.auth
 const PARTS = {
   pranami: [
     ["🌼", "Gujarati bhajan", item => item.language === "Gujarati"],
-    ["🎤", "Shastri Sanjay Pranami bhajan", item => item.collection === "Shastri Sanjay" || singers.get(item.slug) === "शास्त्री संजय प्रणामी"],
-    ["🌅", "Prabhati", group("Prabhati", "jagiye-shri-prannath-prabhati", "puran-brahm-brahm-se-nyare")],
-    ["🛕", "Parikrama", group("Parikrama")],
-    ["🪔", "Aarti", item => item.category === "Aarti" || item.collection === "Pranami aarti" || item.slug === "sandhya-sumiran"],
-    ["👑", "Swaroop", group("Swaroop")],
-    ["🍚", "Bhog", group("Bhog", "dopahar-ko-rajbhog", "pan-bida")],
-    ["🐄", "Gauri", group("Gauri")],
-    ["🌙", "Paudhavani", group("Paudhavani", "sada-anand-mangal-mein-rahiye")],
-    ["🎉", "Badhai", group("Badhai", "aaj-vadhai-vraj-ghar-ghar")],
-    ["📖", "Nitya Path", group("Nitya Path")],
+    ["🎤", "Shastri Sanjay Pranami bhajan", bySanjay],
     ["🎶", "Bhajan", item => item.collection === "Pranami"],
     ["📝", "My own bhajans", item => item.mine],
     ["➕", "Added by visitors", item => item.community && !item.waiting]
+  ],
+  sewa: [
+    ["🌅", "Morning sewa", inOrder("mangalacharan-nijanandam-namaskritya", "sijda-pratham-lagun-dou-charan-ko", "jagiye-shri-prannath-prabhati", "Prabhati",
+      "-sayan-char-baje-ka-uthapan", "avoji-vala-mare-gher-ahvan", "rainiki-unidi-shyama-uthapan", "puran-brahm-brahm-se-nyare", "mangal-aarti-sukh-ko-nidhan",
+      "pratah-kal-ka-swaroop", "chhoti-arji-nish-din-grahiye-premson", "anand-mangal-ki-jay", "chalo-jamuna-jal-jhiliye-jhilna", "chandan-chadhavani",
+      "pratah-kal-ka-bhog", "achavan-kije-kripa-nidhan", "arogya-ras-rup-jugal-dhani-pan-prashansa", "dahini-taraf-ka-mandir", "sukla-aarti-sambhar-saiyar-mari-baat")],
+    ["☀️", "Midday sewa", inOrder("dopahar-ko-rajbhog", "pan-bida", "paudhavani-dophar-ki")],
+    ["🌇", "Evening sewa", inOrder("sayan-char-baje-ka-uthapan", "vandaun-satguru-charan-ko-sayankalin", "shri-jamunaji-ke-ghat-men-jhilna", "Gauri",
+      "sandhya-sumiran", "sandhya-sumiran-ke-dohe-full", "Pranami aarti", "-sukla-aarti-sambhar-saiyar-mari-baat", "Evening aarti")],
+    ["🌙", "Night sewa", inOrder("huo-sanjhako-avsar-krishna-paksha", "huo-sanjhako-avsar-shukla-paksha", "nirat-nirat-hot-chauthi-bhom-mein-krishna-paksha",
+      "nirat-vala-tame-nirat-karo-shukla-paksha", "shayan-aarti-mara-valajine-keri", "madhyaratri-ka-swaroop-krishna-paksha", "madhyaratri-ka-swaroop-shukla-paksha",
+      "Paudhavani", "-paudhavani-dophar-ki", "sada-anand-mangal-mein-rahiye")],
+    ["🛕", "Parikrama", inOrder("Parikrama")],
+    ["🍚", "Bhog", inOrder("pratah-kal-ka-bhog", "dopahar-ko-rajbhog", "Bhog", "achavan-kije-kripa-nidhan", "arogya-ras-rup-jugal-dhani-pan-prashansa", "pan-bida")],
+    ["🪔", "Aarti", item => item.category === "Aarti" || item.collection === "Pranami aarti" || item.slug === "sandhya-sumiran"],
+    ["👑", "Swaroop", inOrder("Swaroop")],
+    ["🙏", "Prayers and pranam", inOrder("Prarthana", "samuhik-jap-shri-krishna-sachchidananda")],
+    ["📖", "Nitya Path", inOrder("Nitya Path")],
+    ["🎉", "Badhai, jhula and faag", inOrder("Badhai")],
+    ["📝", "My own bhajans", item => item.mine],
+    ["➕", "Added by visitors", item => item.community && !item.waiting]
+  ],
+  bani: [
+    ["📖", "Nitya Path", inOrder("prakat-vani", "mangalacharan-brahmasrishti-lijiyo", "dham-varnan", "mul-milava", "meher-sagar", "virah-ke-prakaran", "shri-krishna-nam-mahima", "Nitya Path")],
+    ["📜", "Kirantan 1–50", inBook("Kirantan", 1, 50)],
+    ["📜", "Kirantan 51–100", inBook("Kirantan", 51, 100)],
+    ["📜", "Kirantan 101–133", inBook("Kirantan", 101, 133)],
+    ["🏛️", "Khilwat", inBook("Khilwat", 1, 99)],
+    ["🛕", "Parikrama", inBook("Parikrama", 1, 99)],
+    ["🌊", "Sagar", inBook("Sagar", 1, 99)],
+    ["🌦️", "Khatruti", inBook("Khatruti", 1, 99)],
+    ["🏺", "Kalash", inBook("Kalash", 1, 99)]
   ],
   others: [
     ["krishna-small", "Krishna", of("Krishna")],
@@ -141,7 +185,7 @@ async function loadBhajans() {
     grid.replaceChildren(el("p", "empty", t("The library could not be loaded. Please refresh the page.")));
     return;
   }
-  bhajans.sort((a, b) => kind(a) - kind(b)); // keeps the order within each kind
+  bhajans.sort((a, b) => kind(a) - kind(b) || baniPlace(a) - baniPlace(b)); // keeps the order within each kind
   fillFilters();
   render();
   showPuja();
@@ -175,14 +219,66 @@ function showPuja() {
   $("pujaStart").disabled = !items.length;
 }
 $("pujaStart").addEventListener("click", () => {
-  queue = pujaItems();
-  location.hash = `bhajan/${encodeURIComponent(queue[0].slug)}`;
+  begin(pujaItems());
 });
 $("pujaNext").addEventListener("click", () => {
   const next = queue[queue.indexOf(current) + 1];
   // Once the visitor is listening, each next bhajan of the puja plays too.
   if (next && window.bhajanMusic?.reading()) openAndPlay(next);
   else if (next) location.hash = `bhajan/${encodeURIComponent(next.slug)}`; else reader.close();
+});
+
+// ---------- Sewa puja: what is needed, and the steps ----------
+function begin(items) {
+  queue = items;
+  location.hash = `bhajan/${encodeURIComponent(items[0].slug)}`;
+}
+function beginButton(items) {
+  const node = el("button", "gold-btn begin", t("🪔 Begin: one after another"));
+  node.type = "button";
+  node.addEventListener("click", () => begin(items));
+  return node;
+}
+const DAYS = ["ravivar", "somvar", "mangalwar", "budhvar", "brihaspatiwar", "shukravar", "shanivar"];
+// The steps follow the page "Puja Vidhi" of the sewa puja book; each has the text that is sung with it.
+const sewaSteps = () => {
+  const now = new Date().getHours();
+  return [
+    ["Bathe, wear clean clothes and clean the place of puja."],
+    ["Put Shri Tartam Sagar on the seat. Light the diya and the incense."],
+    ["Join your hands and pray.", "prarthana-shri-raj-adharam"],
+    ["Wash the feet of Shri Rajji.", "achchhe-charan-dharo-shri-raj-badhai"],
+    ["Offer chandan.", "chandan-chadhavani"],
+    ["Offer flowers and sing His praise.", "puran-brahm-brahm-se-nyare"],
+    ["Do the aarti.", "kanchan-thal-chahun-mukh-divla"],
+    ["Sing the parikrama of today.", `${DAYS[new Date().getDay()]}-ki-parikrama`],
+    ["Sing the mangalacharan.", "mangalacharan-brahmasrishti-lijiyo"],
+    ["Offer the bhog.", now < 11 ? "pratah-kal-ka-bhog" : now < 16 ? "dopahar-ko-rajbhog" : "arogo-parmananda-pyare-bhog"],
+    ["Read a little from Shri Tartam Sagar or the Nitya Path.", "shri-krishna-nam-mahima"],
+    ["Do the jap of the Nijnam quietly."],
+    ["Bow down, then share the charanamrit and the prasad.", "swaroopon-ko-pranam"]
+  ].map(([text, slug]) => [text, bhajans.find(item => slug && item.slug === slug)]);
+};
+function openGuide() {
+  $("sewaSteps").replaceChildren(...sewaSteps().map(([text, item]) => {
+    const line = el("li", "", t(text));
+    if (item) {
+      const open = el("button", "small-btn", `📖 ${item.title}`);
+      open.type = "button";
+      open.addEventListener("click", () => {
+        $("sewaDialog").close();
+        location.hash = `bhajan/${encodeURIComponent(item.slug)}`;
+      });
+      line.append(open);
+    }
+    return line;
+  }));
+  $("sewaDialog").showModal();
+  $("sewaDialog").scrollTop = 0;
+}
+$("sewaBegin").addEventListener("click", () => {
+  $("sewaDialog").close();
+  begin(sewaSteps().map(([, item]) => item).filter(Boolean));
 });
 
 // ---------- Bhajan of the day and coming festivals ----------
@@ -257,7 +353,7 @@ function fillFilters() {
   }
   const festivals = new Set(bhajans.filter(inSection).map(item => item.collection)
     .filter(name => name && !PRANAMI_GROUPS.includes(name) && !DAILY.includes(name)));
-  const names = [...DAILY, ...[...festivals].sort()];
+  const names = [...(["pranami", "bani"].includes(section) ? [] : DAILY), ...[...festivals].sort()]; // the times of the puja are in Sewa Puja
   if (!names.includes(collection)) collection = "";
   document.querySelectorAll("[data-section]").forEach(tab =>
     tab.setAttribute("aria-pressed", tab.dataset.section === section));
@@ -302,12 +398,12 @@ function partRows(name) {
   const all = bhajans.filter(FOLDERS[name]);
   const rows = PARTS[name].map(([sign, title, belongs]) => [sign, title, all.filter(belongs).length]).filter(([, , amount]) => amount)
     .map(([sign, title, amount]) => row(sign, t(title), below(title, amount), () => goTo(name, title)));
-  const cover = {pranami: "shyama-1", others: "krishna-small"}[name];
+  if (name === "sewa") rows.unshift(row("🪔", t("Do the puja step by step"), t("What to keep ready, and what to sing at each step"), openGuide));
   // Everybody may add a bhajan; account.js asks for the name first when nobody is signed in.
-  if (section) rows.push(row("✍️", t("Add your own bhajan"), t("You can read it at once"), () => {
+  if (section && section !== "bani") rows.push(row("✍️", t("Add your own bhajan"), t("You can read it at once"), () => {
     if ($("submitOpen").hidden) alert(t("Connect to the internet to add your bhajan.")); else $("submitOpen").click();
   }));
-  return [...rows, row(cover, t("All together"), below("All together", all.length), () => goTo(name, ALL))];
+  return [...rows, row(COVERS[name], t("All together"), below("All together", all.length), () => goTo(name, ALL))];
 }
 function showPlace() {
   const all = part === ALL;
@@ -435,7 +531,7 @@ function render() {
   showPlace();
   $("clearFilters").hidden = !chosen;
   // Without a search only the groups are listed, never hundreds of bhajans at once.
-  const order = first === "pranami" ? ["pranami", "others"] : ["others", "pranami"];
+  const order = first === "pranami" ? ["pranami", "sewa", "bani", "others"] : ["others", "pranami", "sewa", "bani"];
   const heading = text => el("h3", "group-title", t(text));
   if (!showFavorites && !chosen && !part) {
     $("count").textContent = t("{n} bhajans", {n: items.length});
@@ -461,6 +557,10 @@ function render() {
     .map(([name, list], index, all) => [name, section ? (name === section ? list : []) : list.filter(item => !all.slice(0, index).some(([, before]) => before.includes(item)))])
     .filter(([, list]) => list.length);
   const several = groups.length > 1;
+  const place = section && part && part !== ALL ? PARTS[section].find(entry => entry[1] === part)[2].place : null;
+  if (place) groups[0][1].sort((a, b) => place(a) - place(b));
+  else if (section === "bani") groups[0][1].sort((a, b) => baniPlace(a) - baniPlace(b));
+  if (place && section === "sewa" && !chosen && items.length > 1) folders.push(beginButton(groups[0][1]));
   grid.replaceChildren(...folders, ...groups.flatMap(([name, list]) => several ? [heading(FOLDER_NAMES[name]), ...list.map(card)] : list.map(card)));
 }
 
@@ -481,7 +581,7 @@ function card(item) {
   const link = el("a", "", item.title);
   link.href = `#bhajan/${encodeURIComponent(item.slug)}`;
   heading.append(link);
-  box.append(heading, el("p", "muted", [item.title_en, t(item.category)].filter(Boolean).join(" · ")));
+  box.append(heading, el("p", "muted", [bookName(item), item.title_en, t(item.category)].filter(Boolean).join(" · ")));
   if (item.waiting) box.append(el("span", "draft", t("Only you can see this")));
   const actions = el("div", "card-actions");
   const button = (text, action) => {
@@ -702,7 +802,7 @@ async function copy(button, text) {
     flash(button, "Could not copy");
   }
 }
-// The website shows one page at a time; the first one has only the two folders. The Android app has its own screens.
+// The website shows one page at a time; the first one has only the four folders. The Android app has its own screens.
 const VIEWS = ["library", "today", "listen", "about"];
 let view = "home";
 function showView() {

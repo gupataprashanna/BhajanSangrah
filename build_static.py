@@ -30,7 +30,7 @@ for path in (docs / "static" / "audio").glob("*.mp3"):
 items = published_bhajans()
 with app.app_context():
     page = render_template("index.html", source="bhajans.json", admin=False, site_url=site_url,
-                           categories=CATEGORIES, languages=LANGUAGES, collections=[name for name in COLLECTIONS if name != "Bani"],  # the Bani is not published
+                           categories=CATEGORIES, languages=LANGUAGES, collections=[name for name in COLLECTIONS if name != "Bani"],  # visitors do not add to the Bani
                            bhajans=items, songs=songs, albums=ALBUMS)
     pages = {b["slug"]: render_template("bhajan.html", b=b, site_url=site_url) for b in items}
     github = re.match(r"https://([\w-]+)\.github\.io/([\w.-]+)/$", site_url)

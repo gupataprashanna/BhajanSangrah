@@ -27,7 +27,7 @@ const PRANAMI_GROUPS = ["Pranami", "Bani", "Prabhati", "Parikrama", "Swaroop", "
 const isPranami = item => PRANAMI_GROUPS.includes(item.collection) || PRANAMI_DEITIES.includes(item.deity);
 // Pranami deities come first in every list.
 const rank = name => PRANAMI_DEITIES.includes(name) ? PRANAMI_DEITIES.indexOf(name) : 99;
-const KINDS = ["Aarti", "Chalisa", "Mantra", "Stotra", "Bhajan", "Kirtan"];
+const KINDS = ["Aarti", "Chalisa", "Mantra", "Stotra", "Bhajan", "Kirtan", "Granth"];
 const kind = item => KINDS.indexOf(item.category);
 // Where a text stands in the Bani: book by book, in the order of the book. The author line says it: "(Tartam Sagar, Kirantan 57)".
 // The seventeen books, in the order of the Shri Tartam Sagar.
@@ -35,34 +35,39 @@ const BOOKS = [["Raas", "श्री रास"], ["Prakash Gujarati", "श्�
   ["Prakash Hindi", "श्री प्रकाश (हिन्दी)"], ["Kalash Hindi", "श्री कलश (हिन्दी)"], ["Sanandh", "श्री सनंध"], ["Kirantan", "श्री किरन्तन"], ["Khulasa", "श्री खुलासा"],
   ["Khilwat", "श्री खिलवत"], ["Parikrama", "श्री परिक्रमा"], ["Sagar", "श्री सागर"], ["Singar", "श्री सिनगार"], ["Sindhi", "श्री सिन्धी"], ["Marfat Sagar", "श्री मारफत सागर"],
   ["Chhota Kayamatnama", "श्री कयामतनामा (छोटा)"], ["Bada Kayamatnama", "श्री कयामतनामा (बड़ा)"]];
+// The other holy books; they follow the seventeen, and their author line says "(Bhagavad Gita 5)".
+const GRANTHS = [["Bhagavad Gita", "श्रीमद्भगवद्गीता"], ["Bhanubhakta Ramayan", "भानुभक्त रामायण"], ["Ramcharitmanas", "श्रीरामचरितमानस"]];
+const SHELF = [...BOOKS, ...GRANTHS];
 const NOT_BANI = 99999;
 const places = new WeakMap(); // asked for often, so each is worked out once
 function baniPlace(item) {
   if (!places.has(item)) {
-    const [, book, number] = /Tartam Sagar, ([A-Za-z ]+) (\d+)\)/.exec(item.author) || [];
-    const index = BOOKS.findIndex(([name]) => name === book);
+    const [, book, number] = /\((?:Tartam Sagar, )?([A-Za-z ]+) (\d+)\)/.exec(item.author) || [];
+    const index = SHELF.findIndex(([name]) => name === book);
     places.set(item, index < 0 ? NOT_BANI : index * 1000 + Number(number));
   }
   return places.get(item);
 }
-const bookName = item => baniPlace(item) < NOT_BANI ? `${BOOKS[Math.floor(baniPlace(item) / 1000)][1]} · ${t("Chapter {n}", {n: baniPlace(item) % 1000})}` : "";
+const isGranth = item => item.collection === "Dharmik Granth";
+const bookName = item => baniPlace(item) < NOT_BANI && !isGranth(item) ? `${BOOKS[Math.floor(baniPlace(item) / 1000)][1]} · ${t("Chapter {n}", {n: baniPlace(item) % 1000})}` : "";
 const inBook = index => item => Math.floor(baniPlace(item) / 1000) === index;
 const digits = number => String(number).replace(/\d/g, digit => "०१२३४५६७८९"[digit]);
 const bySanjay = item => item.collection === "Shastri Sanjay" || singers.get(item.slug) === "शास्त्री संजय प्रणामी";
 // What is sung or read during the sewa puja; the folder Pranami has only the bhajans.
 const SEWA_GROUPS = ["Prabhati", "Parikrama", "Swaroop", "Bhog", "Gauri", "Pranami aarti", "Paudhavani", "Badhai", "Prarthana", "Nitya Path"];
 const isSewa = item => SEWA_GROUPS.includes(item.collection) || (DAILY.includes(item.collection) && isPranami(item));
-const isBani = item => ["Bani", "Nitya Path"].includes(item.collection) || baniPlace(item) < NOT_BANI;
+const isBani = item => ["Bani", "Nitya Path"].includes(item.collection) || (baniPlace(item) < NOT_BANI && !isGranth(item));
 // The folders on the first page. The Nitya Path is both in the Bani and in the Sewa Puja, because it is read after the puja;
 // the prayers that Shastri Sanjay sings are both in his list and in the Sewa Puja.
 const FOLDERS = {
   pranami: item => isPranami(item) && (bySanjay(item) || !(isSewa(item) || isBani(item))),
   sewa: isSewa,
   bani: isBani,
-  others: item => !isPranami(item)
+  granth: isGranth,
+  others: item => !isPranami(item) && !isGranth(item)
 };
-const FOLDER_NAMES = {pranami: "Pranami", sewa: "Sewa Puja", bani: "Bani", others: "Gods, mantra and chalisa"};
-const COVERS = {pranami: "shyama-1", sewa: "shyama-3", bani: "shyama-2", others: "krishna-small"};
+const FOLDER_NAMES = {pranami: "Pranami", sewa: "Sewa Puja", bani: "Bani", granth: "Dharmik Granth", others: "Gods, mantra and chalisa"};
+const COVERS = {pranami: "shyama-1", sewa: "shyama-3", bani: "shyama-2", granth: "ram", others: "krishna-small"};
 // The small groups inside a folder: sign, name, and which bhajans belong there.
 // A list in the order of the sewa books: names of bhajans, or a collection for all of its bhajans. "-name" keeps one out.
 function inOrder(...names) {
@@ -105,6 +110,11 @@ const PARTS = {
   bani: [
     ["📖", "Nitya Path", inOrder("prakat-vani", "mangalacharan-brahmasrishti-lijiyo", "dham-varnan", "mul-milava", "meher-sagar", "virah-ke-prakaran", "shri-krishna-nam-mahima", "Nitya Path")],
     ...BOOKS.map(([name, title], index) => [digits(index + 1), title, inBook(index), name]) // the names stay as they are printed on the books
+  ],
+  granth: [
+    ["krishna-small", "Shrimad Bhagavad Gita with meaning", inBook(17)],
+    ["ram", "Bhanubhakta Ramayan in Nepali", inBook(18)],
+    ["hanuman", "Shri Ramcharitmanas of Tulsidas", inBook(19)]
   ],
   others: [
     ["krishna-small", "Krishna", of("Krishna")],
@@ -195,12 +205,12 @@ async function loadBhajans() {
   showPuja();
   showDaily();
   showFolders();
-  if (document.body.dataset.texts) setTimeout(loadTexts, 2500);
+  if (bhajans.some(item => item.later)) setTimeout(() => loadTexts("bani.json").then(() => loadTexts("granth.json")), 2500);
 }
-// The website keeps the long words of the Bani in a file of their own, so that the first page opens quickly.
-let texts = null;
-function loadTexts() {
-  texts = texts || fetch(document.body.dataset.texts).then(response => {
+// The website keeps the long words of the holy books in files of their own, so that the first page opens quickly. "later" is the name of the file.
+const texts = {};
+function loadTexts(file) {
+  return texts[file] = texts[file] || fetch(file).then(response => {
     if (!response.ok) throw new Error(response.status);
     return response.json();
   }).then(words => {
@@ -212,8 +222,8 @@ function loadTexts() {
     if (current) showLyrics();
     if (searchInput.value) render();
   }).catch(() => {
-    texts = null; // the next bhajan that needs it tries again
-    if (current?.later) $("readerLyrics").textContent = t("The words could not be loaded. Connect to the internet and open it again.");
+    delete texts[file]; // the next bhajan that needs it tries again
+    if (current?.later === file) $("readerLyrics").textContent = t("The words could not be loaded. Connect to the internet and open it again.");
   });
 }
 // ---------- Puja for this time of day ----------
@@ -310,7 +320,7 @@ const dayNumber = date => Math.floor(Date.UTC(date.getFullYear(), date.getMonth(
 // The start of a text; some are whole books.
 const firstLines = item => item.lyrics.slice(0, 400).replace(/\n+/g, "\n");
 function showDaily() {
-  const choices = bhajans.filter(item => isPranami(item) === (first === "pranami") && !item.community && item.collection !== "Bani" && item.lyrics && item.lyrics.length < 4000);
+  const choices = bhajans.filter(item => isPranami(item) === (first === "pranami") && !item.community && item.collection !== "Bani" && !isGranth(item) && item.lyrics && item.lyrics.length < 4000);
   $("dailyCard").hidden = !choices.length;
   if (!choices.length) return;
   const item = choices[dayNumber(new Date()) % choices.length]; // the same one for everybody, all day
@@ -376,8 +386,8 @@ function fillFilters() {
     select.value = values.includes(chosen) ? chosen : "";
   }
   const festivals = new Set(bhajans.filter(inSection).map(item => item.collection)
-    .filter(name => name && !PRANAMI_GROUPS.includes(name) && !DAILY.includes(name)));
-  const names = [...(["pranami", "bani"].includes(section) ? [] : DAILY), ...[...festivals].sort()]; // the times of the puja are in Sewa Puja
+    .filter(name => name && !PRANAMI_GROUPS.includes(name) && !DAILY.includes(name) && name !== "Dharmik Granth"));
+  const names = [...(["pranami", "bani", "granth"].includes(section) ? [] : DAILY), ...[...festivals].sort()]; // the times of the puja are in Sewa Puja
   if (!names.includes(collection)) collection = "";
   document.querySelectorAll("[data-section]").forEach(tab =>
     tab.setAttribute("aria-pressed", tab.dataset.section === section));
@@ -417,16 +427,17 @@ function row(sign, name, second, action) {
   return node;
 }
 // In Hindi and Nepali the English name stands below, for people who read those letters more easily.
-const below = (name, amount) => [t(name) === name ? "" : name, t("{n} bhajans", {n: amount})].filter(Boolean).join(" · ");
+const below = (name, amount, unit = "{n} bhajans") => [t(name) === name ? "" : name, t(unit, {n: amount})].filter(Boolean).join(" · ");
 function partRows(name) {
   const all = bhajans.filter(FOLDERS[name]);
   const rows = PARTS[name].map(([sign, title, belongs, english]) => [sign, title, all.filter(belongs).length, english]).filter(([, , amount]) => amount)
-    .map(([sign, title, amount, english]) => row(sign, t(title), name === "bani" ? [english, t("{n} chapters", {n: amount})].filter(Boolean).join(" · ") : below(title, amount), () => goTo(name, title)));
+    .map(([sign, title, amount, english]) => row(sign, t(title), name === "bani" ? [english, t("{n} chapters", {n: amount})].filter(Boolean).join(" · ") : below(title, amount, name === "granth" ? "{n} chapters" : undefined), () => goTo(name, title)));
   if (name === "bani") { // the books stand side by side, with their numbers
     const shelf = el("div", "books");
     shelf.append(...rows);
     return [shelf];
   }
+  if (name === "granth") return rows;
   if (name === "sewa") rows.unshift(row("🪔", t("Do the puja step by step"), t("What to keep ready, and what to sing at each step"), openGuide));
   // Everybody may add a bhajan; account.js asks for the name first when nobody is signed in.
   if (section) rows.push(row("✍️", t("Add your own bhajan"), t("You can read it at once"), () => {
@@ -484,7 +495,7 @@ document.querySelectorAll("[data-folder]").forEach(button =>
   }));
 function showFolders() {
   document.querySelectorAll("[data-folder]").forEach(button => {
-    button.querySelector("small").textContent = t(button.dataset.folder === "bani" ? "{n} chapters" : "{n} bhajans", {n: bhajans.filter(FOLDERS[button.dataset.folder]).length});
+    button.querySelector("small").textContent = t(["bani", "granth"].includes(button.dataset.folder) ? "{n} chapters" : "{n} bhajans", {n: bhajans.filter(FOLDERS[button.dataset.folder]).length});
   });
 }
 
@@ -541,30 +552,37 @@ $("folderRemove").addEventListener("click", () => {
 const searchTexts = new WeakMap();
 function searchText(item) {
   if (!searchTexts.has(item)) searchTexts.set(item, simplify([item.title, item.title_en, item.deity, item.deity === "Shri Raj Shyamaji" ? "rajshyamaji राज श्यामाजी राजश्यामाजी" : t(item.deity), item.category,
-    TIMES[item.collection] || item.collection, item.author, item.lyrics].join(" ")));
+    TIMES[item.collection] || item.collection, item.author, isGranth(item) ? "" : item.lyrics].join(" ")));
   return searchTexts.get(item);
+}
+// The Gita and the Ramayan have nearly every word, so inside them only two or more words side by side are looked for.
+const granthTexts = new WeakMap();
+function inGranth(item, words) {
+  if (words.length < 2 || !isGranth(item) || item.later) return false;
+  if (!granthTexts.has(item)) granthTexts.set(item, simplify(item.lyrics).replace(/[\s।॥,]+/g, " "));
+  return granthTexts.get(item).includes(words.join(" "));
 }
 function render() {
   const typed = searchInput.value.toLowerCase().split(/\s+/).filter(Boolean);
   const useful = typed.filter(word => !FILLER.has(word));
   const words = (useful.length ? useful : typed).map(simplify);
-  if (words.length && document.body.dataset.texts) loadTexts(); // the search also looks inside the Bani
+  if (words.length && document.body.dataset.texts) ["bani.json", ...(words.length > 1 ? ["granth.json"] : [])].forEach(loadTexts); // the search also looks inside the Bani
   const items = bhajans.filter(item => {
     if (showFavorites && !(favorites.has(item.slug) && (!folder || inFolder(folder, item.slug)))) return false;
     if (!inSection(item) || (collection && item.collection !== collection)) return false;
     for (const [field, select] of Object.entries(filters)) {
       if (select.value && item[field] !== select.value) return false;
     }
-    return !words.length || words.every(word => searchText(item).includes(word));
+    return !words.length || words.every(word => searchText(item).includes(word)) || inGranth(item, words);
   });
   const chosen = collection || words.length > 0 || Object.values(filters).some(select => select.value);
   showPlace();
   $("clearFilters").hidden = !chosen;
   // Without a search only the groups are listed, never hundreds of bhajans at once.
-  const order = first === "pranami" ? ["pranami", "sewa", "bani", "others"] : ["others", "pranami", "sewa", "bani"];
+  const order = first === "pranami" ? ["pranami", "sewa", "bani", "granth", "others"] : ["others", "granth", "pranami", "sewa", "bani"];
   const heading = text => el("h3", "group-title", t(text));
   if (!showFavorites && !chosen && !part) {
-    $("count").textContent = t(section === "bani" ? "{n} chapters" : "{n} bhajans", {n: items.length});
+    $("count").textContent = t(["bani", "granth"].includes(section) ? "{n} chapters" : "{n} bhajans", {n: items.length});
     grid.replaceChildren(...(section ? partRows(section) : order.flatMap(name => [heading(FOLDER_NAMES[name]), ...partRows(name)])));
     return;
   }
@@ -589,7 +607,7 @@ function render() {
   const several = groups.length > 1;
   const place = section && part && part !== ALL ? PARTS[section].find(entry => entry[1] === part)[2].place : null;
   if (place) groups[0][1].sort((a, b) => place(a) - place(b));
-  else if (section === "bani") groups[0][1].sort((a, b) => baniPlace(a) - baniPlace(b));
+  else if (["bani", "granth"].includes(section)) groups[0][1].sort((a, b) => baniPlace(a) - baniPlace(b));
   if (place && section === "sewa" && !chosen && items.length > 1) folders.push(beginButton(groups[0][1]));
   grid.replaceChildren(...folders, ...groups.flatMap(([name, list]) => several ? [heading(FOLDER_NAMES[name]), ...list.map(card)] : list.map(card)));
 }
@@ -752,9 +770,13 @@ function syncReader() {
   reader.scrollTop = 0;
 }
 function showLyrics() {
-  if (current.later) loadTexts();
+  if (current.later) loadTexts(current.later);
   const words = current.lyrics || t(current.later ? "The words are coming…" : "The words are not written here yet. Press the button above to listen."); // a song that is only on YouTube
-  $("readerLyrics").textContent = roman && current.lyrics ? toRoman(words, current.language) : words;
+  // In the Gita each verse is followed by its meaning in Nepali, in smaller letters.
+  const show = (text, language) => roman && current.lyrics ? toRoman(text, language) : text;
+  const blocks = words.split("\n\n");
+  $("readerLyrics").replaceChildren(...(blocks.some(block => block.startsWith("अर्थ")) ? blocks : [words]).flatMap((block, index) =>
+    [index ? "\n\n" : "", block.startsWith("अर्थ") ? el("span", "artha", show(block, "Nepali")) : show(block, current.language)]));
   $("romanToggle").textContent = t(roman ? "Original letters" : "In English letters");
 }
 $("romanToggle").addEventListener("click", () => {

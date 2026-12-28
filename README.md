@@ -133,6 +133,12 @@ The verses of Mahamati Prannath follow the [Tartam Sagar](https://shritartamsaga
 
 The Bani folder holds the Nitya Path and the seventeen books of the Tartam Sagar in their order, 528 prakaran as the books number them (their own running total says 527), most of them as printed by [Shri Prannath Gyanpeeth, Sarsawa](https://www.spjin.org/), without the notes of the publisher. The author line of a text says where it stands, for example "(Tartam Sagar, Kirantan 57)". The published site keeps the words of the Bani in `bani.json`, which the page fetches a moment after the first page is shown.
 
+The folder "Dharmik Granth" (words in `granth.json`) holds three books, each with its place in the author line, for example "(Bhagavad Gita 5)":
+
+- The Shrimad Bhagavad Gita, 18 chapters, 700 verses. The Sanskrit is from [gita/gita](https://github.com/gita/gita) (Unlicense), compared with the edition on Nepali Wikibooks. The Nepali meaning is from [Nepali Wikibooks](https://ne.wikibooks.org/wiki/श्रीमद्भगवद्गीता), licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), with spelling corrected and the commentary left out; the same licence applies to that text here. Where the page had no meaning of its own (1.7, 1.13, 2.26, 2.67, 13.5, 15.7) it was written for this site.
+- The Ramayan of Bhanubhakta Acharya in Nepali, 1,319 verses, from Nepali Wikibooks (the poem is in the public domain).
+- The Ramcharitmanas of Tulsidas, all seven kands. The text is from [DharmicData](https://github.com/bhavykhatri/DharmicData) (ODbL) and [WirelessAlien/Ramcharitmanas](https://github.com/WirelessAlien/Ramcharitmanas) (Unlicense); spelling and the last lines of three kands were corrected against further copies.
+
 The first page has a live background drawn by `static/js/season.js`: it follows the six seasons and the hour of the day, needs no download, and can be stopped with the button that names the season.
 
 The folder "Shastri Sanjay Pranami bhajan" (collection "Shastri Sanjay") holds only mp3 songs that play inside the site and the app; it must never open YouTube, and a test checks this. Some of its songs have no words yet: `lyrics` is empty and the reader says so. Some Gujarati bhajans have only a YouTube video and no words yet.

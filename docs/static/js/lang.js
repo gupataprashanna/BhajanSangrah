@@ -140,6 +140,14 @@
     "Varsha, the rains": ["वर्षा ऋतु", "वर्षा ऋतु"], "Sharad, the clear autumn": ["शरद ऋतु", "शरद ऋतु"], "Hemanta, before the winter": ["हेमंत ऋतु", "हेमन्त ऋतु"],
     "❚❚ Stop": ["❚❚ रोकें", "❚❚ रोक्नुहोस्"], "▶ Move": ["▶ चलाएँ", "▶ चलाउनुहोस्"],
     "Stop the moving picture": ["चलता चित्र रोकें", "चल्ने चित्र रोक्नुहोस्"], "Let the picture move": ["चित्र चलाएँ", "चित्र चलाउनुहोस्"],
+    "Dharmik Granth": ["धार्मिक ग्रन्थ", "धार्मिक ग्रन्थ"], "Granth": ["ग्रन्थ", "ग्रन्थ"],
+    "Shrimad Bhagavad Gita with meaning": ["श्रीमद्भगवद्गीता (नेपाली अर्थ सहित)", "श्रीमद्भगवद्गीता (अर्थ सहित)"],
+    "Bhanubhakta Ramayan in Nepali": ["भानुभक्त रामायण (नेपाली)", "भानुभक्त रामायण (नेपाली)"],
+    "Shri Ramcharitmanas of Tulsidas": ["श्रीरामचरितमानस (तुलसीदास)", "श्रीरामचरितमानस (तुलसीदास)"],
+    "The Nepali meaning of the Gita is from Wikibooks (CC BY-SA 4.0), with spelling corrected; a few short meanings are our own. The Ramayan of Bhanubhakta is also from there:":
+      ["गीता का नेपाली अर्थ विकिपुस्तक से है (CC BY-SA 4.0), वर्तनी सुधारी गई है; कुछ छोटे अर्थ हमारे लिखे हैं। भानुभक्त रामायण भी वहीं से है:", "गीताको नेपाली अर्थ विकिपुस्तकबाट हो (CC BY-SA 4.0), हिज्जे सच्याइएको छ; केही छोटा अर्थ हामीले लेखेका हौं। भानुभक्त रामायण पनि त्यहीँबाट हो:"],
+    "The Sanskrit verses of the Gita and the Ramcharitmanas come from open collections:":
+      ["गीता के संस्कृत श्लोक और रामचरितमानस खुले संग्रहों से हैं:", "गीताका संस्कृत श्लोक र रामचरितमानस खुला सङ्ग्रहबाट हुन्:"],
     "The seventeen books of the Bani follow the edition of Shri Prannath Gyanpeeth, Sarsawa:":
       ["वाणी के सत्रह ग्रन्थ श्री प्राणनाथ ज्ञानपीठ, सरसावा के संस्करण के अनुसार हैं:", "वाणीका सत्र ग्रन्थ श्री प्राणनाथ ज्ञानपीठ, सरसावाको संस्करणअनुसार छन्:"],
     "Sewa Puja": ["सेवा पूजा", "सेवा पूजा"], "Prarthana": ["प्रार्थना", "प्रार्थना"], "Prayers and pranam": ["प्रार्थना और प्रणाम", "प्रार्थना र प्रणाम"],

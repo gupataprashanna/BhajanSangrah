@@ -21,9 +21,9 @@ SONGS_PATH = BASE_DIR / "data" / "songs.json"
 ALBUMS = ["Krishna songs without YouTube", "Shastri Sanjay Pranami bhajan", "Quiet music", "Pranami and Nepali bhajans", "Hindi Krishna bhajans",
           "Bhojpuri Krishna bhajans", "Sung bhajans"]
 
-CATEGORIES = ["Bhajan", "Aarti", "Chalisa", "Mantra", "Stotra", "Kirtan"]
+CATEGORIES = ["Bhajan", "Aarti", "Chalisa", "Mantra", "Stotra", "Kirtan", "Granth"]
 LANGUAGES = ["Nepali", "Hindi", "Sanskrit", "Gujarati", "Awadhi", "Braj", "Bhojpuri", "Sindhi", "Other"]
-COLLECTIONS = ["Pranami", "Bani", "Prabhati", "Parikrama", "Swaroop", "Bhog", "Gauri", "Pranami aarti", "Paudhavani",
+COLLECTIONS = ["Pranami", "Bani", "Dharmik Granth", "Prabhati", "Parikrama", "Swaroop", "Bhog", "Gauri", "Pranami aarti", "Paudhavani",
                "Badhai", "Prarthana", "Nitya Path", "Shastri Sanjay", "Hindi Krishna bhajans", "Bhojpuri", "Morning aarti", "Afternoon aarti", "Evening aarti", "Night aarti", "Morning prayer",
                "Janmashtami", "Shivaratri", "Navaratri",
                "Dashain", "Tihar", "Teej", "Ganesh Chaturthi"]

@@ -1,9 +1,9 @@
 {
- "version": 28,
+ "version": 29,
  "native": 16,
  "news": {
-  "en": "New: the Bani box has all seventeen books of the Tartam Sagar in their order, and the Nitya Path. The first page has a live picture that follows the season.",
-  "hi": "नया: वाणी में तारतम सागर के सभी 17 ग्रन्थ क्रम से, और नित्य पाठ। पहले पन्ने पर ऋतु के अनुसार चलता चित्र।",
-  "ne": "नयाँ: वाणीमा तारतम सागरका सबै १७ ग्रन्थ क्रमैसँग, र नित्य पाठ। पहिलो पृष्ठमा ऋतुअनुसार चल्ने चित्र।"
+  "en": "New box: Dharmik Granth, with the full Gita and its meaning in Nepali, the Ramayan of Bhanubhakta and the full Ramcharitmanas.",
+  "hi": "नया खाना: धार्मिक ग्रन्थ। इसमें पूरी गीता (नेपाली अर्थ सहित), भानुभक्त रामायण और पूरा रामचरितमानस।",
+  "ne": "नयाँ बाकस: धार्मिक ग्रन्थ। यसमा पूरा गीता (अर्थ सहित), भानुभक्त रामायण र पूरा रामचरितमानस।"
  }
 }

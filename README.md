@@ -131,7 +131,9 @@ The verses of Mahamati Prannath follow the [Tartam Sagar](https://shritartamsaga
 
 ## Sources of the longer texts
 
-The Bani folder holds six books of the Tartam Sagar: the whole Kirantan (133 prakaran), Khilwat (16), Parikrama (44), Sagar, Khatruti (15) and the Gujarati Kalash (12), most of them as printed by [Shri Prannath Gyanpeeth, Sarsawa](https://www.spjin.org/), without the notes of the publisher.
+The Bani folder holds the Nitya Path and the seventeen books of the Tartam Sagar in their order, 528 prakaran as the books number them (their own running total says 527), most of them as printed by [Shri Prannath Gyanpeeth, Sarsawa](https://www.spjin.org/), without the notes of the publisher. The author line of a text says where it stands, for example "(Tartam Sagar, Kirantan 57)". The published site keeps the words of the Bani in `bani.json`, which the page fetches a moment after the first page is shown.
+
+The first page has a live background drawn by `static/js/season.js`: it follows the six seasons and the hour of the day, needs no download, and can be stopped with the button that names the season.
 
 The folder "Shastri Sanjay Pranami bhajan" (collection "Shastri Sanjay") holds only mp3 songs that play inside the site and the app; it must never open YouTube, and a test checks this. Some of its songs have no words yet: `lyrics` is empty and the reader says so. Some Gujarati bhajans have only a YouTube video and no words yet.
 

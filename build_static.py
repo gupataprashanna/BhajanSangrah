@@ -29,7 +29,7 @@ for path in (docs / "static" / "audio").glob("*.mp3"):
 
 items = published_bhajans()
 with app.app_context():
-    page = render_template("index.html", source="bhajans.json", admin=False, site_url=site_url,
+    page = render_template("index.html", source="bhajans.json", texts="bani.json", admin=False, site_url=site_url,
                            categories=CATEGORIES, languages=LANGUAGES, collections=[name for name in COLLECTIONS if name != "Bani"],  # visitors do not add to the Bani
                            bhajans=items, songs=songs, albums=ALBUMS)
     pages = {b["slug"]: render_template("bhajan.html", b=b, site_url=site_url) for b in items}
@@ -50,7 +50,11 @@ for slug, html in pages.items():
     + "".join("<url><loc>%s%s</loc></url>" % (site_url, page) for page in
               ["", "privacy.html"] + ["bhajan/%s.html" % slug for slug in pages])
     + "</urlset>\n")
-(docs / "bhajans.json").write_text(json.dumps(items, ensure_ascii=False, indent=1), encoding="utf-8")
+# The words of the Bani are many, so the page fetches them a moment later from their own file.
+later = {b["slug"]: b["lyrics"] for b in items if b["collection"] == "Bani"}
+short = [dict(b, lyrics="", later=True) if b["slug"] in later else b for b in items]
+(docs / "bhajans.json").write_text(json.dumps(short, ensure_ascii=False, indent=1), encoding="utf-8")
+(docs / "bani.json").write_text(json.dumps(later, ensure_ascii=False, indent=1), encoding="utf-8")
 shutil.copy(str(BASE_DIR / "sw.js"), str(docs / "sw.js"))
 (docs / ".nojekyll").touch()
 print("Built %d bhajans into docs/ for %s" % (len(items), site_url))

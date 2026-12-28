@@ -133,10 +133,15 @@
     "This one needs internet. The music without the word YouTube plays without it.":
       ["इसके लिए इंटरनेट चाहिए। जिस संगीत पर YouTube नहीं लिखा है, वह बिना इंटरनेट चलता है।", "यसका लागि इन्टरनेट चाहिन्छ। YouTube नलेखेको सङ्गीत इन्टरनेट बिना बज्छ।"],
     "Krishna bhajans": ["कृष्ण भजन", "कृष्ण भजन"], "Bani": ["वाणी (Bani)", "वाणी (Bani)"],
-    "Kirantan": ["किरंतन", "किरन्तन"], "Sagar": ["सागर", "सागर"], "Khilwat": ["खिलवत", "खिलवत"], "Khatruti": ["खटरूती (षट्ऋतु)", "खटरूती (षट्ऋतु)"], "Kalash": ["कलश गुजराती", "कलश गुजराती"],
-    "Kirantan 1–50": ["किरंतन 1–50", "किरन्तन १–५०"], "Kirantan 51–100": ["किरंतन 51–100", "किरन्तन ५१–१००"], "Kirantan 101–133": ["किरंतन 101–133", "किरन्तन १०१–१३३"],
-    "Most of the Kirantan, and the Khilwat, Parikrama, Sagar, Khatruti and Gujarati Kalash, follow the edition of Shri Prannath Gyanpeeth, Sarsawa:":
-      ["अधिकतर किरंतन, और खिलवत, परिकरमा, सागर, खटरूती और कलश गुजराती, श्री प्राणनाथ ज्ञानपीठ, सरसावा के संस्करण के अनुसार हैं:", "धेरैजसो किरन्तन, र खिलवत, परिकरमा, सागर, खटरूती र कलश गुजराती, श्री प्राणनाथ ज्ञानपीठ, सरसावाको संस्करणअनुसार छन्:"],
+    "{n} chapters": ["{n} प्रकरण", "{n} प्रकरण"], "Chapter {n}": ["प्रकरण {n}", "प्रकरण {n}"], "Sindhi": ["सिन्धी", "सिन्धी"],
+    "The words are coming…": ["शब्द आ रहे हैं…", "शब्द आउँदै छन्…"],
+    "The words could not be loaded. Connect to the internet and open it again.": ["शब्द नहीं खुल सके। इंटरनेट चालू करके फिर खोलें।", "शब्द खुल्न सकेनन्। इन्टरनेट खोलेर फेरि खोल्नुहोस्।"],
+    "Shishir, the cold season": ["शिशिर ऋतु", "शिशिर ऋतु"], "Vasanta, the spring": ["वसंत ऋतु", "वसन्त ऋतु"], "Grishma, the summer": ["ग्रीष्म ऋतु", "ग्रीष्म ऋतु"],
+    "Varsha, the rains": ["वर्षा ऋतु", "वर्षा ऋतु"], "Sharad, the clear autumn": ["शरद ऋतु", "शरद ऋतु"], "Hemanta, before the winter": ["हेमंत ऋतु", "हेमन्त ऋतु"],
+    "❚❚ Stop": ["❚❚ रोकें", "❚❚ रोक्नुहोस्"], "▶ Move": ["▶ चलाएँ", "▶ चलाउनुहोस्"],
+    "Stop the moving picture": ["चलता चित्र रोकें", "चल्ने चित्र रोक्नुहोस्"], "Let the picture move": ["चित्र चलाएँ", "चित्र चलाउनुहोस्"],
+    "The seventeen books of the Bani follow the edition of Shri Prannath Gyanpeeth, Sarsawa:":
+      ["वाणी के सत्रह ग्रन्थ श्री प्राणनाथ ज्ञानपीठ, सरसावा के संस्करण के अनुसार हैं:", "वाणीका सत्र ग्रन्थ श्री प्राणनाथ ज्ञानपीठ, सरसावाको संस्करणअनुसार छन्:"],
     "Sewa Puja": ["सेवा पूजा", "सेवा पूजा"], "Prarthana": ["प्रार्थना", "प्रार्थना"], "Prayers and pranam": ["प्रार्थना और प्रणाम", "प्रार्थना र प्रणाम"],
     "Morning sewa": ["सुबह की सेवा", "बिहानको सेवा"], "Midday sewa": ["दोपहर की सेवा", "दिउँसोको सेवा"], "Evening sewa": ["शाम की सेवा", "साँझको सेवा"], "Night sewa": ["रात की सेवा", "रातिको सेवा"],
     "Badhai, jhula and faag": ["बधाई, झूला और फाग", "बधाई, झूला र फाग"],

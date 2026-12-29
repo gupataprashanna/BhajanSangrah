@@ -2,19 +2,21 @@
 // It is drawn here, so nothing is downloaded. It rests when the page is not seen, and stands still for people who ask for that.
 // Uses el, t, load and store from app.js.
 (() => {
-  // From which day each season runs: month * 100 + day. Before 14 January it is still Hemanta.
+  // From which day each season runs: month * 100 + day. The six ritu, and from December the cold months with snow, as people here know them.
   const SEASONS = [
-    [114, "shishir", "❄️", "Shishir, the cold season"], [314, "vasanta", "🌸", "Vasanta, the spring"], [514, "grishma", "☀️", "Grishma, the summer"],
-    [716, "varsha", "🌧️", "Varsha, the rains"], [917, "sharad", "🌾", "Sharad, the clear autumn"], [1116, "hemanta", "🍂", "Hemanta, before the winter"]];
+    [114, "shishir", "❄️", "Winter, Shishir"], [314, "vasanta", "🌸", "Vasanta, the spring"], [514, "grishma", "☀️", "Grishma, the summer"],
+    [716, "varsha", "🌧️", "Varsha, the rains"], [917, "sharad", "🌾", "Sharad, the clear autumn"], [1116, "hemanta", "🍂", "Hemanta, before the winter"],
+    [1201, "winter", "❄️", "Winter, Hemanta"]]; // it goes on until 14 January
   // Sky above, sky below, far hills, near hills. All dark enough for light letters.
   const COLOURS = {
-    shishir: ["#1b3147", "#4b6076", "#5d7187", "#1c2a37"], vasanta: ["#2a3158", "#7a4a63", "#4b4468", "#24331f"], grishma: ["#3a2a3f", "#8a5426", "#6b4326", "#3a2a12"],
+    shishir: ["#1b3147", "#58718a", "#5d7187", "#a9bacb"], winter: ["#1b3147", "#58718a", "#5d7187", "#a9bacb"], vasanta: ["#2a3158", "#7a4a63", "#4b4468", "#24331f"], grishma: ["#3a2a3f", "#8a5426", "#6b4326", "#3a2a12"],
     varsha: ["#17242c", "#35505a", "#2c444b", "#12291f"], sharad: ["#173a5c", "#4d6f86", "#55708a", "#33401d"], hemanta: ["#2c2740", "#7d5235", "#594a55", "#33240f"]};
   const NIGHT = ["#080b1a", "#1d2440", "#232b45", "#0d1118"];
-  const MANY = {shishir: 46, vasanta: 26, grishma: 22, varsha: 70, sharad: 20, hemanta: 22};
+  const MANY = {shishir: 80, winter: 80, vasanta: 26, grishma: 22, varsha: 70, sharad: 20, hemanta: 22};
   const date = new Date();
   const day = (date.getMonth() + 1) * 100 + date.getDate();
-  const [, season, sign, words] = [...SEASONS].reverse().find(([from]) => day >= from) || SEASONS[5];
+  const [, season, sign, words] = [...SEASONS].reverse().find(([from]) => day >= from) || SEASONS[SEASONS.length - 1];
+  const cold = season === "winter" || season === "shishir";
   const night = date.getHours() < 6 || date.getHours() >= 18;
   document.body.dataset.season = season;
 
@@ -73,14 +75,31 @@
       ink.fill();
     }
     hills(ink, high * .86, high * .42, colours[2], season === "varsha" ? "" : night ? "#66708c" : "#c3ccd6");
-    hills(ink, high * .97, high * .16, colours[3]);
+    const rise = high * (cold ? .32 : .16); // snowy ground stands higher, so that it is seen above the last lines of the page
+    hills(ink, high * .97, rise, cold && night ? "#5b6a85" : colours[3]);
+    if (cold) for (let n = 0; n < wide / 46; n++) { // pines with snow on them
+      const x = some(0, wide), tall = some(26, 58), foot = high * .985 - rise * soft(x / Math.max(wide, 700)) + some(4, high * .05);
+      for (let part = 0; part < 3; part++) {
+        const top = foot - tall + part * tall * .24, half = tall * (.13 + part * .07), low = top + tall * .42;
+        const branch = (shade, down) => {
+          ink.fillStyle = shade;
+          ink.beginPath();
+          ink.moveTo(x, top);
+          ink.lineTo(x - half * down, top + (low - top) * down);
+          ink.lineTo(x + half * down, top + (low - top) * down);
+          ink.fill();
+        };
+        branch(night ? "#131d2b" : "#1f3a35", 1);
+        branch(night ? "#8c9ab3" : "#e6eef5", .5);
+      }
+    }
   }
   function bit(anywhere) {
     const one = {x: some(0, wide), y: anywhere ? some(0, high) : -12, size: some(.7, 1.3), turn: some(0, 6), sway: some(0, 6)};
     if (season === "grishma") one.y = anywhere ? some(high * .3, high) : high + 8;
     return one;
   }
-  const SPEED = {shishir: 32, vasanta: 34, grishma: -16, varsha: 620, sharad: 16, hemanta: 42}; // pixels a second, down
+  const SPEED = {shishir: 34, winter: 34, vasanta: 34, grishma: -16, varsha: 620, sharad: 16, hemanta: 42}; // pixels a second, down
   const LEAVES = ["#d9912f", "#b9632a", "#e0b04a"], PETALS = ["#f0a3bd", "#e36d8d", "#f7d3dc"];
   function drawBit(one, index) {
     pen.save();
@@ -101,6 +120,20 @@
       pen.quadraticCurveTo(0, -7, 8, 0);
       pen.quadraticCurveTo(0, 7, -8, 0);
       pen.fill();
+    } else if (cold && index % 4 === 0) { // some flakes are near, so their six arms are seen
+      pen.rotate(one.turn);
+      pen.strokeStyle = "rgba(255, 255, 255, .85)";
+      pen.lineWidth = 1.2;
+      pen.beginPath();
+      for (let arm = 0; arm < 6; arm++) {
+        const x = Math.cos(arm * Math.PI / 3), y = Math.sin(arm * Math.PI / 3);
+        pen.moveTo(0, 0);
+        pen.lineTo(x * 7, y * 7);
+        pen.moveTo(x * 4 - y * 2.4, y * 4 + x * 2.4);
+        pen.lineTo(x * 4, y * 4);
+        pen.lineTo(x * 4 + y * 2.4, y * 4 - x * 2.4);
+      }
+      pen.stroke();
     } else { // snow, points of light, or the white fluff of the kans grass
       const shine = season === "grishma" ? .35 + .35 * Math.sin(one.sway * 2) : .7;
       pen.fillStyle = season === "grishma" ? `rgba(255, 214, 120, ${shine})` : `rgba(255, 255, 255, ${shine})`;

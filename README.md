@@ -139,7 +139,7 @@ The folder "Dharmik Granth" (words in `granth.json`) holds three books, each wit
 - The Ramayan of Bhanubhakta Acharya in Nepali, 1,319 verses, from Nepali Wikibooks (the poem is in the public domain).
 - The Ramcharitmanas of Tulsidas, all seven kands. The text is from [DharmicData](https://github.com/bhavykhatri/DharmicData) (ODbL) and [WirelessAlien/Ramcharitmanas](https://github.com/WirelessAlien/Ramcharitmanas) (Unlicense); spelling and the last lines of three kands were corrected against further copies.
 
-The first page has a live background drawn by `static/js/season.js`: it follows the six seasons and the hour of the day, needs no download, and can be stopped with the button that names the season.
+The first page has a live background drawn by `static/js/season.js`: it follows the six seasons (with snow from December to the middle of March) and the hour of the day, needs no download, and can be stopped with the button that names the season.
 
 The folder "Shastri Sanjay Pranami bhajan" (collection "Shastri Sanjay") holds only mp3 songs that play inside the site and the app; it must never open YouTube, and a test checks this. Some of its songs have no words yet: `lyrics` is empty and the reader says so. Some Gujarati bhajans have only a YouTube video and no words yet.
 

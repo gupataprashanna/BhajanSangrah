@@ -136,7 +136,7 @@
     "{n} chapters": ["{n} प्रकरण", "{n} प्रकरण"], "Chapter {n}": ["प्रकरण {n}", "प्रकरण {n}"], "Sindhi": ["सिन्धी", "सिन्धी"],
     "The words are coming…": ["शब्द आ रहे हैं…", "शब्द आउँदै छन्…"],
     "The words could not be loaded. Connect to the internet and open it again.": ["शब्द नहीं खुल सके। इंटरनेट चालू करके फिर खोलें।", "शब्द खुल्न सकेनन्। इन्टरनेट खोलेर फेरि खोल्नुहोस्।"],
-    "Shishir, the cold season": ["शिशिर ऋतु", "शिशिर ऋतु"], "Vasanta, the spring": ["वसंत ऋतु", "वसन्त ऋतु"], "Grishma, the summer": ["ग्रीष्म ऋतु", "ग्रीष्म ऋतु"],
+    "Winter, Shishir": ["सर्दी · शिशिर ऋतु", "जाडो याम · शिशिर ऋतु"], "Winter, Hemanta": ["सर्दी · हेमंत ऋतु", "जाडो याम · हेमन्त ऋतु"], "Vasanta, the spring": ["वसंत ऋतु", "वसन्त ऋतु"], "Grishma, the summer": ["ग्रीष्म ऋतु", "ग्रीष्म ऋतु"],
     "Varsha, the rains": ["वर्षा ऋतु", "वर्षा ऋतु"], "Sharad, the clear autumn": ["शरद ऋतु", "शरद ऋतु"], "Hemanta, before the winter": ["हेमंत ऋतु", "हेमन्त ऋतु"],
     "❚❚ Stop": ["❚❚ रोकें", "❚❚ रोक्नुहोस्"], "▶ Move": ["▶ चलाएँ", "▶ चलाउनुहोस्"],
     "Stop the moving picture": ["चलता चित्र रोकें", "चल्ने चित्र रोक्नुहोस्"], "Let the picture move": ["चित्र चलाएँ", "चित्र चलाउनुहोस्"],
